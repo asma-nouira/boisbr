@@ -11,6 +11,20 @@
 
 	var desktop = window.matchMedia( '(min-width: 1280px)' );
 
+	/* ---------- Sticky : état « défilé » (header compact + ombre) ---------- */
+	var ticking = false;
+	function updateScrolled() {
+		header.classList.toggle( 'is-scrolled', window.scrollY > 10 );
+		ticking = false;
+	}
+	window.addEventListener( 'scroll', function () {
+		if ( ! ticking ) {
+			ticking = true;
+			window.requestAnimationFrame( updateScrolled );
+		}
+	}, { passive: true } );
+	updateScrolled();
+
 	/* ---------- Burger ---------- */
 	function setMenuOpen( open ) {
 		header.classList.toggle( 'is-menu-open', open );

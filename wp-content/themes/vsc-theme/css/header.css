@@ -78,6 +78,29 @@ body.menu-mobile-ouvert {
   overflow: hidden;
 }
 
+html {
+  scroll-padding-top: 110px;
+}
+@media (max-width: 1279px) {
+  html {
+    scroll-padding-top: 88px;
+  }
+}
+
+body.admin-bar .site-header {
+  top: 32px;
+}
+@media (max-width: 782px) {
+  body.admin-bar .site-header {
+    top: 46px;
+  }
+}
+@media (max-width: 600px) {
+  body.admin-bar .site-header {
+    top: 0;
+  }
+}
+
 /* ---------- Boutons ---------- */
 .btn {
   display: inline-flex;
@@ -189,9 +212,14 @@ body.menu-mobile-ouvert {
 
 /* ---------- Structure ---------- */
 .site-header {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 100;
   background: #fff;
+  transition: box-shadow 0.3s ease;
+}
+.site-header.is-scrolled {
+  box-shadow: 0 6px 24px -12px rgba(55, 81, 92, 0.35);
 }
 .site-header a:focus-visible,
 .site-header button:focus-visible {
@@ -209,6 +237,10 @@ body.menu-mobile-ouvert {
     grid-template-areas: "nav logo actions";
     height: clamp(100px, 148vw / 19.2, 148px);
     padding: 0 clamp(32px, 99vw / 19.2, 99px) 0 clamp(40px, 139vw / 19.2, 139px);
+    transition: height 0.3s ease;
+  }
+  .is-scrolled .site-header__inner {
+    height: clamp(80px, 96vw / 19.2, 96px);
   }
 }
 @media (max-width: 1279px) {
@@ -232,6 +264,12 @@ body.menu-mobile-ouvert {
   display: block;
   width: clamp(140px, 209vw / 19.2, 209px);
   height: auto;
+  transition: width 0.3s ease;
+}
+@media (min-width: 1280px) {
+  .is-scrolled .site-branding .custom-logo {
+    width: clamp(110px, 150vw / 19.2, 150px);
+  }
 }
 @media (max-width: 1279px) {
   .site-branding .custom-logo {

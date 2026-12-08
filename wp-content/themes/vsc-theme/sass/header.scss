@@ -36,6 +36,19 @@ body.menu-mobile-ouvert {
   overflow: hidden;
 }
 
+// Les ancres (#section) ne passent pas sous le header sticky.
+html {
+  scroll-padding-top: 110px;
+  @include mobile { scroll-padding-top: 88px; }
+}
+
+// Barre d'admin WordPress (connecté) : le header se colle juste dessous.
+body.admin-bar .site-header {
+  top: 32px;
+  @media (max-width: 782px) { top: 46px; }
+  @media (max-width: 600px) { top: 0; } // la barre défile avec la page sous 600 px
+}
+
 /* ---------- Boutons ---------- */
 .btn {
   display: inline-flex;
@@ -135,10 +148,18 @@ body.menu-mobile-ouvert {
 }
 
 /* ---------- Structure ---------- */
+// Header sticky : reste collé en haut au défilement (desktop et mobile).
+// Une fois la page défilée (.is-scrolled, ajouté par js/header.js), il se compacte et prend une ombre.
 .site-header {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 100;
   background: #fff;
+  transition: box-shadow .3s ease;
+
+  &.is-scrolled {
+    box-shadow: 0 6px 24px -12px rgba($ardoise, .35);
+  }
 
   a:focus-visible,
   button:focus-visible {
@@ -156,6 +177,11 @@ body.menu-mobile-ouvert {
     grid-template-areas: "nav logo actions";
     height: fluid(148, 100);
     padding: 0 fluid(99, 32) 0 fluid(139, 40);
+    transition: height .3s ease;
+
+    .is-scrolled & {
+      height: fluid(96, 80);
+    }
   }
   @include mobile {
     grid-template-columns: 1fr auto;
@@ -177,7 +203,11 @@ body.menu-mobile-ouvert {
     display: block;
     width: fluid(209, 140);
     height: auto;
+    transition: width .3s ease;
 
+    @include desktop {
+      .is-scrolled & { width: fluid(150, 110); }
+    }
     @include mobile {
       width: 109px;
     }

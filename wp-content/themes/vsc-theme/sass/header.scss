@@ -228,24 +228,22 @@ body.menu-mobile-ouvert {
         height: 12px;
       }
 
-      li + li { margin-top: 12px; }
+      // Un trait sous chaque item, sauf le dernier
+      > li {
+        border-bottom: 1px solid $ligne;
+        &:last-child { border-bottom: 0; }
+      }
 
       a {
         display: block;
+        padding: 12px 0;
         font-family: $nunito;
         font-size: 16px;
         line-height: 1.35;
         white-space: nowrap;
       }
-
-      // 1er item = page parente (« Tous nos services », « Info patient ») suivi d'un séparateur
-      > li:first-child {
-        padding-bottom: 16px;
-        border-bottom: 1px solid $ligne;
-        margin-bottom: 16px;
-        > a { font-family: $nunito-bold; font-weight: 700; font-size: 16px; }
-        + li { margin-top: 0; }
-      }
+      > li:first-child > a { padding-top: 0; }
+      > li:last-child > a { padding-bottom: 0; }
     }
 
     > li:hover > .sub-menu,

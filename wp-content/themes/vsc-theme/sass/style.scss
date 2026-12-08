@@ -1,6 +1,9 @@
 @import './statics.scss';
 @import './parts/fonts.scss';
 /**************/
+$ardoise : #37515C !default;
+$bleu    : #7897AB !default;
+$beige   : #C2A878 !default;
 .wpcf7-not-valid-tip{
 	display:none !important;
 }
@@ -74,7 +77,176 @@ body::-webkit-scrollbar-thumb {
   /* ===== FIN DU CSS ===== */
   .sans-transition * { transition: none !important; }
 
+.surtitre {
+  font-family: 'Nunito Bold', 'Nunito Bold', sans-serif;
+  font-weight: 700;
+  font-size: widthCalc(14);
+  line-height: widthCalc(17);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: $beige;
+  margin-bottom: widthCalc(23);
+  @media (max-width: $table-width) { font-size: 13px; line-height: 17px; margin-bottom: 16px; }
+}
+.titre-xl,
+.titre-lg {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 400;
+  color: $bleu;
+  letter-spacing: -.01em;
+}
+.titre-xl {
+  font-size: widthCalc(100);
+  line-height: widthCalc(105);
+  @media (max-width: $table-width) { font-size: 44px; line-height: 48px; }
+}
+.titre-lg {
+  font-size: widthCalc(100);
+  line-height: widthCalc(105);
+  @media (max-width: $table-width) { font-size: 32px; line-height: 38px; } // mobile à confirmer
+}
+.texte {
+  font-family: 'Nunito Regular', sans-serif;
+  font-size: widthCalc(18);
+  line-height: widthCalc(24);
+  color: #000;
+  @media (max-width: $table-width) { font-size: 16px; line-height: 23px; }
 
+  &--bold { font-family: 'Nunito Bold', sans-serif; font-weight: 700; }
+}
 
+.liste-points {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  list-style: none;
+  padding: 0;
 
+  li + li::before {
+    content: "·";
+    margin: 0 widthCalc(6);
+  }
+  @media (max-width: $table-width) {
+    flex-direction: column;
+    li + li::before { content: none; }
+  }
+}
 
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: widthCalc(18);
+  @media (max-width: $table-width) {
+    flex-direction: column;
+    gap: 12px;
+    .btn { width: 100%; }
+  }
+}
+
+.btn--lg {
+  height: widthCalc(59);
+  padding: 0 widthCalc(38);
+  font-family: 'Nunito SemiBold', 'Nunito Bold', sans-serif;
+  font-weight: 600;
+  font-size: widthCalc(16);
+  @media (max-width: $table-width) { height: 59px; padding: 0 24px; font-size: 16px; }
+}
+
+.btn--beige {
+  background: $beige;
+  color: #fff;
+  transition: background-color .25s ease, transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s ease;
+  &:hover, &:focus-visible {
+    background: darken($beige, 6%);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px -8px rgba($beige, .7);
+  }
+  &:active { transform: translateY(0) scale(.98); }
+}
+
+// Reflet lumineux réutilisable (le même que sur « Prendre rendez-vous » du header)
+.btn--reflet {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .3) 50%, transparent 70%);
+    transform: translateX(-120%);
+    animation: btn-reflet 6s ease-in-out 2s infinite;
+    pointer-events: none;
+  }
+  &:hover::after, &:focus-visible::after { animation: btn-reflet-survol .7s ease-out forwards; }
+}
+@keyframes btn-reflet {
+  0%, 80% { transform: translateX(-120%); }
+  100%    { transform: translateX(120%); }
+}
+@keyframes btn-reflet-survol {
+  from { transform: translateX(-120%); }
+  to   { transform: translateX(120%); }
+}
+
+.bloc-intro {
+  text-align: center;
+  padding: widthCalc(110) 0 widthCalc(130); // haut et bas estimés d'après la capture
+
+  .surtitre     { padding: 0 widthCalc(620); }
+  .titre-xl     { padding: 0 widthCalc(360); }
+  > .texte      { padding: widthCalc(50) widthCalc(516) 0; }
+  .liste-points { padding: widthCalc(14) widthCalc(416) 0; }
+  .btn-group    { padding: widthCalc(47) 0 0; }
+
+  // Mobile (maquette 390) : tout le contenu à x 24, largeur 342
+  @media (max-width: $table-width) {
+    padding: 48px 24px 56px;
+
+    .surtitre,
+    .titre-xl     { padding: 0; }
+    > .texte      { padding: 20px 0 0; }
+    .liste-points { padding: 16px 0 0; }
+    .btn-group    { padding: 28px 0 0; }
+  }
+}
+.js-reveal {
+  .reveal {
+    opacity: 0;
+    transform: translateY(widthCalc(24));
+    transition: opacity .8s ease, transform .9s cubic-bezier(.2, .7, .2, 1), letter-spacing 1.2s ease;
+    transition-delay: calc(var(--d, 0) * 120ms);
+    &.is-visible { opacity: 1; transform: none; }
+  }
+  .reveal--d1 { --d: 1; }
+  .reveal--d2 { --d: 2; }
+  .reveal--d3 { --d: 3; }
+  .reveal--d4 { --d: 4; }
+
+  // Le surtitre se resserre en apparaissant
+  .surtitre.reveal { letter-spacing: .32em; &.is-visible { letter-spacing: .12em; } }
+
+  // Les lignes du titre montent depuis un masque, l'une après l'autre
+  .titre-anime.reveal { transform: none; }
+  .titre-anime .ligne > span {
+    transform: translateY(105%);
+    transition: transform 1s cubic-bezier(.2, .7, .2, 1);
+    transition-delay: calc(var(--d, 0) * 120ms + var(--l, 0) * 120ms);
+  }
+  .titre-anime .ligne:nth-child(2) > span { --l: 1; }
+  .titre-anime .ligne:nth-child(3) > span { --l: 2; }
+  .titre-anime.is-visible .ligne > span { transform: none; }
+}
+.titre-anime .ligne {
+  display: block;
+  overflow: hidden;
+  padding-bottom: .06em; // garde les jambages (q, p) visibles
+  > span { display: block; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn--reflet::after { animation: none; display: none; }
+  .btn--beige:hover { transform: none; }
+}

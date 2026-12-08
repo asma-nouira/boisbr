@@ -2,8 +2,44 @@
 /* remove this  example line */
 @font-face {
     font-family: 'Dosis';
-    src: url('## URL ##') format('truetype');
-    font-weight: 500;
+    src: url('/wp-content/themes/vsc-theme/css/fonts/Fraunces_72pt-Regular.ttf') format('truetype');
+    font-weight: 400;
     font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Nunito Regular';
+    src: url('/wp-content/themes/vsc-theme/css/fonts/Nunito/Nunito-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Nunito Bold';
+    src: url('/wp-content/themes/vsc-theme/css/fonts/Nunito/Nunito-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Nunito ExtraBold';
+    src: url('/wp-content/themes/vsc-theme/css/fonts/Nunito/Nunito-ExtraBold.ttf') format('truetype');
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Comfortaa Bold';
+    src: url('/wp-content/themes/vsc-theme/css/fonts/Comfortaa-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Nunito SemiBold';
+    src: url('/wp-content/themes/vsc-theme/css/fonts/Nunito/Nunito-SemiBoldItalic.ttf') format('truetype');
+    font-weight: 600;
+    font-style: italic;
     font-display: swap;
 }

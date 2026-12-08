@@ -120,7 +120,10 @@ add_action( 'widgets_init', 'vsc_theme_widgets_init' );
  * Enqueue scripts and styles.
  */
 function vsc_theme_scripts() {
-	wp_enqueue_style('vsc-header-style',get_template_directory_uri().'/css/header.css',array(),null);
+	// Polices chargées dans le <head> : le header en a besoin dès l'affichage.
+	wp_enqueue_style('vsc-theme-fonts',get_template_directory_uri().'/css/fonts/fonts.css',array(),null);
+	wp_enqueue_style('vsc-header-style',get_template_directory_uri().'/css/header.css',array('vsc-theme-fonts'),null);
+	wp_enqueue_script( 'vsc-theme-header', get_template_directory_uri() . '/js/header.js', array(), null, true );
 	}
 add_action( 'wp_enqueue_scripts', 'vsc_theme_scripts' );
 
@@ -132,13 +135,12 @@ add_action( 'wp_enqueue_scripts', 'vsc_theme_scripts' );
 add_action('wp_footer',function(){
 	wp_enqueue_style('vsc-mobile-style',get_template_directory_uri().'/css/mobile.css',array(),null);
 	wp_enqueue_style('vsc-theme-style',get_template_directory_uri().'/css/style.css',array(),null);
-	wp_enqueue_style('vsc-theme-fonts',get_template_directory_uri().'/css/fonts/fonts.css',array(),null);
 	//////////////// Slick Slider CSS ///////////////
 	// wp_enqueue_style('vsc-theme-slick',get_template_directory_uri().'/slick-slider/slick-theme.css',array(),null);
 		
 
 
-	wp_enqueue_script( 'vsc-theme-navigation', get_template_directory_uri() . '/js/navigation.js', array(), null, true );
+	// navigation.js (_s) remplacé par js/header.js, chargé dans vsc_theme_scripts().
 
 	wp_enqueue_script( 'vsc-theme-skip-link-focus-fix', get_template_directory_uri() . '/js/skip-link-focus-fix.js', array(), null, true );
 	

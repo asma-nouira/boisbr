@@ -1,3 +1,440 @@
 @import './statics.scss';
 
+/* =========================================================
+   HEADER + MENU — Clinique dentaire Boisbriand
+   Maquette Figma : « Header / Nav » (1920 × 148) et « Menu mobile — ouvert (390) »
+   Polices : css/fonts/fonts.css
+   ========================================================= */
 
+// Couleurs de la marque
+$ardoise : #37515C;
+$bleu    : #7897AB;
+$beige   : #C2A878;
+$noir    : #000;
+$ligne   : #E3E8EB;
+
+// Polices (familles déclarées dans fonts.css)
+$nunito      : 'Nunito Regular', 'Nunito', Arial, sans-serif;
+$nunito-bold : 'Nunito Bold', 'Nunito', Arial, sans-serif;
+
+// Point de bascule desktop / burger (garder en phase avec js/header.js)
+$bp-desktop : 1280px;
+
+// Taille fluide : valeur de la maquette 1920 qui rétrécit avec l'écran, sans descendre sous $min.
+@function fluid($px, $min) {
+  @return clamp(#{$min}px, calc(#{$px}vw / 19.2), #{$px}px);
+}
+
+@mixin desktop {
+  @media (min-width: $bp-desktop) { @content; }
+}
+@mixin mobile {
+  @media (max-width: $bp-desktop - 1px) { @content; }
+}
+
+body.menu-mobile-ouvert {
+  overflow: hidden;
+}
+
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: $nunito-bold;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+
+  &--primary {
+    background: $ardoise;
+    color: #fff;
+    &:hover, &:focus-visible { background: darken($ardoise, 6%); }
+  }
+  &--tel {
+    background: $beige;
+    color: #fff;
+    letter-spacing: .04em;
+    &:hover, &:focus-visible { background: darken($beige, 7%); }
+  }
+  &--outline {
+    background: transparent;
+    border-color: $ardoise;
+    color: $ardoise;
+    &:hover, &:focus-visible { background: $ardoise; color: #fff; }
+  }
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: fluid(6, 4);
+
+  &__item {
+    display: block;
+    border-radius: 50%;
+    transition: opacity .2s ease;
+    &:hover, &:focus-visible { opacity: .7; }
+    img {
+      display: block;
+      width: fluid(38, 30);
+      height: auto;
+    }
+  }
+}
+
+/* ---------- Structure ---------- */
+.site-header {
+  position: relative;
+  z-index: 100;
+  background: #fff;
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid $bleu;
+    outline-offset: 3px;
+  }
+}
+
+.site-header__inner {
+  display: grid;
+  align-items: center;
+
+  @include desktop {
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-areas: "nav logo actions";
+    height: fluid(148, 100);
+    padding: 0 fluid(99, 32) 0 fluid(139, 40);
+  }
+  @include mobile {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "logo buttons";
+    height: 72px;
+    padding: 0 24px;
+  }
+}
+
+/* ---------- Logo ---------- */
+.site-branding {
+  grid-area: logo;
+  line-height: 0;
+
+  .custom-logo-link {
+    display: block;
+  }
+  .custom-logo {
+    display: block;
+    width: fluid(209, 140);
+    height: auto;
+
+    @include mobile {
+      width: 109px;
+    }
+  }
+}
+
+/* ---------- Menu principal ---------- */
+.main-navigation {
+  grid-area: nav;
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  a {
+    color: $noir;
+    transition: color .2s ease;
+    &:hover, &:focus-visible { color: $beige; }
+  }
+  .current-menu-item > a,
+  .current-menu-ancestor > a {
+    color: $ardoise;
+  }
+
+  .submenu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: $noir;
+    cursor: pointer;
+
+    svg { transition: transform .2s ease; }
+  }
+  .is-open > .submenu-toggle svg {
+    transform: rotate(180deg);
+  }
+}
+
+.mobile-menu-extra {
+  display: none;
+}
+
+/* ----- Desktop ----- */
+@include desktop {
+  .main-menu {
+    display: flex;
+    align-items: center;
+    gap: fluid(33, 18);
+
+    > li {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: fluid(14, 6);
+
+      > a {
+        font-family: $nunito;
+        font-size: fluid(18, 15);
+        line-height: 1.3;
+        white-space: nowrap;
+        padding: fluid(10, 6) 0;
+      }
+    }
+
+    .submenu-toggle {
+      width: 20px;
+      height: 20px;
+    }
+
+    // Sous-menu (carte au survol)
+    .sub-menu {
+      position: absolute;
+      top: 100%;
+      left: -24px;
+      min-width: 260px;
+      padding: 24px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba($ardoise, .14);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: opacity .2s ease, transform .2s ease, visibility 0s linear .2s;
+
+      // Zone tampon pour garder le survol entre le parent et la carte
+      &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 100%;
+        height: 12px;
+      }
+
+      li + li { margin-top: 12px; }
+
+      a {
+        display: block;
+        font-family: $nunito;
+        font-size: 17px;
+        line-height: 1.35;
+        white-space: nowrap;
+      }
+
+      // 1er item = page parente (« Tous nos services », « Info patient ») suivi d'un séparateur
+      > li:first-child {
+        padding-bottom: 16px;
+        border-bottom: 1px solid $ligne;
+        margin-bottom: 16px;
+        > a { font-family: $nunito-bold; font-weight: 700; font-size: 18px; }
+        + li { margin-top: 0; }
+      }
+    }
+
+    > li:hover > .sub-menu,
+    > li:focus-within > .sub-menu,
+    > li.is-open > .sub-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      transition-delay: 0s;
+    }
+  }
+}
+
+/* ----- Mobile : panneau plein écran sous le header ----- */
+@include mobile {
+  .site-header {
+    position: sticky;
+    top: 0;
+    border-bottom: 1px solid $ligne;
+  }
+
+  .main-navigation {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: calc(100vh - 72px);
+    height: calc(100dvh - 72px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 16px 24px 40px;
+    background: #fff;
+    display: none;
+  }
+  .is-menu-open .main-navigation {
+    display: block;
+  }
+
+  .main-menu > li,
+  .mobile-menu-extra__link {
+    border-bottom: 1px solid $ligne;
+  }
+
+  .main-menu > li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+
+    > a { flex: 1; }
+    .submenu-toggle {
+      width: 40px;
+      height: 40px;
+      margin-right: -8px;
+      svg { width: 16px; height: auto; }
+    }
+  }
+
+  .main-menu > li > a,
+  .mobile-menu-extra__link {
+    display: block;
+    padding: 16px 0;
+    font-family: $nunito-bold;
+    font-weight: 700;
+    font-size: 21px;
+    line-height: 1.35;
+    color: $noir;
+  }
+
+  .sub-menu {
+    display: none;
+    flex-basis: 100%;
+    padding: 0 0 20px 20px;
+
+    li + li { margin-top: 12px; }
+    a {
+      display: block;
+      font-family: $nunito;
+      font-size: 17px;
+      line-height: 1.35;
+    }
+  }
+  .is-open > .sub-menu {
+    display: block;
+  }
+
+  .mobile-menu-extra {
+    display: block;
+
+    &__buttons {
+      display: grid;
+      gap: 12px;
+      margin-top: 32px;
+
+      .btn {
+        height: 59px;
+        font-size: 18px;
+      }
+    }
+    .social-links {
+      gap: 8px;
+      margin-top: 28px;
+      img { width: 38px; }
+    }
+    &__address {
+      margin-top: 16px;
+      font-family: $nunito;
+      font-size: 17px;
+      line-height: 1.35;
+      color: $noir;
+    }
+  }
+}
+
+/* ---------- Actions à droite (desktop) ---------- */
+.header-actions {
+  grid-area: actions;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  @include mobile { display: none; }
+
+  &__link {
+    font-family: $nunito;
+    font-size: fluid(18, 15);
+    color: $noir;
+    white-space: nowrap;
+    margin-right: fluid(26, 14);
+    transition: color .2s ease;
+    &:hover, &:focus-visible { color: $beige; }
+  }
+
+  .btn {
+    height: fluid(40, 34);
+    padding: 0 fluid(24, 14);
+    font-size: fluid(17, 14);
+  }
+  .btn--tel { margin-right: fluid(13, 8); }
+  .btn--primary { margin-right: fluid(10, 6); }
+}
+
+/* ---------- Boutons ronds (mobile) ---------- */
+.header-mobile-buttons {
+  grid-area: buttons;
+  display: none;
+  align-items: center;
+  gap: 12px;
+
+  @include mobile { display: flex; }
+}
+
+.round-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+
+  &--call { background: $beige; }
+  &--menu { background: $ardoise; }
+}
+
+.menu-toggle__bars {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 14px;
+
+  span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: #fff;
+    transition: transform .2s ease, opacity .2s ease, top .2s ease;
+
+    &:nth-child(1) { top: 0; }
+    &:nth-child(2) { top: 6px; }
+    &:nth-child(3) { top: 12px; }
+  }
+}
+.is-menu-open .menu-toggle__bars span {
+  &:nth-child(1) { top: 6px; transform: rotate(45deg); }
+  &:nth-child(2) { opacity: 0; }
+  &:nth-child(3) { top: 6px; transform: rotate(-45deg); }
+}

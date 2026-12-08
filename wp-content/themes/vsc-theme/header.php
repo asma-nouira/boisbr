@@ -28,22 +28,81 @@
 <body <?php body_class(); ?>>
 <div id="page" class="site">
 
+	<?php
+	// Liens du header — à ajuster au besoin.
+	$vsc_icons_dir   = get_template_directory_uri() . '/images/icons';
+	$vsc_tel_label   = '450 437-6446';
+	$vsc_tel_href    = 'tel:+14504376446';
+	$vsc_rdv_url     = '#'; // TODO : lien de prise de rendez-vous en ligne.
+	$vsc_contact_url = home_url( '/nous-joindre/' );
+	$vsc_equipe_url  = home_url( '/notre-equipe/' );
+	$vsc_adresse     = '116, chemin de la Grande-Côte, Boisbriand';
+	$vsc_reseaux     = array(
+		'facebook'  => array( 'url' => '#', 'label' => 'Facebook' ),          // TODO : URL de la page Facebook.
+		'instagram' => array( 'url' => '#', 'label' => 'Instagram' ),         // TODO : URL du compte Instagram.
+		'google'    => array( 'url' => '#', 'label' => 'Fiche Google' ),      // TODO : URL de la fiche Google Business.
+	);
+	?>
 	<header id="masthead" class="site-header">
-		<div class="site-branding">
-			<?php
-			the_custom_logo();
-				?>	
-		</div><!-- .site-branding -->
+		<div class="site-header__inner">
 
-		<nav id="site-navigation" class="main-navigation">
-			<button class="menu-toggle" aria-controls="primary-menu" aria-expanded="false"><?php esc_html_e( 'Primary Menu', 'vsc-theme' ); ?></button>
-			<?php
-			wp_nav_menu( array(
-				'theme_location' => 'menu-1',
-				'menu_id'        => 'primary-menu',
-			) );
-			?>
-		</nav><!-- #site-navigation -->
+			<nav id="site-navigation" class="main-navigation" aria-label="<?php esc_attr_e( 'Menu principal', 'vsc-theme' ); ?>">
+				<?php
+				wp_nav_menu( array(
+					'theme_location' => 'menu-1',
+					'menu_id'        => 'primary-menu',
+					'menu_class'     => 'main-menu',
+					'container'      => false,
+					'depth'          => 2,
+					'fallback_cb'    => false,
+				) );
+				?>
+
+				<?php // Contenu affiché seulement dans le menu mobile. ?>
+				<div class="mobile-menu-extra">
+					<a class="mobile-menu-extra__link" href="<?php echo esc_url( $vsc_contact_url ); ?>"><?php esc_html_e( 'Nous joindre', 'vsc-theme' ); ?></a>
+					<div class="mobile-menu-extra__buttons">
+						<a class="btn btn--primary" href="<?php echo esc_url( $vsc_rdv_url ); ?>"><?php esc_html_e( 'Prendre rendez-vous', 'vsc-theme' ); ?></a>
+						<a class="btn btn--outline" href="<?php echo esc_url( $vsc_equipe_url ); ?>"><?php esc_html_e( 'Découvrir l’équipe', 'vsc-theme' ); ?></a>
+					</div>
+					<div class="social-links">
+						<?php foreach ( array( 'facebook', 'instagram' ) as $vsc_reseau ) : ?>
+							<a class="social-links__item" href="<?php echo esc_url( $vsc_reseaux[ $vsc_reseau ]['url'] ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( $vsc_reseaux[ $vsc_reseau ]['label'] ); ?>">
+								<img src="<?php echo esc_url( $vsc_icons_dir . '/' . $vsc_reseau . '.svg' ); ?>" width="38" height="38" alt="">
+							</a>
+						<?php endforeach; ?>
+					</div>
+					<p class="mobile-menu-extra__address"><?php echo esc_html( $vsc_adresse ); ?></p>
+				</div>
+			</nav><!-- #site-navigation -->
+
+			<div class="site-branding">
+				<?php the_custom_logo(); ?>
+			</div><!-- .site-branding -->
+
+			<div class="header-actions">
+				<a class="header-actions__link" href="<?php echo esc_url( $vsc_contact_url ); ?>"><?php esc_html_e( 'Nous joindre', 'vsc-theme' ); ?></a>
+				<a class="btn btn--tel" href="<?php echo esc_attr( $vsc_tel_href ); ?>"><?php echo esc_html( $vsc_tel_label ); ?></a>
+				<a class="btn btn--primary btn--small" href="<?php echo esc_url( $vsc_rdv_url ); ?>"><?php esc_html_e( 'Prendre rendez-vous', 'vsc-theme' ); ?></a>
+				<div class="social-links">
+					<?php foreach ( $vsc_reseaux as $vsc_reseau => $vsc_info ) : ?>
+						<a class="social-links__item" href="<?php echo esc_url( $vsc_info['url'] ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( $vsc_info['label'] ); ?>">
+							<img src="<?php echo esc_url( $vsc_icons_dir . '/' . $vsc_reseau . '.svg' ); ?>" width="38" height="38" alt="">
+						</a>
+					<?php endforeach; ?>
+				</div>
+			</div><!-- .header-actions -->
+
+			<div class="header-mobile-buttons">
+				<a class="round-btn round-btn--call" href="<?php echo esc_attr( $vsc_tel_href ); ?>" aria-label="<?php echo esc_attr( sprintf( __( 'Appeler la clinique au %s', 'vsc-theme' ), $vsc_tel_label ) ); ?>">
+					<img src="<?php echo esc_url( $vsc_icons_dir . '/phone.svg' ); ?>" width="20" height="20" alt="">
+				</a>
+				<button class="round-btn round-btn--menu menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="<?php esc_attr_e( 'Ouvrir le menu', 'vsc-theme' ); ?>">
+					<span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+				</button>
+			</div>
+
+		</div>
 	</header><!-- #masthead -->
 
 	<div id="content" class="site-content">

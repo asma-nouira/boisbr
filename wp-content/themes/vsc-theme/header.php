@@ -16,11 +16,12 @@
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="profile" href="https://gmpg.org/xfn/11">
-    <link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#7897AB">
+	<?php $vsc_icons = get_template_directory_uri(); ?>
+	<link rel="icon" href="<?php echo esc_url( $vsc_icons . '/favicon.ico' ); ?>" sizes="any">
+	<link rel="icon" href="<?php echo esc_url( $vsc_icons . '/favicon.svg' ); ?>" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="<?php echo esc_url( $vsc_icons . '/apple-touch-icon.png' ); ?>">
+	<link rel="manifest" href="<?php echo esc_url( $vsc_icons . '/site.webmanifest' ); ?>">
+	<meta name="theme-color" content="#7897AB">
 	<?php wp_head(); ?>
 </head>
 

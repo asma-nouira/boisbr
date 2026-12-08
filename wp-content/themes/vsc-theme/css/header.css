@@ -522,6 +522,9 @@ body.admin-bar .site-header {
 }
 .header-actions .btn--tel {
   margin-right: clamp(8px, 13vw / 19.2, 13px);
+  font-family: "Nunito SemiBold", "Nunito Bold", "Nunito", Arial, sans-serif;
+  font-weight: 600;
+  font-size: 15px;
 }
 .header-actions .btn--primary {
   margin-right: clamp(6px, 10vw / 19.2, 10px);

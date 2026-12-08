@@ -36,8 +36,16 @@
     font-style: normal;
     font-display: swap;
 }
+/* Nunito SemiBold droit : fichier Nunito-SemiBold.ttf à ajouter dans css/fonts/Nunito/ */
 @font-face {
     font-family: 'Nunito SemiBold';
+    src: url('/wp-content/themes/vsc-theme/css/fonts/Nunito/Nunito-SemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Nunito SemiBold Italic';
     src: url('/wp-content/themes/vsc-theme/css/fonts/Nunito/Nunito-SemiBoldItalic.ttf') format('truetype');
     font-weight: 600;
     font-style: italic;

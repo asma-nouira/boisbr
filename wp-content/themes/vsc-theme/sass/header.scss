@@ -16,6 +16,7 @@ $ligne   : #E3E8EB;
 // Polices (familles déclarées dans fonts.css)
 $nunito      : 'Nunito Regular', 'Nunito', Arial, sans-serif;
 $nunito-bold : 'Nunito Bold', 'Nunito', Arial, sans-serif;
+$nunito-semi : 'Nunito SemiBold', 'Nunito Bold', 'Nunito', Arial, sans-serif;
 
 // Point de bascule desktop / burger (garder en phase avec js/header.js)
 $bp-desktop : 1280px;
@@ -460,7 +461,12 @@ body.admin-bar .site-header {
     padding: 0 fluid(24, 14);
     font-size: fluid(17, 14);
   }
-  .btn--tel { margin-right: fluid(13, 8); }
+  .btn--tel {
+    margin-right: fluid(13, 8);
+    font-family: $nunito-semi;
+    font-weight: 600;
+    font-size: 15px;
+  }
   .btn--primary { margin-right: fluid(10, 6); }
 }
 

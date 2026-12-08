@@ -54,15 +54,6 @@
   window.__jouerHero = jouer;
 })();
 /* ===== FIN JS ===== */
-
-document.querySelector('.replay').addEventListener('click', function () {
-  var b = document.querySelector('.hero-clinique');
-  b.classList.add('sans-transition');
-  b.classList.remove('is-visible');
-  void b.offsetWidth;
-  b.classList.remove('sans-transition');
-  setTimeout(function () { window.__jouerHero(b); }, 50);
-});
 </script>
 </body>
 </html>

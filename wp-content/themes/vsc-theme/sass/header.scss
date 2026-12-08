@@ -191,7 +191,7 @@ body.menu-mobile-ouvert {
 
       > a {
         font-family: $nunito;
-        font-size: fluid(18, 15);
+        font-size: 16px;
         line-height: 1.3;
         white-space: nowrap;
         padding: fluid(10, 6) 0;
@@ -233,7 +233,7 @@ body.menu-mobile-ouvert {
       a {
         display: block;
         font-family: $nunito;
-        font-size: 17px;
+        font-size: 16px;
         line-height: 1.35;
         white-space: nowrap;
       }
@@ -243,7 +243,7 @@ body.menu-mobile-ouvert {
         padding-bottom: 16px;
         border-bottom: 1px solid $ligne;
         margin-bottom: 16px;
-        > a { font-family: $nunito-bold; font-weight: 700; font-size: 18px; }
+        > a { font-family: $nunito-bold; font-weight: 700; font-size: 16px; }
         + li { margin-top: 0; }
       }
     }
@@ -371,7 +371,7 @@ body.menu-mobile-ouvert {
 
   &__link {
     font-family: $nunito;
-    font-size: fluid(18, 15);
+    font-size: 16px;
     color: $noir;
     white-space: nowrap;
     margin-right: fluid(26, 14);

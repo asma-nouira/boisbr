@@ -1,4 +1,5 @@
 @import './statics.scss';
+@import './parts/fonts.scss'; // widthCalc() : valeur maquette / 1920 → calc(Xvw / 19.2)
 
 /* =========================================================
    HEADER + MENU — Clinique dentaire Boisbriand
@@ -21,10 +22,8 @@ $nunito-semi : 'Nunito SemiBold', 'Nunito Bold', 'Nunito', Arial, sans-serif;
 // Point de bascule desktop / burger (garder en phase avec js/header.js)
 $bp-desktop : 1280px;
 
-// Taille fluide : valeur de la maquette 1920 qui rétrécit avec l'écran, sans descendre sous $min.
-@function fluid($px, $min) {
-  @return clamp(#{$min}px, calc(#{$px}vw / 19.2), #{$px}px);
-}
+// Desktop : toutes les tailles = valeur de la maquette 1920 passée dans widthCalc() (÷ 1920).
+// Mobile  : valeurs en px de la maquette 390.
 
 @mixin desktop {
   @media (min-width: $bp-desktop) { @content; }
@@ -39,7 +38,7 @@ body.menu-mobile-ouvert {
 
 // Les ancres (#section) ne passent pas sous le header sticky.
 html {
-  scroll-padding-top: 110px;
+  scroll-padding-top: widthCalc(110);
   @include mobile { scroll-padding-top: 88px; }
 }
 
@@ -133,7 +132,7 @@ body.admin-bar .site-header {
 .social-links {
   display: flex;
   align-items: center;
-  gap: fluid(6, 4);
+  gap: widthCalc(6);
 
   &__item {
     display: block;
@@ -142,7 +141,7 @@ body.admin-bar .site-header {
     &:hover, &:focus-visible { opacity: .7; }
     img {
       display: block;
-      width: fluid(38, 30);
+      width: widthCalc(38);
       height: auto;
     }
   }
@@ -176,12 +175,12 @@ body.admin-bar .site-header {
   @include desktop {
     grid-template-columns: 1fr auto 1fr;
     grid-template-areas: "nav logo actions";
-    height: fluid(148, 100);
-    padding: 0 fluid(99, 32) 0 fluid(139, 40);
+    height: widthCalc(148);
+    padding: 0 widthCalc(99) 0 widthCalc(139);
     transition: height .3s ease;
 
     .is-scrolled & {
-      height: fluid(96, 80);
+      height: widthCalc(96);
     }
   }
   @include mobile {
@@ -202,12 +201,12 @@ body.admin-bar .site-header {
   }
   .custom-logo {
     display: block;
-    width: fluid(209, 140);
+    width: widthCalc(209);
     height: auto;
     transition: width .3s ease;
 
     @include desktop {
-      .is-scrolled & { width: fluid(150, 110); }
+      .is-scrolled & { width: widthCalc(150); }
     }
     @include mobile {
       width: 109px;
@@ -260,37 +259,38 @@ body.admin-bar .site-header {
   .main-menu {
     display: flex;
     align-items: center;
-    gap: fluid(33, 18);
+    gap: widthCalc(33);
 
     > li {
       position: relative;
       display: flex;
       align-items: center;
-      gap: fluid(14, 6);
+      gap: widthCalc(14);
 
       > a {
         font-family: $nunito;
-        font-size: 16px;
+        font-size: widthCalc(16);
         line-height: 1.3;
         white-space: nowrap;
-        padding: fluid(10, 6) 0;
+        padding: widthCalc(10) 0;
       }
     }
 
     .submenu-toggle {
-      width: 20px;
-      height: 20px;
+      width: widthCalc(20);
+      height: widthCalc(20);
+      svg { width: widthCalc(12); height: auto; }
     }
 
-    // Sous-menu (carte au survol)
+    // Sous-menu (carte au survol) — « Sous-menu — Nos services » : 360 de large, marges 24
     .sub-menu {
       position: absolute;
       top: 100%;
-      left: -24px;
-      min-width: 260px;
-      padding: 24px;
+      left: widthCalc(-24);
+      min-width: widthCalc(260);
+      padding: widthCalc(24);
       background: #fff;
-      border-radius: 16px;
+      border-radius: widthCalc(16);
       box-shadow: 0 12px 32px rgba($ardoise, .14);
       opacity: 0;
       visibility: hidden;
@@ -304,7 +304,7 @@ body.admin-bar .site-header {
         left: 0;
         right: 0;
         bottom: 100%;
-        height: 12px;
+        height: widthCalc(12);
       }
 
       // Un trait sous chaque item, sauf le dernier
@@ -315,9 +315,9 @@ body.admin-bar .site-header {
 
       a {
         display: block;
-        padding: 12px 0;
+        padding: widthCalc(12) 0;
         font-family: $nunito;
-        font-size: 16px;
+        font-size: widthCalc(16);
         line-height: 1.35;
         white-space: nowrap;
       }
@@ -448,26 +448,26 @@ body.admin-bar .site-header {
 
   &__link {
     font-family: $nunito;
-    font-size: 16px;
+    font-size: widthCalc(16);
     color: $noir;
     white-space: nowrap;
-    margin-right: fluid(26, 14);
+    margin-right: widthCalc(26);
     transition: color .2s ease;
     &:hover, &:focus-visible { color: $beige; }
   }
 
   .btn {
-    height: fluid(40, 34);
-    padding: 0 fluid(24, 14);
-    font-size: fluid(17, 14);
+    height: widthCalc(40);
+    padding: 0 widthCalc(24);
+    font-size: widthCalc(17);
   }
   .btn--tel {
-    margin-right: fluid(13, 8);
+    margin-right: widthCalc(13);
     font-family: $nunito-semi;
     font-weight: 600;
-    font-size: 15px;
+    font-size: widthCalc(15);
   }
-  .btn--primary { margin-right: fluid(10, 6); }
+  .btn--primary { margin-right: widthCalc(10); }
 }
 
 /* ---------- Boutons ronds (mobile) ---------- */

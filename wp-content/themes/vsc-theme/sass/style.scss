@@ -295,6 +295,27 @@ body{
   }
 }
 
+.galerie-defilante {
+  --gap: #{widthCalc(24)};
+  flex: 1 1 auto;
+  display: flex;
+  gap: var(--gap);
+  align-self: stretch;
+  min-width: 0;
+
+  @media (max-width: $table-width) {
+    --gap: 12px;
+    flex: none;
+    height: 520px;
+    margin: 0 -24px -48px; // la galerie touche les bords et le bas du bloc
+    padding: 0 24px;
+  }
+}
+.galerie-defilante__col {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+}
 .galerie-defilante__piste {
   display: flex;
   flex-direction: column;

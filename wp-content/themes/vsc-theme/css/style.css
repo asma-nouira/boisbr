@@ -588,6 +588,30 @@ body {
   }
 }
 
+.galerie-defilante {
+  --gap: calc(24vw / 19.2);
+  flex: 1 1 auto;
+  display: flex;
+  gap: var(--gap);
+  align-self: stretch;
+  min-width: 0;
+}
+@media (max-width: 767px) {
+  .galerie-defilante {
+    --gap: 12px;
+    flex: none;
+    height: 520px;
+    margin: 0 -24px -48px;
+    padding: 0 24px;
+  }
+}
+
+.galerie-defilante__col {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
 .galerie-defilante__piste {
   display: flex;
   flex-direction: column;

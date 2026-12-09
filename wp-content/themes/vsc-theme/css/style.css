@@ -811,6 +811,9 @@ body {
   visibility: hidden;
 }
 .carte-soin__corps {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
   padding: 0 calc(20vw / 19.2) 0 calc(15vw / 19.2);
 }
 .carte-soin__titre {
@@ -835,6 +838,7 @@ body {
   line-height: calc(24vw / 19.2);
   padding-right: calc(10vw / 19.2);
   color: #000;
+  min-height: calc(120vw / 19.2);
 }
 @media (max-width: 767px) {
   .carte-soin__texte {
@@ -845,8 +849,10 @@ body {
 .carte-soin__lien {
   display: inline-flex;
   align-items: center;
+  align-self: flex-start;
   gap: calc(10vw / 19.2);
-  margin-top: calc(32vw / 19.2);
+  margin-top: auto;
+  padding-top: calc(32vw / 19.2);
   font-family: "Nunito Regular", sans-serif;
   font-size: calc(16vw / 19.2);
   line-height: 1;
@@ -855,7 +861,7 @@ body {
 @media (max-width: 767px) {
   .carte-soin__lien {
     gap: 8px;
-    margin-top: 20px;
+    padding-top: 20px;
     font-size: 15px;
   }
 }

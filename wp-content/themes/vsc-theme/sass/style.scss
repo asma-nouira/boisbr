@@ -469,7 +469,14 @@ body{
     }
   }
 
-  &__corps { padding: 0 widthCalc(20) 0 widthCalc(15); }
+  // Le corps prend toute la hauteur restante : le lien est poussé en bas,
+  // donc les 4 « En savoir plus » sont alignés peu importe la longueur du texte.
+  &__corps {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 0 widthCalc(20) 0 widthCalc(15);
+  }
 
   &__titre {
     font-family: 'Fraunces', Georgia, serif;
@@ -488,6 +495,7 @@ body{
     line-height: widthCalc(24);
     padding-right: widthCalc(10);
     color: #000;
+    min-height: widthCalc(120);
     @media (max-width: $table-width) { font-size: 15px; line-height: 22px; }
   }
 
@@ -495,13 +503,15 @@ body{
   &__lien {
     display: inline-flex;
     align-items: center;
+    align-self: flex-start;
     gap: widthCalc(10);
-    margin-top: widthCalc(32);
+    margin-top: auto;              // collé en bas de la carte
+    padding-top: widthCalc(32);    // espace minimum sous le texte le plus long
     font-family: 'Nunito Regular', sans-serif;
     font-size: widthCalc(16);
     line-height: 1;
     color: $beige;
-    @media (max-width: $table-width) { gap: 8px; margin-top: 20px; font-size: 15px; }
+    @media (max-width: $table-width) { gap: 8px; padding-top: 20px; font-size: 15px; }
 
     &::after {
       content: "";

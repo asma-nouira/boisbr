@@ -249,13 +249,13 @@ body{
   }
 }
 .notre-clinique__texte {
-  flex: 0 0 widthCalc(610);
-  margin-right: widthCalc(46);
+  padding-top:widthCalc(190);
+  margin-right: widthCalc(47)!important;
 
   .texte p + p { margin-top: widthCalc(24); }
 
   @media (max-width: $table-width) {
-    flex: none;
+    padding-top: 50px;
     margin-right: 0;
     .texte p + p { margin-top: 18px; }
   }

@@ -553,9 +553,9 @@ body {
 
 .notre-clinique__chiffres {
   display: flex;
-  gap: calc(52vw / 19.2);
+  gap: calc(38vw / 19.2);
   list-style: none;
-  padding: calc(42vw / 19.2) 0 0;
+  padding: calc(36vw / 19.2) 0 0;
 }
 .notre-clinique__chiffres strong {
   display: block;

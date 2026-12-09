@@ -207,7 +207,7 @@ body::-webkit-scrollbar-thumb {
   padding: 0 calc(360vw / 19.2);
 }
 .bloc-intro .texte {
-  padding: calc(50vw / 19.2) calc(516vw / 19.2) 0;
+  padding: calc(50vw / 19.2) calc(416vw / 19.2) 0;
 }
 .bloc-intro .liste-points {
   padding: calc(14vw / 19.2) calc(416vw / 19.2) 0;

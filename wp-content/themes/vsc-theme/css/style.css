@@ -223,7 +223,7 @@ body::-webkit-scrollbar-thumb {
   .bloc-intro .titre-xl {
     padding: 0;
   }
-  .bloc-intro > .texte {
+  .bloc-intro .texte {
     padding: 20px 0 0;
   }
   .bloc-intro .liste-points {

@@ -1,0 +1,69 @@
+/* ==========================================================================
+   Typographie de base — définie UNE seule fois pour tout le site.
+   Dans un bloc, on n'écrit que ce qui change (couleur, alignement, marge…).
+
+   Utilisation dans Visual Composer :
+     <h1>…</h1>  ou n'importe quelle balise avec class="h1"
+     <h2>…</h2>  ou class="h2"   (ex. un <p class="h2"> qui doit avoir le look d'un h2)
+     <p class="surtitre">…</p>
+     <div class="texte">…</div>
+
+   .titre-xl reste un alias de h1 pour ne pas briser le contenu déjà placé dans VC.
+   .titre-lg : 100 px en desktop (comme h1), 32 px en mobile (comme h2).
+   ========================================================================== */
+
+// Base commune à tous les titres en Fraunces
+$ardoise : #37515C !default;
+$bleu    : #7897AB !default;
+$beige   : #C2A878 !default;
+%titre-base {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -.01em;
+  color: $bleu;
+  margin: 0;
+}
+
+h1, .h1, .titre-xl {
+  @extend %titre-base;
+  font-size: widthCalc(100);
+  line-height: widthCalc(105);
+  @media (max-width: $table-width) { font-size: 44px; line-height: 48px; }
+}
+
+h2, .h2 {
+  @extend %titre-base;
+  font-size: widthCalc(50);
+  line-height: widthCalc(54);
+  @media (max-width: $table-width) { font-size: 32px; line-height: 38px; }
+}
+
+// Grand titre : même taille qu'un h1 en desktop, plus petit en mobile
+.titre-lg {
+  @extend %titre-base;
+  font-size: widthCalc(100);
+  line-height: widthCalc(105);
+  @media (max-width: $table-width) { font-size: 32px; line-height: 38px; }
+}
+
+.surtitre {
+  font-family: 'Nunito Bold', sans-serif;
+  font-weight: 700;
+  font-size: widthCalc(14);
+  line-height: widthCalc(17);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: $beige;
+  margin-bottom: widthCalc(23);
+  @media (max-width: $table-width) { font-size: 13px; line-height: 17px; margin-bottom: 16px; }
+}
+
+.texte {
+  font-family: 'Nunito Regular', sans-serif;
+  font-size: widthCalc(18);
+  line-height: widthCalc(24);
+  color: #000;
+  @media (max-width: $table-width) { font-size: 16px; line-height: 23px; }
+
+  &--bold { font-family: 'Nunito Bold', sans-serif; font-weight: 700; }
+}

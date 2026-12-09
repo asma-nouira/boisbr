@@ -69,6 +69,95 @@ ul {
   height: auto;
 }
 
+/* ==========================================================================
+   Typographie de base — définie UNE seule fois pour tout le site.
+   Dans un bloc, on n'écrit que ce qui change (couleur, alignement, marge…).
+
+   Utilisation dans Visual Composer :
+     <h1>…</h1>  ou n'importe quelle balise avec class="h1"
+     <h2>…</h2>  ou class="h2"   (ex. un <p class="h2"> qui doit avoir le look d'un h2)
+     <p class="surtitre">…</p>
+     <div class="texte">…</div>
+
+   .titre-xl reste un alias de h1 pour ne pas briser le contenu déjà placé dans VC.
+   .titre-lg : 100 px en desktop (comme h1), 32 px en mobile (comme h2).
+   ========================================================================== */
+.titre-lg, h2, .h2, h1, .h1, .titre-xl {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: #7897AB;
+  margin: 0;
+}
+
+h1, .h1, .titre-xl {
+  font-size: calc(100vw / 19.2);
+  line-height: calc(105vw / 19.2);
+}
+@media (max-width: 767px) {
+  h1, .h1, .titre-xl {
+    font-size: 44px;
+    line-height: 48px;
+  }
+}
+
+h2, .h2 {
+  font-size: calc(50vw / 19.2);
+  line-height: calc(54vw / 19.2);
+}
+@media (max-width: 767px) {
+  h2, .h2 {
+    font-size: 32px;
+    line-height: 38px;
+  }
+}
+
+.titre-lg {
+  font-size: calc(100vw / 19.2);
+  line-height: calc(105vw / 19.2);
+}
+@media (max-width: 767px) {
+  .titre-lg {
+    font-size: 32px;
+    line-height: 38px;
+  }
+}
+
+.surtitre {
+  font-family: "Nunito Bold", sans-serif;
+  font-weight: 700;
+  font-size: calc(14vw / 19.2);
+  line-height: calc(17vw / 19.2);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #C2A878;
+  margin-bottom: calc(23vw / 19.2);
+}
+@media (max-width: 767px) {
+  .surtitre {
+    font-size: 13px;
+    line-height: 17px;
+    margin-bottom: 16px;
+  }
+}
+
+.texte {
+  font-family: "Nunito Regular", sans-serif;
+  font-size: calc(18vw / 19.2);
+  line-height: calc(24vw / 19.2);
+  color: #000;
+}
+@media (max-width: 767px) {
+  .texte {
+    font-size: 16px;
+    line-height: 23px;
+  }
+}
+.texte--bold {
+  font-family: "Nunito Bold", sans-serif;
+  font-weight: 700;
+}
+
 /**************/
 .wpcf7-not-valid-tip {
   display: none !important;
@@ -121,6 +210,14 @@ body::-webkit-scrollbar-thumb {
   background-color: #7897AB; /* color of the scroll thumb */
   border-radius: 20px; /* roundness of the scroll thumb */
   border: 5px solid #C2A878; /* creates padding around scroll thumb */
+}
+
+body {
+  color: #000000;
+  font-family: "Nunito Regular";
+  font-weight: 400;
+  font-size: 0.9375vw;
+  line-height: 1.33;
 }
 
 /***************/
@@ -239,71 +336,6 @@ body::-webkit-scrollbar-thumb {
   .bloc-intro .btn-group {
     padding: 28px 0 0;
   }
-}
-
-.surtitre {
-  font-family: "Nunito Bold", "Nunito Bold", sans-serif;
-  font-weight: 700;
-  font-size: calc(14vw / 19.2);
-  line-height: calc(17vw / 19.2);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #C2A878;
-  margin-bottom: calc(23vw / 19.2);
-}
-@media (max-width: 767px) {
-  .surtitre {
-    font-size: 13px;
-    line-height: 17px;
-    margin-bottom: 16px;
-  }
-}
-
-.titre-xl,
-.titre-lg {
-  font-family: "Fraunces", Georgia, serif;
-  font-weight: 400;
-  color: #7897AB;
-  letter-spacing: -0.01em;
-}
-
-.titre-xl {
-  font-size: calc(100vw / 19.2);
-  line-height: calc(105vw / 19.2);
-}
-@media (max-width: 767px) {
-  .titre-xl {
-    font-size: 44px;
-    line-height: 48px;
-  }
-}
-
-.titre-lg {
-  font-size: calc(100vw / 19.2);
-  line-height: calc(105vw / 19.2);
-}
-@media (max-width: 767px) {
-  .titre-lg {
-    font-size: 32px;
-    line-height: 38px;
-  }
-}
-
-.texte {
-  font-family: "Nunito Regular", sans-serif;
-  font-size: calc(18vw / 19.2);
-  line-height: calc(24vw / 19.2);
-  color: #000;
-}
-@media (max-width: 767px) {
-  .texte {
-    font-size: 16px;
-    line-height: 23px;
-  }
-}
-.texte--bold {
-  font-family: "Nunito Bold", sans-serif;
-  font-weight: 700;
 }
 
 .liste-points {
@@ -468,6 +500,223 @@ body::-webkit-scrollbar-thumb {
   }
   .btn--beige:hover {
     transform: none;
+  }
+}
+/* ===== Bloc « Notre clinique » + galerie qui défile vers le haut =====
+   HTML : blocs-vc/notre-clinique.html — JS : js/header.js */
+.notre-clinique {
+  display: flex;
+  align-items: center;
+  height: calc(1076vw / 19.2);
+  padding: 0 calc(126vw / 19.2) 0 calc(174vw / 19.2);
+  overflow: hidden;
+}
+.notre-clinique .surtitre {
+  color: #000;
+}
+@media (max-width: 767px) {
+  .notre-clinique {
+    flex-direction: column;
+    align-items: stretch;
+    height: auto;
+    padding: 48px 24px;
+    gap: 40px;
+  }
+}
+
+.notre-clinique__texte {
+  flex: 0 0 calc(610vw / 19.2);
+  margin-right: calc(46vw / 19.2);
+}
+.notre-clinique__texte .texte p + p {
+  margin-top: calc(24vw / 19.2);
+}
+@media (max-width: 767px) {
+  .notre-clinique__texte {
+    flex: none;
+    margin-right: 0;
+  }
+  .notre-clinique__texte .texte p + p {
+    margin-top: 18px;
+  }
+}
+
+.notre-clinique__titre {
+  color: #000;
+  margin-bottom: calc(30vw / 19.2);
+}
+@media (max-width: 767px) {
+  .notre-clinique__titre {
+    margin-bottom: 20px;
+  }
+}
+
+.notre-clinique__chiffres {
+  display: flex;
+  gap: calc(52vw / 19.2);
+  list-style: none;
+  padding: calc(42vw / 19.2) 0 0;
+}
+.notre-clinique__chiffres strong {
+  display: block;
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 400;
+  font-size: calc(26vw / 19.2);
+  line-height: calc(32vw / 19.2);
+  margin-bottom: calc(8vw / 19.2);
+}
+.notre-clinique__chiffres span {
+  display: block;
+  max-width: calc(140vw / 19.2);
+  font-family: "Nunito Regular", sans-serif;
+  font-size: calc(15vw / 19.2);
+  line-height: calc(20vw / 19.2);
+}
+@media (max-width: 767px) {
+  .notre-clinique__chiffres {
+    flex-wrap: wrap;
+    gap: 20px 28px;
+    padding-top: 28px;
+  }
+  .notre-clinique__chiffres strong {
+    font-size: 22px;
+    line-height: 28px;
+    margin-bottom: 4px;
+  }
+  .notre-clinique__chiffres span {
+    max-width: 140px;
+    font-size: 14px;
+    line-height: 19px;
+  }
+}
+
+.galerie-defilante {
+  --gap: calc(24vw / 19.2);
+  flex: 1 1 auto;
+  display: flex;
+  gap: var(--gap);
+  align-self: stretch;
+  min-width: 0;
+}
+@media (max-width: 767px) {
+  .galerie-defilante {
+    --gap: 12px;
+    flex: none;
+    height: 520px;
+    margin: 0 -24px -48px;
+    padding: 0 24px;
+  }
+}
+
+.galerie-defilante__col {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.galerie-defilante__piste {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.galerie-defilante__item {
+  margin: 0;
+  aspect-ratio: 470/380;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.25);
+}
+@media (max-width: 767px) {
+  .galerie-defilante__item {
+    border-radius: 12px;
+  }
+}
+.galerie-defilante__item--haut {
+  aspect-ratio: 470/770;
+}
+.galerie-defilante__item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.galerie-defilante__item img[src=""] {
+  visibility: hidden;
+}
+
+.galerie-defilante.est-anime .galerie-defilante__piste {
+  animation: galerie-monte var(--duree, 40s) linear infinite;
+  will-change: transform;
+}
+.galerie-defilante.est-anime .galerie-defilante__col:nth-child(2) .galerie-defilante__piste {
+  animation-delay: calc(var(--duree, 40s) * -0.35);
+}
+.galerie-defilante.est-anime.est-pause .galerie-defilante__piste, .galerie-defilante.est-anime.est-arretee .galerie-defilante__piste {
+  animation-play-state: paused;
+}
+@media (hover: hover) {
+  .galerie-defilante.est-anime:hover .galerie-defilante__piste {
+    animation-play-state: paused;
+  }
+}
+
+.galerie-defilante {
+  position: relative;
+}
+
+.galerie-defilante__pause {
+  position: absolute;
+  right: calc(16vw / 19.2);
+  bottom: calc(16vw / 19.2);
+  z-index: 2;
+  width: calc(44vw / 19.2);
+  height: calc(44vw / 19.2);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+}
+.galerie-defilante__pause:hover, .galerie-defilante__pause:focus-visible {
+  opacity: 1;
+}
+.galerie-defilante__pause:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}
+.galerie-defilante__pause::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 32%;
+  height: 36%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(90deg, #000 35%, transparent 35% 65%, #000 65%);
+}
+.galerie-defilante__pause[aria-pressed=true]::before {
+  left: 54%;
+  width: 30%;
+  background: #000;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+@media (max-width: 767px) {
+  .galerie-defilante__pause {
+    right: 36px;
+    bottom: 12px;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@keyframes galerie-monte {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-50% - var(--gap) / 2));
   }
 }
 /*# sourceMappingURL=../css/style.css.map */

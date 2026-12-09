@@ -1,9 +1,11 @@
 @import './statics.scss';
 @import './parts/fonts.scss';
+@import './parts/typographie.scss';
 /**************/
 $ardoise : #37515C !default;
 $bleu    : #7897AB !default;
 $beige   : #C2A878 !default;
+ // h1, h2, surtitre, texte : styles communs du site
 .wpcf7-not-valid-tip{
 	display:none !important;
 }
@@ -52,6 +54,13 @@ body::-webkit-scrollbar-thumb {
 	background-color: #7897AB; /* color of the scroll thumb */
 	border-radius: 20px; /* roundness of the scroll thumb */
 	border: 5px solid #C2A878; /* creates padding around scroll thumb */
+}
+body{
+  color:#000000;
+  font-family: 'Nunito Regular';
+  font-weight:400 ;
+  font-size: calc(18vw / 19.2);
+  line-height: 1.33;
 }
 /***************/
  .hero-clinique { position: relative; overflow: hidden; aspect-ratio: 998 / 483; }
@@ -103,43 +112,7 @@ body::-webkit-scrollbar-thumb {
     .btn-group    { padding: 28px 0 0; }
   }
 }
-.surtitre {
-  font-family: 'Nunito Bold', 'Nunito Bold', sans-serif;
-  font-weight: 700;
-  font-size: widthCalc(14);
-  line-height: widthCalc(17);
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: $beige;
-  margin-bottom: widthCalc(23);
-  @media (max-width: $table-width) { font-size: 13px; line-height: 17px; margin-bottom: 16px; }
-}
-.titre-xl,
-.titre-lg {
-  font-family: 'Fraunces', Georgia, serif;
-  font-weight: 400;
-  color: $bleu;
-  letter-spacing: -.01em;
-}
-.titre-xl {
-  font-size: widthCalc(100);
-  line-height: widthCalc(105);
-  @media (max-width: $table-width) { font-size: 44px; line-height: 48px; }
-}
-.titre-lg {
-  font-size: widthCalc(100);
-  line-height: widthCalc(105);
-  @media (max-width: $table-width) { font-size: 32px; line-height: 38px; } // mobile à confirmer
-}
-.texte {
-  font-family: 'Nunito Regular', sans-serif;
-  font-size: widthCalc(18);
-  line-height: widthCalc(24);
-  color: #000;
-  @media (max-width: $table-width) { font-size: 16px; line-height: 23px; }
-
-  &--bold { font-family: 'Nunito Bold', sans-serif; font-weight: 700; }
-}
+// .surtitre, .texte, h1 (.titre-xl), h2 et .titre-lg : voir parts/typographie.scss
 
 .liste-points {
   display: flex;
@@ -254,4 +227,178 @@ body::-webkit-scrollbar-thumb {
 @media (prefers-reduced-motion: reduce) {
   .btn--reflet::after { animation: none; display: none; }
   .btn--beige:hover { transform: none; }
+}
+
+/* ===== Bloc « Notre clinique » + galerie qui défile vers le haut =====
+   HTML : blocs-vc/notre-clinique.html — JS : js/header.js */
+.notre-clinique {
+  display: flex;
+  align-items: center;
+  height: widthCalc(1076);
+  padding: 0 widthCalc(126) 0 widthCalc(174);
+  overflow: hidden;
+
+  .surtitre { color: #000; }
+
+  @media (max-width: $table-width) {
+    flex-direction: column;
+    align-items: stretch;
+    height: auto;
+    padding: 48px 24px;
+    gap: 40px;
+  }
+}
+.notre-clinique__texte {
+  flex: 0 0 widthCalc(610);
+  margin-right: widthCalc(46);
+
+  .texte p + p { margin-top: widthCalc(24); }
+
+  @media (max-width: $table-width) {
+    flex: none;
+    margin-right: 0;
+    .texte p + p { margin-top: 18px; }
+  }
+}
+// h2 : taille et police dans parts/typographie.scss — ici seulement ce qui change
+.notre-clinique__titre {
+  color: #000;
+  margin-bottom: widthCalc(30);
+  @media (max-width: $table-width) { margin-bottom: 20px; }
+}
+.notre-clinique__chiffres {
+  display: flex;
+  gap: widthCalc(52);
+  list-style: none;
+  padding: widthCalc(42) 0 0;
+
+  strong {
+    display: block;
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 400;
+    font-size: widthCalc(26);
+    line-height: widthCalc(32);
+    margin-bottom: widthCalc(8);
+  }
+  span {
+    display: block;
+    max-width: widthCalc(140);
+    font-family: 'Nunito Regular', sans-serif;
+    font-size: widthCalc(15);
+    line-height: widthCalc(20);
+  }
+
+  @media (max-width: $table-width) {
+    flex-wrap: wrap;
+    gap: 20px 28px;
+    padding-top: 28px;
+    strong { font-size: 22px; line-height: 28px; margin-bottom: 4px; }
+    span { max-width: 140px; font-size: 14px; line-height: 19px; }
+  }
+}
+
+.galerie-defilante {
+  --gap: #{widthCalc(24)};
+  flex: 1 1 auto;
+  display: flex;
+  gap: var(--gap);
+  align-self: stretch;
+  min-width: 0;
+
+  @media (max-width: $table-width) {
+    --gap: 12px;
+    flex: none;
+    height: 520px;
+    margin: 0 -24px -48px; // la galerie touche les bords et le bas du bloc
+    padding: 0 24px;
+  }
+}
+.galerie-defilante__col {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.galerie-defilante__piste {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+.galerie-defilante__item {
+  margin: 0;
+  aspect-ratio: 470 / 380;
+  overflow: hidden;
+  background: rgba(255, 255, 255, .25); // visible tant que la photo n'est pas ajoutée
+  @media (max-width: $table-width) { border-radius: 12px; }
+
+  &--haut { aspect-ratio: 470 / 770; }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    &[src=""] { visibility: hidden; }
+  }
+}
+
+// Défilement : activé par le JS (pas dans l'éditeur VC ni si l'animation est réduite).
+// La piste contient 2 copies des photos ; on la remonte d'une copie + un gap, puis ça boucle.
+.galerie-defilante.est-anime {
+  .galerie-defilante__piste {
+    animation: galerie-monte var(--duree, 40s) linear infinite;
+    will-change: transform;
+  }
+  // La 2e colonne part décalée pour ne pas être alignée sur la 1re
+  .galerie-defilante__col:nth-child(2) .galerie-defilante__piste { animation-delay: calc(var(--duree, 40s) * -.35); }
+
+  &.est-pause .galerie-defilante__piste,
+  &.est-arretee .galerie-defilante__piste { animation-play-state: paused; }
+  // Pause au survol : souris seulement (sur mobile, le :hover reste collé après un toucher)
+  @media (hover: hover) {
+    &:hover .galerie-defilante__piste { animation-play-state: paused; }
+  }
+}
+
+// Bouton pause / lecture (ajouté par le JS)
+.galerie-defilante { position: relative; }
+.galerie-defilante__pause {
+  position: absolute;
+  right: widthCalc(16);
+  bottom: widthCalc(16);
+  z-index: 2;
+  width: widthCalc(44);
+  height: widthCalc(44);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .85);
+  cursor: pointer;
+  opacity: .8;
+  transition: opacity .2s ease;
+  &:hover, &:focus-visible { opacity: 1; }
+  &:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+
+  // Icône pause (2 barres) par défaut, triangle « lecture » quand c'est arrêté
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 32%;
+    height: 36%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(90deg, #000 35%, transparent 35% 65%, #000 65%);
+  }
+  &[aria-pressed="true"]::before {
+    left: 54%;
+    width: 30%;
+    background: #000;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+
+  @media (max-width: $table-width) { right: 36px; bottom: 12px; width: 40px; height: 40px; }
+}
+@keyframes galerie-monte {
+  from { transform: translateY(0); }
+  to   { transform: translateY(calc(-50% - var(--gap) / 2)); }
 }

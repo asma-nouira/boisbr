@@ -131,3 +131,91 @@
 	}, { rootMargin: '0px 0px -10% 0px', threshold: 0.15 } );
 	document.querySelectorAll( '.reveal' ).forEach( function ( el ) { io.observe( el ); } );
 }() );
+/* Galerie qui défile vers le haut (bloc « Notre clinique »).
+   - Répète les photos de chaque colonne pour une boucle sans fin et sans trou,
+     même s'il y a peu de photos.
+   - Durée calculée selon la vitesse (data-vitesse, en px/s).
+   - Bouton pause (accessibilité), pause au survol (souris seulement) et hors écran.
+   Rien ne bouge dans l'éditeur Visual Composer ni si l'utilisateur a réduit les animations. */
+( function () {
+	var html = document.documentElement;
+	if ( html.classList.contains( 'vsc-editeur' ) || window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) {
+		return;
+	}
+
+	function copier( item, piste ) {
+		var copie = item.cloneNode( true );
+		copie.setAttribute( 'aria-hidden', 'true' );
+		copie.querySelectorAll( 'img' ).forEach( function ( img ) { img.alt = ''; img.loading = 'eager'; } );
+		piste.appendChild( copie );
+	}
+
+	document.querySelectorAll( '.galerie-defilante' ).forEach( function ( galerie ) {
+		var pistes = Array.prototype.slice.call( galerie.querySelectorAll( '.galerie-defilante__piste' ) );
+		var originaux = pistes.map( function ( piste ) { return Array.prototype.slice.call( piste.children ); } );
+		if ( ! originaux.some( function ( o ) { return o.length; } ) ) {
+			return;
+		}
+
+		// Construit la piste : une « série » au moins aussi haute que la colonne, puis une 2e série identique.
+		// L'animation remonte d'exactement une série, donc la boucle est invisible.
+		function construire() {
+			pistes.forEach( function ( piste, i ) {
+				var items = originaux[ i ];
+				if ( ! items.length ) {
+					return;
+				}
+				while ( piste.children.length > items.length ) {
+					piste.removeChild( piste.lastElementChild );
+				}
+				var hauteurCol = piste.parentNode.clientHeight;
+				var garde = 0;
+				while ( piste.scrollHeight < hauteurCol && garde++ < 10 ) {
+					items.forEach( function ( item ) { copier( item, piste ); } );
+				}
+				Array.prototype.slice.call( piste.children ).forEach( function ( item ) { copier( item, piste ); } );
+
+				var vitesse = parseFloat( piste.getAttribute( 'data-vitesse' ) ) || 30;
+				var distance = piste.scrollHeight / 2;
+				piste.style.setProperty( '--duree', Math.max( distance / vitesse, 5 ).toFixed( 2 ) + 's' );
+			} );
+		}
+
+		// Ne reconstruit que si la largeur change (évite les sauts quand la barre d'adresse mobile bouge).
+		var largeur = window.innerWidth;
+		var minuterie;
+		window.addEventListener( 'resize', function () {
+			if ( window.innerWidth === largeur ) {
+				return;
+			}
+			largeur = window.innerWidth;
+			clearTimeout( minuterie );
+			minuterie = setTimeout( construire, 200 );
+		} );
+
+		construire();
+		galerie.classList.add( 'est-anime' );
+
+		// Bouton pause / lecture
+		var bouton = document.createElement( 'button' );
+		bouton.type = 'button';
+		bouton.className = 'galerie-defilante__pause';
+		function majBouton() {
+			var enPause = galerie.classList.contains( 'est-arretee' );
+			bouton.setAttribute( 'aria-label', enPause ? 'Relancer le défilement des photos' : 'Mettre en pause le défilement des photos' );
+			bouton.setAttribute( 'aria-pressed', enPause ? 'true' : 'false' );
+		}
+		bouton.addEventListener( 'click', function () {
+			galerie.classList.toggle( 'est-arretee' );
+			majBouton();
+		} );
+		majBouton();
+		galerie.appendChild( bouton );
+
+		if ( 'IntersectionObserver' in window ) {
+			new IntersectionObserver( function ( entrees ) {
+				galerie.classList.toggle( 'est-pause', ! entrees[ 0 ].isIntersecting );
+			} ).observe( galerie );
+		}
+	} );
+}() );

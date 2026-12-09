@@ -991,28 +991,20 @@ body {
 }
 
 .rcsd {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: calc(60vw / 19.2);
   padding: calc(142vw / 19.2) calc(139vw / 19.2) calc(110vw / 19.2) calc(293vw / 19.2);
-  background: #fff;
 }
 @media (max-width: 767px) {
   .rcsd {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 32px;
     padding: 56px 24px;
   }
 }
 
 .rcsd__texte {
-  flex: 0 1 calc(680vw / 19.2);
+  padding-right: 4.5833333333vw;
 }
 @media (max-width: 767px) {
   .rcsd__texte {
-    flex: none;
+    padding-right: 0;
   }
 }
 .rcsd__texte h2 {
@@ -1033,16 +1025,12 @@ body {
 }
 
 .rcsd__encadre {
-  flex: 0 0 calc(745vw / 19.2);
-  min-height: calc(270vw / 19.2);
-  padding: calc(70vw / 19.2) calc(107vw / 19.2);
+  padding: calc(50vw / 19.2) calc(175vw / 19.2) calc(50vw / 19.2) calc(107vw / 19.2);
   border-radius: 24px;
   background: #DADFD9;
 }
 @media (max-width: 767px) {
   .rcsd__encadre {
-    flex: none;
-    min-height: 0;
     padding: 32px 24px;
     border-radius: 16px;
   }

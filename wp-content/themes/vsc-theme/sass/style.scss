@@ -597,8 +597,10 @@ body{
     margin: 0;
     padding: 56px 24px;
   }
-
-  .diaporama { padding-right: calc(120vw / 19.2);}
+   .diapo{
+ padding-right: calc(120vw / 19.2);
+   }
+  .diaporama {}
 }
 
 .equipe__texte {

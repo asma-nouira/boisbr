@@ -967,10 +967,9 @@ body {
     padding: 56px 24px;
   }
 }
-.equipe .diaporama {
+.equipe .diapo {
   padding-right: 6.25vw;
 }
-
 .equipe__texte {
   max-width: calc(520vw / 19.2);
 }

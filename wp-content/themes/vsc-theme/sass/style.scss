@@ -552,3 +552,65 @@ body{
   .carte-soin__image img, .carte-soin__lien svg { transition: none; }
   .carte-soin:hover .carte-soin__image img { transform: none; }
 }
+
+// ==========================================================================
+// Diaporama en fondu (photo d'équipe) : les photos sont empilées et
+// changent toutes les X secondes (data-delai sur .diaporama, en ms).
+// Sans JS (et dans l'éditeur VC), seule la 1re photo est affichée.
+// ==========================================================================
+.diaporama {
+  position: relative;
+  display: grid;
+  width: 100%;
+  aspect-ratio: 650 / 577;
+  border-radius: 24px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, .08);
+  @media (max-width: $table-width) { border-radius: 16px; }
+
+  > img {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+  }
+  > img:first-child,
+  &.est-pret > img:first-child { opacity: 1; }
+  &.est-pret > img { opacity: 0; }
+  &.est-pret > img.est-active { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diaporama > img { transition: none; }
+}
+
+// ==========================================================================
+// L'équipe : fond vert, diaporama à gauche, texte à droite
+// ==========================================================================
+.equipe {
+  display: flex;
+  align-items: center;
+  gap: widthCalc(110);
+  margin: 0 widthCalc(30);
+  padding: widthCalc(156) widthCalc(150) widthCalc(112) widthCalc(270);
+  background: #4B5A3C;
+  @media (max-width: $table-width) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 32px;
+    margin: 0;
+    padding: 56px 24px;
+  }
+
+  .diaporama { flex: 0 0 widthCalc(650); @media (max-width: $table-width) { flex: none; } }
+}
+
+.equipe__texte {
+  max-width: widthCalc(520);
+  @media (max-width: $table-width) { max-width: none; }
+
+  h2 { color: #fff; margin-bottom: widthCalc(28); @media (max-width: $table-width) { margin-bottom: 16px; } }
+  .texte { color: #fff; margin-bottom: widthCalc(40); @media (max-width: $table-width) { margin-bottom: 28px; } }
+}

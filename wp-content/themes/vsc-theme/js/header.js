@@ -240,3 +240,72 @@
 		}
 	} );
 }() );
+
+/* Diaporama en fondu (photo d'équipe) : une photo toutes les 5-6 s */
+( function () {
+	var html = document.documentElement;
+	if ( html.classList.contains( 'vsc-editeur' ) || matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) {
+		return;
+	}
+
+	document.querySelectorAll( '.diaporama' ).forEach( function ( diapo ) {
+		var photos = diapo.querySelectorAll( ':scope > img' );
+		if ( photos.length < 2 ) {
+			return;
+		}
+		var delai = parseInt( diapo.dataset.delai, 10 ) || 5500;
+		var index = 0;
+		var minuterie = null;
+		var visible = true;
+		var arrete = false;
+
+		photos[ 0 ].classList.add( 'est-active' );
+		diapo.classList.add( 'est-pret' );
+
+		function suivante() {
+			var prochaine = photos[ ( index + 1 ) % photos.length ];
+			// On attend que la prochaine photo soit chargée pour éviter un fondu vers du vide
+			if ( ! prochaine.complete ) {
+				prochaine.loading = 'eager';
+				prochaine.addEventListener( 'load', planifier, { once: true } );
+				return;
+			}
+			photos[ index ].classList.remove( 'est-active' );
+			index = ( index + 1 ) % photos.length;
+			photos[ index ].classList.add( 'est-active' );
+			planifier();
+		}
+		function planifier() {
+			clearTimeout( minuterie );
+			if ( visible && ! arrete ) {
+				minuterie = setTimeout( suivante, delai );
+			}
+		}
+
+		// Bouton pause / lecture (même style que celui de la galerie)
+		var bouton = document.createElement( 'button' );
+		bouton.type = 'button';
+		bouton.className = 'galerie-defilante__pause';
+		function majBouton() {
+			bouton.setAttribute( 'aria-label', arrete ? 'Relancer le diaporama' : 'Mettre en pause le diaporama' );
+			bouton.setAttribute( 'aria-pressed', arrete ? 'true' : 'false' );
+		}
+		bouton.addEventListener( 'click', function () {
+			arrete = ! arrete;
+			majBouton();
+			planifier();
+		} );
+		majBouton();
+		diapo.appendChild( bouton );
+
+		// Arrêt quand le bloc est hors écran
+		if ( 'IntersectionObserver' in window ) {
+			new IntersectionObserver( function ( entrees ) {
+				visible = entrees[ 0 ].isIntersecting;
+				planifier();
+			} ).observe( diapo );
+		} else {
+			planifier();
+		}
+	} );
+}() );

@@ -610,6 +610,7 @@ body {
   flex: 1 1 0;
   min-width: 0;
   overflow: hidden;
+  container-type: inline-size;
 }
 
 .galerie-defilante__piste {
@@ -620,9 +621,9 @@ body {
 
 .galerie-defilante__item {
   margin: 0;
-  aspect-ratio: 470/380;
+  aspect-ratio: 470/375;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: 24px;
   background: rgba(255, 255, 255, 0.25);
 }
 @media (max-width: 767px) {
@@ -631,7 +632,13 @@ body {
   }
 }
 .galerie-defilante__item--haut {
-  aspect-ratio: 470/770;
+  aspect-ratio: 470/774;
+}
+@supports (height: 1cqw) {
+  .galerie-defilante__item--haut {
+    aspect-ratio: auto;
+    height: calc(159.5744680851cqw + var(--gap));
+  }
 }
 .galerie-defilante__item img {
   display: block;

@@ -315,6 +315,7 @@ body{
   flex: 1 1 0;
   min-width: 0;
   overflow: hidden;
+  container-type: inline-size; // permet de calculer la photo haute selon la largeur de la colonne
 }
 .galerie-defilante__piste {
   display: flex;
@@ -323,13 +324,20 @@ body{
 }
 .galerie-defilante__item {
   margin: 0;
-  aspect-ratio: 470 / 380;
+  aspect-ratio: 470 / 375; // maquette : 470 × 375
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: 24px;
   background: rgba(255, 255, 255, .25); // visible tant que la photo n'est pas ajoutée
   @media (max-width: $table-width) { border-radius: 12px; }
 
-  &--haut { aspect-ratio: 470 / 770; }
+  // Photo haute = 2 photos + l'espace entre elles, pour rester alignée avec l'autre colonne
+  &--haut {
+    aspect-ratio: 470 / 774; // secours pour les vieux navigateurs
+    @supports (height: 1cqw) {
+      aspect-ratio: auto;
+      height: calc(100cqw * 375 / 470 * 2 + var(--gap));
+    }
+  }
 
   img {
     display: block;

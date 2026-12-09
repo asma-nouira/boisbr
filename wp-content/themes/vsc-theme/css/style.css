@@ -777,29 +777,6 @@ body {
   }
 }
 
-.nos-soins__cartes {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: calc(40vw / 19.2);
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-@media (max-width: 767px) {
-  .nos-soins__cartes {
-    display: flex;
-    gap: 16px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding: 0 24px;
-    padding: 0 24px 8px;
-    scrollbar-width: none;
-  }
-  .nos-soins__cartes::-webkit-scrollbar {
-    display: none;
-  }
-}
-
 .carte-soin {
   position: relative;
   display: flex;

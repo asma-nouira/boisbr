@@ -444,26 +444,6 @@ body{
   }
 }
 
-.nos-soins__cartes {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: widthCalc(40);
-  list-style: none;
-  padding: 0;
-  margin: 0;
-
-  // Mobile : les cartes défilent à l'horizontale (glisser au doigt), la suivante dépasse un peu
-  @media (max-width: $table-width) {
-    display: flex;
-    gap: 16px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding: 0 24px;
-    padding: 0 24px 8px;
-    scrollbar-width: none;
-    &::-webkit-scrollbar { display: none; }
-  }
-}
 
 .carte-soin {
   position: relative;

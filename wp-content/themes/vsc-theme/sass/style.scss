@@ -77,6 +77,27 @@ body::-webkit-scrollbar-thumb {
   /* ===== FIN DU CSS ===== */
   .sans-transition * { transition: none !important; }
 
+.bloc-intro {
+  text-align: center;
+  padding: widthCalc(110) 0 widthCalc(130); // haut et bas estimés d'après la capture
+
+  .surtitre     { padding: 0 widthCalc(620); }
+  .titre-xl     { padding: 0 widthCalc(360); }
+  > .texte      { padding: widthCalc(50) widthCalc(516) 0; }
+  .liste-points { padding: widthCalc(14) widthCalc(416) 0; }
+  .btn-group    { padding: widthCalc(47) 0 0; }
+
+  // Mobile (maquette 390) : tout le contenu à x 24, largeur 342
+  @media (max-width: $table-width) {
+    padding: 48px 24px 56px;
+
+    .surtitre,
+    .titre-xl     { padding: 0; }
+    > .texte      { padding: 20px 0 0; }
+    .liste-points { padding: 16px 0 0; }
+    .btn-group    { padding: 28px 0 0; }
+  }
+}
 .surtitre {
   font-family: 'Nunito Bold', 'Nunito Bold', sans-serif;
   font-weight: 700;
@@ -191,27 +212,6 @@ body::-webkit-scrollbar-thumb {
   to   { transform: translateX(120%); }
 }
 
-.bloc-intro {
-  text-align: center;
-  padding: widthCalc(110) 0 widthCalc(130); // haut et bas estimés d'après la capture
-
-  .surtitre     { padding: 0 widthCalc(620); }
-  .titre-xl     { padding: 0 widthCalc(360); }
-  > .texte      { padding: widthCalc(50) widthCalc(516) 0; }
-  .liste-points { padding: widthCalc(14) widthCalc(416) 0; }
-  .btn-group    { padding: widthCalc(47) 0 0; }
-
-  // Mobile (maquette 390) : tout le contenu à x 24, largeur 342
-  @media (max-width: $table-width) {
-    padding: 48px 24px 56px;
-
-    .surtitre,
-    .titre-xl     { padding: 0; }
-    > .texte      { padding: 20px 0 0; }
-    .liste-points { padding: 16px 0 0; }
-    .btn-group    { padding: 28px 0 0; }
-  }
-}
 .js-reveal {
   .reveal {
     opacity: 0;

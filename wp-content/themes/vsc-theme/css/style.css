@@ -543,7 +543,7 @@ body {
 
 .notre-clinique__titre {
   color: #000;
-  margin-bottom: calc(30vw / 19.2);
+  margin-bottom: calc(25vw / 19.2);
 }
 @media (max-width: 767px) {
   .notre-clinique__titre {
@@ -561,7 +561,7 @@ body {
   display: block;
   font-family: "Fraunces", Georgia, serif;
   font-weight: 400;
-  font-size: calc(26vw / 19.2);
+  font-size: calc(25vw / 19.2);
   line-height: calc(32vw / 19.2);
   margin-bottom: calc(8vw / 19.2);
 }
@@ -569,8 +569,6 @@ body {
   display: block;
   max-width: calc(140vw / 19.2);
   font-family: "Nunito Regular", sans-serif;
-  font-size: calc(15vw / 19.2);
-  line-height: calc(20vw / 19.2);
 }
 @media (max-width: 767px) {
   .notre-clinique__chiffres {

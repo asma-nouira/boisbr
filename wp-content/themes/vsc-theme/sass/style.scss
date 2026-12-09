@@ -263,7 +263,7 @@ body{
 // h2 : taille et police dans parts/typographie.scss — ici seulement ce qui change
 .notre-clinique__titre {
   color: #000;
-  margin-bottom: widthCalc(30);
+  margin-bottom: widthCalc(25);
   @media (max-width: $table-width) { margin-bottom: 20px; }
 }
 .notre-clinique__chiffres {
@@ -276,7 +276,7 @@ body{
     display: block;
     font-family: 'Fraunces', Georgia, serif;
     font-weight: 400;
-    font-size: widthCalc(26);
+    font-size: widthCalc(25);
     line-height: widthCalc(32);
     margin-bottom: widthCalc(8);
   }
@@ -284,8 +284,6 @@ body{
     display: block;
     max-width: widthCalc(140);
     font-family: 'Nunito Regular', sans-serif;
-    font-size: widthCalc(15);
-    line-height: widthCalc(20);
   }
 
   @media (max-width: $table-width) {

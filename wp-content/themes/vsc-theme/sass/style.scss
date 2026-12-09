@@ -452,7 +452,7 @@ body{
 
   @media (max-width: $table-width) { flex: 0 0 78%; scroll-snap-align: start; }
 
-  &__image {
+  &__image img{
     margin: 0 0 widthCalc(45);
     aspect-ratio: 374 / 437;
     border-radius: 24px;

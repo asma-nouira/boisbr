@@ -811,7 +811,7 @@ body {
   visibility: hidden;
 }
 .carte-soin__corps {
-  padding: 0 calc(30vw / 19.2) 0 calc(15vw / 19.2);
+  padding: 0 calc(20vw / 19.2) 0 calc(15vw / 19.2);
 }
 .carte-soin__titre {
   font-family: "Fraunces", Georgia, serif;
@@ -833,6 +833,7 @@ body {
   font-family: "Nunito Regular", sans-serif;
   font-size: calc(16vw / 19.2);
   line-height: calc(24vw / 19.2);
+  padding-right: calc(10vw / 19.2);
   color: #000;
 }
 @media (max-width: 767px) {

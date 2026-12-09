@@ -469,7 +469,7 @@ body{
     }
   }
 
-  &__corps { padding: 0 widthCalc(30) 0 widthCalc(15); }
+  &__corps { padding: 0 widthCalc(20) 0 widthCalc(15); }
 
   &__titre {
     font-family: 'Fraunces', Georgia, serif;
@@ -486,6 +486,7 @@ body{
     font-family: 'Nunito Regular', sans-serif;
     font-size: widthCalc(16);
     line-height: widthCalc(24);
+    padding-right: widthCalc(10);
     color: #000;
     @media (max-width: $table-width) { font-size: 15px; line-height: 22px; }
   }

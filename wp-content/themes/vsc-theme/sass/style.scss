@@ -590,21 +590,15 @@ body{
 // L'équipe : fond vert, diaporama à gauche, texte à droite
 // ==========================================================================
 .equipe {
-  display: flex;
-  align-items: center;
-  gap: widthCalc(110);
   margin: 0 widthCalc(30);
   padding: widthCalc(156) widthCalc(150) widthCalc(112) widthCalc(270);
-  background: #4B5A3C;
+
   @media (max-width: $table-width) {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 32px;
     margin: 0;
     padding: 56px 24px;
   }
 
-  .diaporama { flex: 0 0 widthCalc(650); @media (max-width: $table-width) { flex: none; } }
+  .diaporama { padding-right: calc(120vw / 19.2);}
 }
 
 .equipe__texte {

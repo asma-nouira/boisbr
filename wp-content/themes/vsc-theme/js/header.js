@@ -282,21 +282,9 @@
 			}
 		}
 
-		// Bouton pause / lecture (même style que celui de la galerie)
-		var bouton = document.createElement( 'button' );
-		bouton.type = 'button';
-		bouton.className = 'galerie-defilante__pause';
-		function majBouton() {
-			bouton.setAttribute( 'aria-label', arrete ? 'Relancer le diaporama' : 'Mettre en pause le diaporama' );
-			bouton.setAttribute( 'aria-pressed', arrete ? 'true' : 'false' );
-		}
-		bouton.addEventListener( 'click', function () {
-			arrete = ! arrete;
-			majBouton();
-			planifier();
-		} );
-		majBouton();
-		diapo.appendChild( bouton );
+		// Pause au survol de la photo
+		diapo.addEventListener( 'mouseenter', function () { arrete = true; planifier(); } );
+		diapo.addEventListener( 'mouseleave', function () { arrete = false; planifier(); } );
 
 		// Arrêt quand le bloc est hors écran
 		if ( 'IntersectionObserver' in window ) {

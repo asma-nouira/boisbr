@@ -958,29 +958,17 @@ body {
   }
 }
 .equipe {
-  display: flex;
-  align-items: center;
-  gap: calc(110vw / 19.2);
   margin: 0 calc(30vw / 19.2);
   padding: calc(156vw / 19.2) calc(150vw / 19.2) calc(112vw / 19.2) calc(270vw / 19.2);
-  background: #4B5A3C;
 }
 @media (max-width: 767px) {
   .equipe {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 32px;
     margin: 0;
     padding: 56px 24px;
   }
 }
 .equipe .diaporama {
-  flex: 0 0 calc(650vw / 19.2);
-}
-@media (max-width: 767px) {
-  .equipe .diaporama {
-    flex: none;
-  }
+  padding-right: 6.25vw;
 }
 
 .equipe__texte {

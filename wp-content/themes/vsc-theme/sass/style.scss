@@ -600,12 +600,9 @@ body{
    .diapo{
  padding-right: calc(120vw / 19.2);
    }
-  .diaporama {}
 }
 
 .equipe__texte {
-  max-width: widthCalc(520);
-  @media (max-width: $table-width) { max-width: none; }
 
   h2 { color: #fff; margin-bottom: widthCalc(28); @media (max-width: $table-width) { margin-bottom: 16px; } }
   .texte { color: #fff; margin-bottom: widthCalc(40); @media (max-width: $table-width) { margin-bottom: 28px; } }

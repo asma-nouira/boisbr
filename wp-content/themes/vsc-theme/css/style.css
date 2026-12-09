@@ -970,14 +970,7 @@ body {
 .equipe .diapo {
   padding-right: 6.25vw;
 }
-.equipe__texte {
-  max-width: calc(520vw / 19.2);
-}
-@media (max-width: 767px) {
-  .equipe__texte {
-    max-width: none;
-  }
-}
+
 .equipe__texte h2 {
   color: #fff;
   margin-bottom: calc(28vw / 19.2);

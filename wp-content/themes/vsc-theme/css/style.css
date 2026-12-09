@@ -816,7 +816,7 @@ body {
 .carte-soin__titre {
   font-family: "Fraunces", Georgia, serif;
   font-weight: 400;
-  font-size: calc(32vw / 19.2);
+  font-size: calc(30vw / 19.2);
   line-height: calc(38vw / 19.2);
   letter-spacing: -0.01em;
   color: #7897AB;

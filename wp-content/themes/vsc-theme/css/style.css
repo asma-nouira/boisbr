@@ -991,7 +991,7 @@ body {
 }
 
 .rcsd {
-  padding: calc(142vw / 19.2) calc(139vw / 19.2) calc(110vw / 19.2) calc(293vw / 19.2);
+  padding: calc(138vw / 19.2) calc(139vw / 19.2) calc(125vw / 19.2) calc(280vw / 19.2);
 }
 @media (max-width: 767px) {
   .rcsd {

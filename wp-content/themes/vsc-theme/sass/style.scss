@@ -452,9 +452,8 @@ body{
 
   @media (max-width: $table-width) { flex: 0 0 78%; scroll-snap-align: start; }
 
-  &__image img{
+  &__image {
     margin: 0 0 widthCalc(45);
-    aspect-ratio: 374 / 437;
     border-radius: 24px;
     overflow: hidden;
     background: #f1ece4; // visible tant que la photo n'est pas ajoutée

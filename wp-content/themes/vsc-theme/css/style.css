@@ -788,27 +788,26 @@ body {
     scroll-snap-align: start;
   }
 }
-.carte-soin__image img {
+.carte-soin__image {
   margin: 0 0 calc(45vw / 19.2);
-  aspect-ratio: 374/437;
   border-radius: 24px;
   overflow: hidden;
   background: #f1ece4;
 }
 @media (max-width: 767px) {
-  .carte-soin__image img {
+  .carte-soin__image {
     margin-bottom: 20px;
     border-radius: 16px;
   }
 }
-.carte-soin__image img img {
+.carte-soin__image img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.carte-soin__image img img[src=""] {
+.carte-soin__image img[src=""] {
   visibility: hidden;
 }
 .carte-soin__corps {

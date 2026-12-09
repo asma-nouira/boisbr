@@ -110,6 +110,7 @@ body::-webkit-scrollbar-thumb {
   font-size: widthCalc(18);
   line-height: widthCalc(24);
   color: #000;
+  padding: calc(50vw / 19.2) calc(415vw / 19.2) 0;
   @media (max-width: $table-width) { font-size: 16px; line-height: 23px; }
 
   &--bold { font-family: 'Nunito Bold', sans-serif; font-weight: 700; }

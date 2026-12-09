@@ -249,6 +249,7 @@ body::-webkit-scrollbar-thumb {
   font-size: calc(18vw / 19.2);
   line-height: calc(24vw / 19.2);
   color: #000;
+  padding: 2.6041666667vw 21.6145833333vw 0;
 }
 @media (max-width: 767px) {
   .texte {

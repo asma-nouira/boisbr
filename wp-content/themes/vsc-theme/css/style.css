@@ -191,6 +191,13 @@ body::-webkit-scrollbar-thumb {
     stroke-dashoffset: 0;
   }
 }
+.vsc-editeur .hero-clinique__img, .vsc-editeur .hero-clinique__arc, .vsc-editeur .hero-clinique__texte {
+  transition: none;
+  transform: none;
+  opacity: 1;
+  stroke-dashoffset: 0;
+}
+
 /* ===== FIN DU CSS ===== */
 .sans-transition * {
   transition: none !important;

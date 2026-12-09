@@ -74,6 +74,11 @@ body::-webkit-scrollbar-thumb {
     .hero-clinique__img, .hero-clinique__arc, .hero-clinique__texte { transition: none; transform: none;
       opacity: 1; stroke-dashoffset: 0; }
   }
+  // Éditeur Visual Composer : le hero est affiché directement, sans animation
+  .vsc-editeur {
+    .hero-clinique__img, .hero-clinique__arc, .hero-clinique__texte { transition: none; transform: none;
+      opacity: 1; stroke-dashoffset: 0; }
+  }
   /* ===== FIN DU CSS ===== */
   .sans-transition * { transition: none !important; }
 

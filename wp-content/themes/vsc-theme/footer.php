@@ -25,7 +25,8 @@
 /* ===== JS DU BLOC ===== */
 (function () {
   var blocs = document.querySelectorAll('.hero-clinique');
-  var reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            || document.documentElement.classList.contains('vsc-editeur');
 
   function glisserTexte(bloc) {
     var tp = bloc.querySelector('textPath');

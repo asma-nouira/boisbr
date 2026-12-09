@@ -22,7 +22,8 @@
 	<link rel="apple-touch-icon" href="<?php echo esc_url( $vsc_icons . '/apple-touch-icon.png' ); ?>">
 	<link rel="manifest" href="<?php echo esc_url( $vsc_icons . '/site.webmanifest' ); ?>">
 	<meta name="theme-color" content="#7897AB">
-	<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){document.documentElement.classList.add('js-reveal');}</script>
+	<?php // Dans l'éditeur Visual Composer (iframe ?vcv-editable=1), aucune animation : tout est affiché tel quel. ?>
+	<script>(function(d){var ed=/[?&]vcv-(editable|action)=/.test(location.search);try{ed=ed||(self!==top&&/[?&]vcv-action=/.test(top.location.search));}catch(e){}if(ed){d.classList.add('vsc-editeur');}else if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){d.classList.add('js-reveal');}})(document.documentElement);</script>
 	<?php wp_head(); ?>
 </head>
 

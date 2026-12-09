@@ -264,6 +264,7 @@ body{
 .notre-clinique__titre {
   color: #000;
   margin-bottom: widthCalc(25);
+  padding-right: widthCalc(150);
   @media (max-width: $table-width) { margin-bottom: 20px; }
 }
 .notre-clinique__chiffres {

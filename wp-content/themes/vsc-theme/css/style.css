@@ -544,6 +544,7 @@ body {
 .notre-clinique__titre {
   color: #000;
   margin-bottom: calc(25vw / 19.2);
+  padding-right: calc(150vw / 19.2);
 }
 @media (max-width: 767px) {
   .notre-clinique__titre {

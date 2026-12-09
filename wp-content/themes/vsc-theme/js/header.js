@@ -152,6 +152,7 @@
 
 	document.querySelectorAll( '.galerie-defilante' ).forEach( function ( galerie ) {
 		var pistes = Array.prototype.slice.call( galerie.querySelectorAll( '.galerie-defilante__piste' ) );
+		var zone = galerie.closest( '.notre-clinique' );
 		var originaux = pistes.map( function ( piste ) { return Array.prototype.slice.call( piste.children ); } );
 		if ( ! originaux.some( function ( o ) { return o.length; } ) ) {
 			return;
@@ -168,7 +169,12 @@
 				while ( piste.children.length > items.length ) {
 					piste.removeChild( piste.lastElementChild );
 				}
-				var hauteurCol = piste.parentNode.clientHeight;
+				// Hauteur réellement visible : du haut de la colonne jusqu'au bas du bloc qui coupe
+				// (.notre-clinique). Fonctionne aussi quand la galerie est montée avec des colonnes VC,
+				// qui grandissent avec leur contenu au lieu de suivre la hauteur du bloc.
+				var hauteurCol = zone
+					? zone.getBoundingClientRect().bottom - piste.parentNode.getBoundingClientRect().top
+					: piste.parentNode.clientHeight;
 				var garde = 0;
 				while ( piste.scrollHeight < hauteurCol && garde++ < 10 ) {
 					items.forEach( function ( item ) { copier( item, piste ); } );
@@ -195,6 +201,21 @@
 
 		construire();
 		galerie.classList.add( 'est-anime' );
+
+		// Le CSS du thème est chargé dans le footer : on remesure une fois la page chargée,
+		// et si la hauteur du bloc change (police, CSS en retard, contenu VC…).
+		window.addEventListener( 'load', construire );
+		if ( zone && 'ResizeObserver' in window ) {
+			var hauteurZone = zone.clientHeight;
+			new ResizeObserver( function () {
+				if ( zone.clientHeight === hauteurZone ) {
+					return;
+				}
+				hauteurZone = zone.clientHeight;
+				clearTimeout( minuterie );
+				minuterie = setTimeout( construire, 200 );
+			} ).observe( zone );
+		}
 
 		// Bouton pause / lecture
 		var bouton = document.createElement( 'button' );

@@ -1213,4 +1213,62 @@ body {
     margin-bottom: 28px;
   }
 }
+
+.rdv {
+  padding: calc(130vw / 19.2) calc(560vw / 19.2) calc(86vw / 19.2) !important;
+  text-align: center;
+}
+.rdv .surtitre {
+  margin-bottom: calc(12vw / 19.2);
+}
+.rdv h2 {
+  max-width: calc(640vw / 19.2);
+  margin: 0 auto calc(16vw / 19.2);
+}
+.rdv .texte {
+  margin-bottom: calc(24vw / 19.2);
+}
+.rdv .btn {
+  padding: 0 calc(46vw / 19.2);
+}
+@media (max-width: 767px) {
+  .rdv {
+    padding: 56px 24px !important;
+  }
+  .rdv .surtitre {
+    margin-bottom: 12px;
+  }
+  .rdv h2 {
+    max-width: none;
+    margin-bottom: 16px;
+  }
+  .rdv .texte {
+    margin-bottom: 24px;
+  }
+  .rdv .btn {
+    padding: 0 32px;
+  }
+}
+
+.rdv__tel {
+  display: inline-block;
+  margin-top: calc(30vw / 19.2);
+  font-family: "Nunito Bold", sans-serif;
+  font-weight: 700;
+  font-size: calc(64vw / 19.2);
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  color: #333;
+  transition: color 0.25s ease;
+}
+.rdv__tel:hover, .rdv__tel:focus-visible {
+  color: #C2A878;
+}
+@media (max-width: 767px) {
+  .rdv__tel {
+    margin-top: 24px;
+    font-size: 40px;
+  }
+}
 /*# sourceMappingURL=../css/style.css.map */

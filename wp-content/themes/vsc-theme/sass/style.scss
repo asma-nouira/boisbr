@@ -788,3 +788,47 @@ body{
     .texte { margin-bottom: 28px; }
   }
 }
+
+// ==========================================================================
+// Prendre rendez-vous : bloc centré, bouton beige + gros numéro de téléphone
+// VC : rangée « rdv ». Bouton : « btn btn--beige btn--lg btn--reflet ».
+// Téléphone : <a class="rdv__tel" href="tel:+14504376446">450 437-6446</a>
+// Cotes mesurées sur la capture (1920) — à reconfirmer dans Figma.
+// ==========================================================================
+.rdv {
+  padding: widthCalc(130) widthCalc(560) widthCalc(86) !important;
+  text-align: center;
+
+  .surtitre { margin-bottom: widthCalc(12); }
+  h2 { max-width: widthCalc(640); margin: 0 auto widthCalc(16); } // bleu par défaut (typographie.scss)
+  .texte { margin-bottom: widthCalc(24); }
+  .btn { padding: 0 widthCalc(46); }
+
+  @media (max-width: $table-width) {
+    padding: 56px 24px !important;
+    .surtitre { margin-bottom: 12px; }
+    h2 { max-width: none; margin-bottom: 16px; }
+    .texte { margin-bottom: 24px; }
+    .btn { padding: 0 32px; }
+  }
+}
+
+.rdv__tel {
+  display: inline-block;
+  margin-top: widthCalc(30);
+  font-family: 'Nunito Bold', sans-serif;
+  font-weight: 700;
+  font-size: widthCalc(64);
+  line-height: 1.1;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  color: #333;
+  transition: color .25s ease;
+
+  &:hover, &:focus-visible { color: $beige; }
+
+  @media (max-width: $table-width) {
+    margin-top: 24px;
+    font-size: 40px;
+  }
+}

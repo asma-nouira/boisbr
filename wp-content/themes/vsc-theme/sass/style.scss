@@ -759,3 +759,32 @@ body{
 @media (prefers-reduced-motion: reduce) {
   .vce-faq-toggle .vce-faq-toggle-icon { transition: none; }
 }
+
+// ==========================================================================
+// Carrières : texte à gauche, photo d'équipe à droite, fond bleu
+// VC : rangée « carrieres », colonnes « carrieres__texte » et « carrieres__image ».
+// Bouton : classes « btn btn--primary btn--lg ».
+// Cotes mesurées sur la capture (1920) — à reconfirmer dans Figma.
+// ==========================================================================
+.carrieres {
+  padding: widthCalc(162) widthCalc(277) widthCalc(115) widthCalc(333) !important;
+
+  @media (max-width: $table-width) {
+    padding: 56px 24px !important;
+  }
+}
+
+.carrieres__texte {
+  padding-right: widthCalc(82) !important;
+
+  .surtitre { color: #fff; }
+  h2 { color: #fff; margin-bottom: widthCalc(28); }
+  .texte { color: #fff; margin-bottom: widthCalc(36); }
+
+  @media (max-width: $table-width) {
+    padding-right: 0 !important;
+    margin-bottom: 32px !important;
+    h2 { margin-bottom: 16px; }
+    .texte { margin-bottom: 28px; }
+  }
+}

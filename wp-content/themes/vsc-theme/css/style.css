@@ -590,6 +590,7 @@ body {
 @media (max-width: 1023px) {
   .notre-clinique__titre {
     margin-bottom: 20px;
+    padding-right: 0;
   }
 }
 

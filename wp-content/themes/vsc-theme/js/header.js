@@ -333,3 +333,65 @@
 		majPoints();
 	} );
 }() );
+
+/* Page « Nos services » : flèches ← → du carrousel des familles de soins.
+   Le défilement est en CSS (scroll-snap) ; chaque flèche avance d'une carte. */
+( function () {
+	var fleche = function ( d ) {
+		return '<svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="' + d + '"/></svg>';
+	};
+	document.querySelectorAll( '.services-carrousel' ).forEach( function ( rangee ) {
+		var piste = rangee.querySelector( ':scope > .vce-row-content' );
+		var cartes = piste ? piste.querySelectorAll( ':scope > .carte-soin' ) : [];
+		if ( cartes.length < 2 ) {
+			return;
+		}
+		var zone = document.createElement( 'div' );
+		zone.className = 'carrousel-fleches';
+		zone.innerHTML =
+			'<button type="button" aria-label="Services précédents">' + fleche( 'M39 12H2M12 2 2 12l10 10' ) + '</button>' +
+			'<button type="button" aria-label="Services suivants">' + fleche( 'M1 12h37M28 2l10 10-10 10' ) + '</button>';
+		rangee.appendChild( zone );
+		var prec = zone.children[ 0 ], suiv = zone.children[ 1 ];
+
+		function pas() {
+			var gap = parseFloat( getComputedStyle( piste ).columnGap ) || 0;
+			return cartes[ 0 ].getBoundingClientRect().width + gap;
+		}
+		prec.addEventListener( 'click', function () { piste.scrollBy( { left: -pas(), behavior: 'smooth' } ); } );
+		suiv.addEventListener( 'click', function () { piste.scrollBy( { left: pas(), behavior: 'smooth' } ); } );
+
+		function maj() {
+			prec.disabled = piste.scrollLeft <= 2;
+			suiv.disabled = piste.scrollLeft + piste.clientWidth >= piste.scrollWidth - 2;
+		}
+		var attente;
+		piste.addEventListener( 'scroll', function () {
+			cancelAnimationFrame( attente );
+			attente = requestAnimationFrame( maj );
+		}, { passive: true } );
+		window.addEventListener( 'resize', maj );
+		maj();
+	} );
+}() );
+
+/* Arc « Une clinique qui vous ressemble » du bloc .cta-arc : se dessine à l'arrivée à l'écran */
+( function () {
+	var blocs = document.querySelectorAll( '.cta-arc' );
+	if ( ! blocs.length ) {
+		return;
+	}
+	if ( ! ( 'IntersectionObserver' in window ) ) {
+		blocs.forEach( function ( b ) { b.classList.add( 'is-visible' ); } );
+		return;
+	}
+	var io = new IntersectionObserver( function ( entrees ) {
+		entrees.forEach( function ( e ) {
+			if ( e.isIntersecting ) {
+				e.target.classList.add( 'is-visible' );
+				io.unobserve( e.target );
+			}
+		} );
+	}, { threshold: 0.3 } );
+	blocs.forEach( function ( b ) { io.observe( b ); } );
+}() );

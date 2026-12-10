@@ -890,3 +890,149 @@ body{
     margin: 0 !important; // l'espace vient du gap (VC ajoute ses propres marges de colonne)
   }
 }
+
+/* ===== Page « Nos services » =====
+   Cotes relevées dans la maquette « Nos services - 1920 » (Figma, zoom 75 %). */
+
+// --- Carrousel des 6 familles de soins (fond beige) ---
+// Rangée VC : classe « services-carrousel » ; chaque colonne : « carte-soin » (même carte que l'accueil).
+// 3 cartes visibles en desktop, flèches ← → sous les cartes (ajoutées par le JS).
+.services-carrousel {
+  background: $beige;
+  padding: calc(#{widthCalc(147)} - 8px) 0 widthCalc(102); // - 8px : marge interne de la piste
+  @media (max-width: $table-width) { padding: 48px 0 48px; }
+
+  > .vce-row-content {
+    flex-wrap: nowrap !important;
+    gap: widthCalc(54);
+    // Desktop : la fenêtre du carrousel s'arrête aux marges (3 cartes visibles, rien qui dépasse)
+    margin: 0 widthCalc(213);
+    padding: 8px 0; // place pour le contour au focus clavier
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+
+    @media (max-width: $table-width) {
+      gap: 16px;
+      margin: 0;
+      padding: 8px 24px;
+      scroll-padding: 0 24px;
+    }
+  }
+
+  .carte-soin {
+    flex: 0 0 calc((100% - #{widthCalc(108)}) / 3) !important;
+    max-width: none !important;
+    margin: 0 !important;
+    scroll-snap-align: start;
+    @media (max-width: $table-width) { flex: 0 0 min(78%, 340px) !important; }
+    @media (min-width: 600px) and (max-width: $table-width) { flex-basis: calc((100% - 16px) / 2) !important; }
+  }
+  .carte-soin__image {
+    margin-bottom: widthCalc(54);
+    @media (max-width: $table-width) { margin-bottom: 20px; }
+    figure,
+    .vce-single-image-wrapper,
+    .vce-single-image-figure-inner { display: block; width: 100% !important; margin: 0; }
+    .vce-single-image-inner { display: block; width: 100% !important; padding-bottom: 93.6% !important; } // 467 × 437
+    img { position: absolute; inset: 0; }
+  }
+  .carte-soin__corps { padding: 0 widthCalc(17); }
+  .carte-soin__texte { min-height: 0; }
+  // Sur le beige : titre, texte et lien en noir
+  .carte-soin__titre { color: #000; margin-bottom: widthCalc(24); }
+  .carte-soin__lien {
+    color: #000;
+    padding-top: widthCalc(27);
+    @media (max-width: $table-width) { padding-top: 16px; }
+  }
+  .carte-soin:hover .carte-soin__titre,
+  .carte-soin:focus-within .carte-soin__titre { color: $ardoise; }
+  .carte-soin:focus-within { outline-color: #000; outline-offset: -2px; }
+}
+
+.carrousel-fleches {
+  display: flex;
+  justify-content: center;
+  gap: widthCalc(28);
+  margin-top: calc(#{widthCalc(63)} - 8px);
+  @media (max-width: $table-width) { gap: 16px; margin-top: 24px; }
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: max(44px, #{widthCalc(44)});
+    height: max(44px, #{widthCalc(44)});
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: #000;
+    cursor: pointer;
+    transition: opacity .2s ease, transform .2s ease;
+    &:hover:not(:disabled) { transform: translateX(var(--decale, 0)); }
+    &:first-child { --decale: -3px; }
+    &:last-child  { --decale: 3px; }
+    &:disabled { opacity: .3; cursor: default; }
+    &:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+  }
+  svg { width: max(28px, #{widthCalc(39)}); height: auto; }
+}
+
+// --- « Vous ne savez pas par où commencer ? » + arc « Une clinique qui vous ressemble » ---
+// Rangée VC : classe « cta-arc » ; contenu dans un bloc de texte (voir le HTML fourni).
+.cta-arc {
+  text-align: center;
+  padding: widthCalc(150) 0 widthCalc(130);
+  @media (max-width: $table-width) { padding: 64px 24px 56px; }
+
+  h2 {
+    color: $bleu;
+    margin: 0;
+    br { @media (max-width: $table-width) { display: none; } } // retour de ligne de la maquette 1920 seulement
+  }
+  .texte {
+    max-width: widthCalc(800);
+    margin: widthCalc(24) auto 0;
+    @media (max-width: $table-width) { max-width: none; margin-top: 16px; }
+  }
+  .btn-group {
+    margin-top: widthCalc(41);
+    @media (max-width: $table-width) { margin-top: 28px; }
+  }
+  &__svg {
+    display: block;
+    width: widthCalc(718);
+    height: auto;
+    margin: widthCalc(20) auto 0;
+    overflow: visible;
+    @media (max-width: $table-width) { width: min(100%, 360px); margin-top: 24px; }
+  }
+  &__arc {
+    fill: none;
+    stroke: $bleu;
+    stroke-width: 9;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    transition: stroke-dashoffset 1s cubic-bezier(.6, 0, .2, 1) .3s;
+  }
+  &__texte {
+    fill: $bleu;
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 20px;
+    opacity: 0;
+    transition: opacity .9s ease .9s;
+    .gras { font-weight: 700; }
+  }
+  &.is-visible, .vsc-editeur & {
+    .cta-arc__arc { stroke-dashoffset: 0; }
+    .cta-arc__texte { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cta-arc__arc { stroke-dashoffset: 0; transition: none; }
+    .cta-arc__texte { opacity: 1; transition: none; }
+  }
+}

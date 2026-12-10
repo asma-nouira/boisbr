@@ -1036,3 +1036,24 @@ body{
     .cta-arc__texte { opacity: 1; transition: none; }
   }
 }
+
+// --- Hero des pages de service (page « Nos services » et ses sous-pages) ---
+// Maquette « Nos services - 1920 » : photo 1920 × 640 ; groupe arc + texte à x 637, y 364, 650 de large.
+// Ciblé par les classes de WordPress (page-id-16 = Nos services, parent-pageid-16 = ses sous-pages) :
+// rien à changer dans Visual Composer.
+@media (min-width: 768px) {
+  .page-id-16 .hero-clinique,
+  .parent-pageid-16 .hero-clinique {
+    aspect-ratio: 1920 / 640;
+
+    // Le SVG (viewBox 998 × 483) est agrandi et décalé pour que l'arc tombe à la place de la maquette
+    .hero-clinique__svg {
+      inset: auto;
+      left: widthCalc(-30);
+      top: widthCalc(-233);
+      width: widthCalc(1929);
+      height: auto;
+      aspect-ratio: 998 / 483;
+    }
+  }
+}

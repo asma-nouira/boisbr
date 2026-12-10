@@ -1582,4 +1582,20 @@ body {
     transition: none;
   }
 }
+
+@media (min-width: 768px) {
+  .page-id-16 .hero-clinique,
+  .parent-pageid-16 .hero-clinique {
+    aspect-ratio: 1920/640;
+  }
+  .page-id-16 .hero-clinique .hero-clinique__svg,
+  .parent-pageid-16 .hero-clinique .hero-clinique__svg {
+    inset: auto;
+    left: calc(-30vw / 19.2);
+    top: calc(-233vw / 19.2);
+    width: calc(1929vw / 19.2);
+    height: auto;
+    aspect-ratio: 998/483;
+  }
+}
 /*# sourceMappingURL=../css/style.css.map */

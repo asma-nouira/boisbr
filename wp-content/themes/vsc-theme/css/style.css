@@ -928,6 +928,7 @@ body {
 @media (max-width: 1023px) {
   .diaporama {
     border-radius: 16px;
+    margin-bottom: 30px;
   }
 }
 .diaporama > img {

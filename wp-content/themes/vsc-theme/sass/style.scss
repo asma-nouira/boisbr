@@ -552,7 +552,7 @@ body{
   border-radius: 24px;
   overflow: hidden;
   background: rgba(255, 255, 255, .08);
-  @media (max-width: $table-width) { border-radius: 16px; }
+  @media (max-width: $table-width) { border-radius: 16px; margin-bottom: 30px;}
 
   > img {
     grid-area: 1 / 1;

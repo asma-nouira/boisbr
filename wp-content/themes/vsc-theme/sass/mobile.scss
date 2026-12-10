@@ -1,1 +1,8 @@
 @import './statics.scss';
+$table-width: 1023px;
+  @media (max-width: $table-width) { 
+    .carrieres__image{
+        padding-bottom: 30px;
+    }
+
+   }

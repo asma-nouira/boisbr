@@ -67,4 +67,10 @@ ul {
   width: 100% !important;
   height: auto;
 }
+
+@media (max-width: 1023px) {
+  .carrieres__image {
+    padding-bottom: 30px;
+  }
+}
 /*# sourceMappingURL=../css/mobile.css.map */

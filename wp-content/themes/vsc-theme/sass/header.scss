@@ -382,28 +382,34 @@ body.admin-bar .site-header {
   }
 
   .main-menu > li > a,
-  .mobile-menu-extra__link {
+  .mobile-menu-extra .mobile-menu-extra__link {
     display: block;
-    padding: 16px 0;
-    font-family: $nunito-bold;
-    font-weight: 700;
-    font-size: 21px;
-    line-height: 1.35;
-    color: $noir;
+    padding: 14px 0;
+    font-family: 'Fraunces', Georgia, serif; // maquette « Menu mobile — ouvert »
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 1.3;
+    color: $ardoise;
   }
+  .main-menu > li > .submenu-toggle { color: $ardoise; }
+  // Rubrique ouverte : titre et flèche en beige
+  .main-menu > li.is-open > a,
+  .main-menu > li.is-open > .submenu-toggle { color: $beige; }
 
-  .sub-menu {
+  .main-navigation .sub-menu { // .main-navigation : sinon « .main-navigation ul { padding: 0 } » l'emporte
     display: none;
     flex-basis: 100%;
-    padding: 0 0 20px 20px;
+    padding: 0 0 18px 12px;
 
-    li + li { margin-top: 12px; }
+    li + li { margin-top: 10px; }
     a {
       display: block;
       font-family: $nunito;
-      font-size: 17px;
+      font-size: 14px;
       line-height: 1.35;
+      color: $noir;
     }
+    .current-menu-item > a { color: $beige; }
   }
   .is-open > .sub-menu {
     display: block;
@@ -418,8 +424,21 @@ body.admin-bar .site-header {
       margin-top: 32px;
 
       .btn {
-        height: 59px;
-        font-size: 18px;
+        height: 48px;
+        font-family: $nunito;
+        font-weight: 400;
+        font-size: 15px;
+        color: #fff;
+      }
+      // Maquette « Menu mobile — ouvert » : rendez-vous en beige, appel en ardoise
+      .btn--rdv-mobile {
+        background: $beige;
+        &:hover, &:focus-visible { background: darken($beige, 7%); box-shadow: 0 10px 22px -8px rgba($beige, .55); }
+      }
+      .btn--appel {
+        background: $ardoise;
+        color: #fff;
+        &:hover, &:focus-visible { background: darken($ardoise, 5%); }
       }
     }
     .social-links {
@@ -430,9 +449,9 @@ body.admin-bar .site-header {
     &__address {
       margin-top: 16px;
       font-family: $nunito;
-      font-size: 17px;
+      font-size: 14px;
       line-height: 1.35;
-      color: $noir;
+      color: #6B6B6B;
     }
   }
 }

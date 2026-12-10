@@ -38,7 +38,6 @@
 	$vsc_tel_href    = $vsc_infos['tel_href'];
 	$vsc_rdv_url     = $vsc_infos['rdv_url'];
 	$vsc_contact_url = $vsc_infos['contact_url'];
-	$vsc_equipe_url  = $vsc_infos['equipe_url'];
 	$vsc_adresse     = $vsc_infos['adresse'];
 	$vsc_reseaux     = $vsc_infos['reseaux'];
 	?>
@@ -61,13 +60,14 @@
 				<div class="mobile-menu-extra">
 					<a class="mobile-menu-extra__link" href="<?php echo esc_url( $vsc_contact_url ); ?>"><?php esc_html_e( 'Nous joindre', 'vsc-theme' ); ?></a>
 					<div class="mobile-menu-extra__buttons">
-						<a class="btn btn--primary" href="<?php echo esc_url( $vsc_rdv_url ); ?>"><?php esc_html_e( 'Prendre rendez-vous', 'vsc-theme' ); ?></a>
-						<a class="btn btn--outline" href="<?php echo esc_url( $vsc_equipe_url ); ?>"><?php esc_html_e( 'Découvrir l’équipe', 'vsc-theme' ); ?></a>
+						<a class="btn btn--primary btn--rdv-mobile" href="<?php echo esc_url( $vsc_rdv_url ); ?>"><?php esc_html_e( 'Prendre rendez-vous', 'vsc-theme' ); ?></a>
+						<a class="btn btn--appel" href="<?php echo esc_attr( $vsc_tel_href ); ?>"><?php echo esc_html( sprintf( __( 'Appeler le %s', 'vsc-theme' ), $vsc_tel_label ) ); ?></a>
 					</div>
-					<?php // Tous les réseaux remplis dans le Personnaliser (même liste qu'en desktop). ?>
-					<?php if ( $vsc_reseaux ) : ?>
+					<?php // Menu mobile : Facebook et Instagram seulement, comme la maquette (si remplis dans le Personnaliser). ?>
+					<?php $vsc_reseaux_mobile = array_intersect_key( $vsc_reseaux, array_flip( array( 'facebook', 'instagram' ) ) ); ?>
+					<?php if ( $vsc_reseaux_mobile ) : ?>
 					<div class="social-links">
-						<?php foreach ( $vsc_reseaux as $vsc_reseau => $vsc_info ) : ?>
+						<?php foreach ( $vsc_reseaux_mobile as $vsc_reseau => $vsc_info ) : ?>
 							<a class="social-links__item" href="<?php echo esc_url( $vsc_info['url'] ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( $vsc_info['label'] ); ?>">
 								<img src="<?php echo esc_url( $vsc_icons_dir . '/' . $vsc_reseau . '.svg' ); ?>" width="38" height="38" alt="">
 							</a>

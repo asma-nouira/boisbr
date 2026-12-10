@@ -641,3 +641,122 @@ body{
     @media (max-width: $table-width) { margin-bottom: 12px; }
   }
 }
+
+// ==========================================================================
+// FAQ « Vous vous posez des questions? » — élément « FAQ Toggle » de Visual Composer
+// Rangée VC : ajouter la classe « faq » (fond + marges du bloc).
+// Les questions (.vce-faq-toggle) sont stylées partout sur le site.
+// On écrase le look par défaut de VC (icône « + » dans un rond de couleur, texte blanc).
+// Cotes mesurées sur la capture (1920) — à reconfirmer dans Figma.
+// ==========================================================================
+.faq {
+  padding: widthCalc(130) widthCalc(416) !important;
+  background: #DADFD9;
+
+  .surtitre { margin-bottom: widthCalc(8); }
+  h2 { color: #000; margin-bottom: widthCalc(70); }
+
+  @media (max-width: $table-width) {
+    padding: 56px 24px !important;
+    .surtitre { margin-bottom: 8px; }
+    h2 { margin-bottom: 32px; }
+  }
+}
+
+.vce-faq-toggle {
+  text-align: left;
+
+  .vce-faq-toggle-wrapper {
+    margin: 0 !important;
+    padding: 0 !important;
+    border-bottom: 1px solid rgba(0, 0, 0, .6);
+  }
+
+  .vce-faq-toggle-inner { padding: 0; margin: 0; }
+
+  .vce-faq-toggle-title {
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  // La question
+  .vce-faq-toggle-title-text {
+    position: relative;
+    margin: 0;
+    padding: widthCalc(24) widthCalc(78) widthCalc(23) 0 !important; // place pour le rond à droite
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 400;
+    font-size: widthCalc(30);
+    line-height: widthCalc(38);
+    letter-spacing: -.01em;
+    color: #000 !important;
+    transition: color .25s ease;
+
+    &:hover { color: $ardoise !important; }
+    &:focus-visible { outline: 2px solid $ardoise; outline-offset: 4px; border-radius: 4px; }
+
+    @media (max-width: $table-width) {
+      padding: 18px 52px 18px 0 !important;
+      font-size: 20px;
+      line-height: 26px;
+    }
+  }
+
+  // Icône : rond + chevron (remplace le « + » de VC)
+  .vce-faq-toggle-icon {
+    position: absolute !important;
+    top: 50% !important;
+    right: 0 !important;
+    left: auto !important;
+    width: widthCalc(48) !important;
+    height: widthCalc(48) !important;
+    margin: 0 !important;
+    transform: translateY(-50%);
+    border: 0 !important;
+    border-radius: 50%;
+    background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='23.25' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3Cpath d='M21 16.5l7.5 7.5-7.5 7.5' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat !important;
+    transition: transform .35s cubic-bezier(.2, .7, .2, 1), background-color .25s ease;
+
+    &::before, &::after { display: none !important; }
+
+    @media (max-width: $table-width) {
+      width: 36px !important;
+      height: 36px !important;
+    }
+  }
+  .vce-faq-toggle-title-text:hover .vce-faq-toggle-icon { background-color: rgba(255, 255, 255, .5) !important; }
+
+  // La réponse
+  .vce-faq-toggle-text-block {
+    margin: 0 !important;
+    padding: 0 widthCalc(80) widthCalc(23) 0 !important;
+    font-family: 'Nunito Regular', sans-serif;
+    font-size: widthCalc(16);
+    line-height: widthCalc(22);
+    color: #000;
+
+    p { margin: 0; }
+    p + p { margin-top: widthCalc(12); }
+    a { text-decoration: underline; }
+    a[href^="tel:"] { white-space: nowrap; }
+
+    @media (max-width: $table-width) {
+      padding: 0 0 18px !important;
+      font-size: 15px;
+      line-height: 21px;
+      p + p { margin-top: 10px; }
+    }
+  }
+}
+
+// Question ouverte : le chevron pointe vers le bas
+// (VC marque l'état sur le bloc ou sur aria-expanded selon la version : on couvre les deux)
+.vce-faq-toggle-state--opened .vce-faq-toggle-icon,
+.vce-faq-toggle-title-text[aria-expanded="true"] .vce-faq-toggle-icon {
+  transform: translateY(-50%) rotate(90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vce-faq-toggle .vce-faq-toggle-icon { transition: none; }
+}

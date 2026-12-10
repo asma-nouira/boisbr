@@ -88,6 +88,27 @@ body{
     .hero-clinique__img, .hero-clinique__arc, .hero-clinique__texte { transition: none; transform: none;
       opacity: 1; stroke-dashoffset: 0; }
   }
+  // Mobile : le hero est plus haut (photo recadrée au centre) et le SVG suit la hauteur,
+  // sinon le titre en arc tombe à ~7 px (viewBox de 998 de large ramené à 375 px).
+  @media (max-width: 767px) {
+    .hero-clinique { aspect-ratio: auto; height: min(100vw, 420px); }
+    .hero-clinique > .vce-row-content,
+    .hero-clinique .vce-col,
+    .hero-clinique .vce-col-inner,
+    .hero-clinique .vce-col-content,
+    .hero-clinique .vce-single-image-container,
+    .hero-clinique .vce-single-image-container .vce,
+    .hero-clinique figure,
+    .hero-clinique .vce-single-image-figure-inner { height: 100% !important; }
+    .hero-clinique .vce-single-image-inner { height: 100% !important; padding-bottom: 0 !important; }
+    .hero-clinique .hero-clinique__svg {
+      inset: 0 auto auto 50%;
+      width: auto;
+      height: 100%;
+      aspect-ratio: 998 / 483;
+      transform: translateX(-50%);
+    }
+  }
   /* ===== FIN DU CSS ===== */
   .sans-transition * { transition: none !important; }
 
@@ -133,6 +154,7 @@ body{
 
 .btn-group {
   display: flex;
+  > br { display: none; } // <br> ajouté par WordPress entre les boutons
   flex-wrap: wrap;
   justify-content: center;
   gap: widthCalc(18);
@@ -372,45 +394,7 @@ body{
   }
 }
 
-// Bouton pause / lecture (ajouté par le JS)
 .galerie-defilante { position: relative; }
-.galerie-defilante__pause {
-  position: absolute;
-  right: widthCalc(16);
-  bottom: widthCalc(16);
-  z-index: 2;
-  width: widthCalc(44);
-  height: widthCalc(44);
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, .85);
-  cursor: pointer;
-  opacity: .8;
-  transition: opacity .2s ease;
-  &:hover, &:focus-visible { opacity: 1; }
-  &:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
-
-  // Icône pause (2 barres) par défaut, triangle « lecture » quand c'est arrêté
-  &::before {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 32%;
-    height: 36%;
-    transform: translate(-50%, -50%);
-    background: linear-gradient(90deg, #000 35%, transparent 35% 65%, #000 65%);
-  }
-  &[aria-pressed="true"]::before {
-    left: 54%;
-    width: 30%;
-    background: #000;
-    clip-path: polygon(0 0, 100% 50%, 0 100%);
-  }
-
-  @media (max-width: $table-width) { right: 36px; bottom: 12px; width: 40px; height: 40px; }
-}
 @keyframes galerie-monte {
   from { transform: translateY(0); }
   to   { transform: translateY(calc(-50% - var(--gap) / 2)); }
@@ -848,6 +832,39 @@ body{
     scrollbar-width: none;
     &::-webkit-scrollbar { display: none; }
   }
+}
+
+// Points de navigation du carrousel (ajoutés par le JS)
+.carrousel-points {
+  display: none;
+  @media (max-width: $table-width) {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 16px;
+  }
+}
+.carrousel-points__point {
+  // Zone de toucher de 24 px, pastille visible de 10 px
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  &::before {
+    content: "";
+    display: block;
+    width: 10px;
+    height: 10px;
+    margin: auto;
+    border-radius: 50%;
+    background: $beige;
+    opacity: .35;
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  &[aria-current="true"]::before { opacity: 1; transform: scale(1.2); }
+  &:focus-visible { outline: 2px solid #000; outline-offset: 2px; border-radius: 50%; }
 }
 
 // Desktop : la galerie remplit la colonne sans en dicter la hauteur.

@@ -217,22 +217,6 @@
 			} ).observe( zone );
 		}
 
-		// Bouton pause / lecture
-		var bouton = document.createElement( 'button' );
-		bouton.type = 'button';
-		bouton.className = 'galerie-defilante__pause';
-		function majBouton() {
-			var enPause = galerie.classList.contains( 'est-arretee' );
-			bouton.setAttribute( 'aria-label', enPause ? 'Relancer le défilement des photos' : 'Mettre en pause le défilement des photos' );
-			bouton.setAttribute( 'aria-pressed', enPause ? 'true' : 'false' );
-		}
-		bouton.addEventListener( 'click', function () {
-			galerie.classList.toggle( 'est-arretee' );
-			majBouton();
-		} );
-		majBouton();
-		galerie.appendChild( bouton );
-
 		if ( 'IntersectionObserver' in window ) {
 			new IntersectionObserver( function ( entrees ) {
 				galerie.classList.toggle( 'est-pause', ! entrees[ 0 ].isIntersecting );
@@ -295,5 +279,57 @@
 		} else {
 			planifier();
 		}
+	} );
+}() );
+
+/* Carrousel « Nos soins » (mobile / tablette) : points de navigation sous les cartes.
+   Le défilement lui-même est en CSS (scroll-snap) ; les points sont cachés en desktop. */
+( function () {
+	document.querySelectorAll( '.nos-soins__cartes' ).forEach( function ( rangee ) {
+		var piste = rangee.querySelector( '.vce-row-content' );
+		var cartes = piste ? Array.prototype.slice.call( piste.querySelectorAll( '.carte-soin' ) ) : [];
+		if ( cartes.length < 2 ) {
+			return;
+		}
+		var points = document.createElement( 'div' );
+		points.className = 'carrousel-points';
+		points.setAttribute( 'role', 'group' );
+		points.setAttribute( 'aria-label', 'Choisir un service' );
+		var boutons = cartes.map( function ( carte, i ) {
+			var titre = carte.querySelector( 'h2, h3, h4' );
+			var bouton = document.createElement( 'button' );
+			bouton.type = 'button';
+			bouton.className = 'carrousel-points__point';
+			bouton.setAttribute( 'aria-label', titre ? titre.textContent.trim() : 'Service ' + ( i + 1 ) );
+			bouton.addEventListener( 'click', function () {
+				var decalage = carte.getBoundingClientRect().left - piste.getBoundingClientRect().left - parseFloat( getComputedStyle( piste ).paddingLeft );
+				piste.scrollBy( { left: decalage, behavior: 'smooth' } );
+			} );
+			points.appendChild( bouton );
+			return bouton;
+		} );
+		rangee.appendChild( points );
+
+		// Point actif = carte la plus proche du bord gauche
+		var attente;
+		function majPoints() {
+			var gauche = piste.getBoundingClientRect().left + parseFloat( getComputedStyle( piste ).paddingLeft );
+			var actif = 0, min = Infinity;
+			cartes.forEach( function ( carte, i ) {
+				var d = Math.abs( carte.getBoundingClientRect().left - gauche );
+				if ( d < min ) { min = d; actif = i; }
+			} );
+			// Tout au bout du défilement : la dernière carte est active
+			if ( piste.scrollLeft + piste.clientWidth >= piste.scrollWidth - 2 ) {
+				actif = cartes.length - 1;
+			}
+			boutons.forEach( function ( b, i ) { b.setAttribute( 'aria-current', i === actif ? 'true' : 'false' ); } );
+		}
+		piste.addEventListener( 'scroll', function () {
+			cancelAnimationFrame( attente );
+			attente = requestAnimationFrame( majPoints );
+		}, { passive: true } );
+		window.addEventListener( 'resize', majPoints );
+		majPoints();
 	} );
 }() );

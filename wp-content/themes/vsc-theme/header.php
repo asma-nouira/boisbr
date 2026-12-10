@@ -64,11 +64,10 @@
 						<a class="btn btn--primary" href="<?php echo esc_url( $vsc_rdv_url ); ?>"><?php esc_html_e( 'Prendre rendez-vous', 'vsc-theme' ); ?></a>
 						<a class="btn btn--outline" href="<?php echo esc_url( $vsc_equipe_url ); ?>"><?php esc_html_e( 'Découvrir l’équipe', 'vsc-theme' ); ?></a>
 					</div>
-					<?php // Menu mobile : Facebook et Instagram seulement (si remplis dans le Personnaliser). ?>
-					<?php $vsc_reseaux_mobile = array_intersect_key( $vsc_reseaux, array_flip( array( 'facebook', 'instagram' ) ) ); ?>
-					<?php if ( $vsc_reseaux_mobile ) : ?>
+					<?php // Tous les réseaux remplis dans le Personnaliser (même liste qu'en desktop). ?>
+					<?php if ( $vsc_reseaux ) : ?>
 					<div class="social-links">
-						<?php foreach ( $vsc_reseaux_mobile as $vsc_reseau => $vsc_info ) : ?>
+						<?php foreach ( $vsc_reseaux as $vsc_reseau => $vsc_info ) : ?>
 							<a class="social-links__item" href="<?php echo esc_url( $vsc_info['url'] ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( $vsc_info['label'] ); ?>">
 								<img src="<?php echo esc_url( $vsc_icons_dir . '/' . $vsc_reseau . '.svg' ); ?>" width="38" height="38" alt="">
 							</a>

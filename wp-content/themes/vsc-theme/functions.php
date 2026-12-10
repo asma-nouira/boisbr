@@ -44,7 +44,8 @@ if ( ! function_exists( 'vsc_theme_setup' ) ) :
 
 		// This theme uses wp_nav_menu() in one location.
 		register_nav_menus( array(
-			'menu-1' => esc_html__( 'Primary', 'vsc-theme' ),
+			'menu-1'      => esc_html__( 'Primary', 'vsc-theme' ),
+			'menu-footer' => esc_html__( 'Pied de page', 'vsc-theme' ),
 		) );
 
 		/*
@@ -129,6 +130,36 @@ function vsc_version( $fichier ) {
 	return file_exists( $chemin ) ? (string) filemtime( $chemin ) : null;
 }
 
+/**
+ * Coordonnées de la clinique — UNE seule source pour le header et le footer.
+ * À modifier ici seulement.
+ */
+function vsc_coordonnees() {
+	return array(
+		'nom'           => 'Clinique Dentaire Boisbriand',
+		'tel_label'     => '450 437-6446',
+		'tel_href'      => 'tel:+14504376446',
+		'courriel'      => 'info@dentaireboisbriand.com', // TODO : à confirmer (lu sur la maquette).
+		'adresse'       => '116, chemin de la Grande-Côte, Boisbriand',
+		'adresse_rue'   => '116, chemin de la Grande-Côte', // TODO : la maquette du footer semble indiquer 115 — à confirmer.
+		'adresse_ville' => 'Boisbriand (Québec) J7G 1C2',   // TODO : code postal lu sur la maquette — à confirmer.
+		'rdv_url'       => '#', // TODO : lien de prise de rendez-vous en ligne.
+		'contact_url'   => home_url( '/nous-joindre/' ),
+		'equipe_url'    => home_url( '/notre-equipe/' ),
+		// TODO : heures lues sur la maquette — à confirmer avec la clinique.
+		'heures'        => array(
+			'Lundi - mercredi'   => '9 h 30 à 20 h',
+			'Jeudi - vendredi'   => '9 h 30 à 16 h 30',
+			'Samedi et dimanche' => 'Fermé',
+		),
+		'reseaux'       => array(
+			'facebook'  => array( 'url' => '#', 'label' => 'Facebook' ),     // TODO : URL de la page Facebook.
+			'instagram' => array( 'url' => '#', 'label' => 'Instagram' ),    // TODO : URL du compte Instagram.
+			'google'    => array( 'url' => '#', 'label' => 'Fiche Google' ), // TODO : URL de la fiche Google Business.
+		),
+	);
+}
+
 function vsc_theme_scripts() {
 	// Polices chargées dans le <head> : le header en a besoin dès l'affichage.
 	wp_enqueue_style('vsc-theme-fonts',get_template_directory_uri().'/css/fonts/fonts.css',array(),null);
@@ -145,6 +176,7 @@ add_action( 'wp_enqueue_scripts', 'vsc_theme_scripts' );
 add_action('wp_footer',function(){
 	wp_enqueue_style('vsc-mobile-style',get_template_directory_uri().'/css/mobile.css',array(),vsc_version('/css/mobile.css'));
 	wp_enqueue_style('vsc-theme-style',get_template_directory_uri().'/css/style.css',array(),vsc_version('/css/style.css'));
+	wp_enqueue_style('vsc-footer-style',get_template_directory_uri().'/css/footer.css',array(),vsc_version('/css/footer.css'));
 	//////////////// Slick Slider CSS ///////////////
 	// wp_enqueue_style('vsc-theme-slick',get_template_directory_uri().'/slick-slider/slick-theme.css',array(),null);
 		

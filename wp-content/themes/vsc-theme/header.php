@@ -31,19 +31,16 @@
 <div id="page" class="site">
 
 	<?php
-	// Liens du header — à ajuster au besoin.
+	// Coordonnées : à modifier dans vsc_coordonnees() (functions.php), partagées avec le footer.
+	$vsc_infos       = vsc_coordonnees();
 	$vsc_icons_dir   = get_template_directory_uri() . '/images/icons';
-	$vsc_tel_label   = '450 437-6446';
-	$vsc_tel_href    = 'tel:+14504376446';
-	$vsc_rdv_url     = '#'; // TODO : lien de prise de rendez-vous en ligne.
-	$vsc_contact_url = home_url( '/nous-joindre/' );
-	$vsc_equipe_url  = home_url( '/notre-equipe/' );
-	$vsc_adresse     = '116, chemin de la Grande-Côte, Boisbriand';
-	$vsc_reseaux     = array(
-		'facebook'  => array( 'url' => '#', 'label' => 'Facebook' ),          // TODO : URL de la page Facebook.
-		'instagram' => array( 'url' => '#', 'label' => 'Instagram' ),         // TODO : URL du compte Instagram.
-		'google'    => array( 'url' => '#', 'label' => 'Fiche Google' ),      // TODO : URL de la fiche Google Business.
-	);
+	$vsc_tel_label   = $vsc_infos['tel_label'];
+	$vsc_tel_href    = $vsc_infos['tel_href'];
+	$vsc_rdv_url     = $vsc_infos['rdv_url'];
+	$vsc_contact_url = $vsc_infos['contact_url'];
+	$vsc_equipe_url  = $vsc_infos['equipe_url'];
+	$vsc_adresse     = $vsc_infos['adresse'];
+	$vsc_reseaux     = $vsc_infos['reseaux'];
 	?>
 	<header id="masthead" class="site-header">
 		<div class="site-header__inner">

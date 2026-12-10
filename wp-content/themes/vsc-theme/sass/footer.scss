@@ -1,0 +1,103 @@
+@import './parts/fonts.scss'; // widthCalc() : valeur maquette / 1920 → calc(Xvw / 19.2)
+
+/* =========================================================
+   FOOTER — Clinique dentaire Boisbriand
+   HTML : footer.php — coordonnées : vsc_coordonnees() dans functions.php
+   Desktop : valeurs de la maquette 1920 dans widthCalc(). Mobile : px.
+   Cotes mesurées sur la capture — à reconfirmer dans Figma.
+   ========================================================= */
+
+$fond-footer : #1E1E1E;
+
+.site-footer {
+  background: $fond-footer;
+  color: #fff;
+  font-family: 'Nunito Regular', sans-serif;
+  font-size: widthCalc(14);
+  line-height: widthCalc(22);
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+    text-decoration-thickness: 1px;
+    transition: color .2s ease;
+    &:hover, &:focus-visible { color: #C2A878; }
+    &:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
+  }
+
+  p, ul, dl, dd, address { margin: 0; }
+  address { font-style: normal; }
+  ul { list-style: none; padding: 0; }
+
+  @media (max-width: $table-width) {
+    font-size: 15px;
+    line-height: 23px;
+  }
+}
+
+// 5 colonnes placées comme dans la maquette :
+// logo x 272 · adresse x 548 · menu x 853 · heures x 1037 · contact x 1358
+.site-footer__inner {
+  display: grid;
+  grid-template-columns: widthCalc(276) widthCalc(305) widthCalc(184) widthCalc(321) auto;
+  align-items: start;
+  padding: widthCalc(120) widthCalc(120) widthCalc(80) widthCalc(272);
+
+  @media (max-width: $table-width) {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 56px 24px 48px;
+  }
+}
+
+.site-footer__logo {
+  display: block;
+  width: widthCalc(220);
+  text-decoration: none !important;
+  img { display: block; width: 100%; height: auto; }
+  @media (max-width: $table-width) { width: 180px; }
+}
+
+.site-footer__titre {
+  font-family: 'Nunito Bold', sans-serif;
+  font-weight: 700;
+}
+
+// Heures : jours à gauche, plages alignées en 2e colonne (x 1194 dans la maquette)
+.site-footer__heures {
+  dl > div {
+    display: grid;
+    grid-template-columns: widthCalc(157) auto;
+    @media (max-width: $table-width) { grid-template-columns: 160px auto; }
+  }
+}
+
+// Icônes sociales : mêmes fichiers que le header, passées en blanc
+.site-footer__reseaux {
+  display: flex;
+  gap: widthCalc(6);
+  margin-top: widthCalc(28);
+
+  .social-links__item { display: block; border-radius: 50%; }
+  img {
+    display: block;
+    width: widthCalc(40);
+    height: widthCalc(40);
+    filter: brightness(0) invert(1);
+    transition: opacity .2s ease;
+  }
+  .social-links__item:hover img,
+  .social-links__item:focus-visible img { opacity: .7; }
+
+  @media (max-width: $table-width) {
+    gap: 8px;
+    margin-top: 20px;
+    img { width: 40px; height: 40px; }
+  }
+}
+
+.site-footer__legal {
+  margin-top: widthCalc(50) !important;
+  @media (max-width: $table-width) { margin-top: 24px !important; }
+}

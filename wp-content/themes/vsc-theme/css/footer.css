@@ -1,0 +1,130 @@
+@charset "UTF-8";
+/* =========================================================
+   FOOTER — Clinique dentaire Boisbriand
+   HTML : footer.php — coordonnées : vsc_coordonnees() dans functions.php
+   Desktop : valeurs de la maquette 1920 dans widthCalc(). Mobile : px.
+   Cotes mesurées sur la capture — à reconfirmer dans Figma.
+   ========================================================= */
+.site-footer {
+  background: #1E1E1E;
+  color: #fff;
+  font-family: "Nunito Regular", sans-serif;
+  font-size: calc(14vw / 19.2);
+  line-height: calc(22vw / 19.2);
+}
+.site-footer a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  transition: color 0.2s ease;
+}
+.site-footer a:hover, .site-footer a:focus-visible {
+  color: #C2A878;
+}
+.site-footer a:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
+}
+.site-footer p, .site-footer ul, .site-footer dl, .site-footer dd, .site-footer address {
+  margin: 0;
+}
+.site-footer address {
+  font-style: normal;
+}
+.site-footer ul {
+  list-style: none;
+  padding: 0;
+}
+@media (max-width: 767px) {
+  .site-footer {
+    font-size: 15px;
+    line-height: 23px;
+  }
+}
+
+.site-footer__inner {
+  display: grid;
+  grid-template-columns: calc(276vw / 19.2) calc(305vw / 19.2) calc(184vw / 19.2) calc(321vw / 19.2) auto;
+  align-items: start;
+  padding: calc(120vw / 19.2) calc(120vw / 19.2) calc(80vw / 19.2) calc(272vw / 19.2);
+}
+@media (max-width: 767px) {
+  .site-footer__inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 56px 24px 48px;
+  }
+}
+
+.site-footer__logo {
+  display: block;
+  width: calc(220vw / 19.2);
+  text-decoration: none !important;
+}
+.site-footer__logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 767px) {
+  .site-footer__logo {
+    width: 180px;
+  }
+}
+
+.site-footer__titre {
+  font-family: "Nunito Bold", sans-serif;
+  font-weight: 700;
+}
+
+.site-footer__heures dl > div {
+  display: grid;
+  grid-template-columns: calc(157vw / 19.2) auto;
+}
+@media (max-width: 767px) {
+  .site-footer__heures dl > div {
+    grid-template-columns: 160px auto;
+  }
+}
+
+.site-footer__reseaux {
+  display: flex;
+  gap: calc(6vw / 19.2);
+  margin-top: calc(28vw / 19.2);
+}
+.site-footer__reseaux .social-links__item {
+  display: block;
+  border-radius: 50%;
+}
+.site-footer__reseaux img {
+  display: block;
+  width: calc(40vw / 19.2);
+  height: calc(40vw / 19.2);
+  filter: brightness(0) invert(1);
+  transition: opacity 0.2s ease;
+}
+.site-footer__reseaux .social-links__item:hover img,
+.site-footer__reseaux .social-links__item:focus-visible img {
+  opacity: 0.7;
+}
+@media (max-width: 767px) {
+  .site-footer__reseaux {
+    gap: 8px;
+    margin-top: 20px;
+  }
+  .site-footer__reseaux img {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.site-footer__legal {
+  margin-top: calc(50vw / 19.2) !important;
+}
+@media (max-width: 767px) {
+  .site-footer__legal {
+    margin-top: 24px !important;
+  }
+}
+/*# sourceMappingURL=../css/footer.css.map */

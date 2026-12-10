@@ -3,24 +3,26 @@
 /* =========================================================
    FOOTER — Clinique dentaire Boisbriand
    HTML : footer.php — coordonnées : vsc_coordonnees() dans functions.php
-   Desktop : valeurs de la maquette 1920 dans widthCalc(). Mobile : px.
-   Cotes mesurées sur la capture — à reconfirmer dans Figma.
+   Valeurs exactes de la maquette Figma (Footer, 1920 × 300) :
+     Styles « Web/Footer » 15 / 1.5, « Web/Footer titre » 15 bold / 1.5,
+     « Web/Texte petit » 16 / 1.45 (menu + politique), fond « Couleurs/Footer » #1F1F1F.
+     Positions x : logo 262.75 · adresse 569.75 · menu 874.4 · heures 1063.06 · contact 1381.
+   Desktop : widthCalc(). Mobile : px.
    ========================================================= */
 
-$fond-footer : #1E1E1E;
+$fond-footer : #1F1F1F;
 
 .site-footer {
   background: $fond-footer;
   color: #fff;
   font-family: 'Nunito Regular', sans-serif;
-  font-size: widthCalc(14);
-  line-height: widthCalc(22);
+  font-size: widthCalc(15);   // Web/Footer
+  line-height: 1.5;
 
   a {
     color: inherit;
     text-decoration: underline;
-    text-underline-offset: .2em;
-    text-decoration-thickness: 1px;
+    text-underline-position: from-font;
     transition: color .2s ease;
     &:hover, &:focus-visible { color: #C2A878; }
     &:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
@@ -32,31 +34,41 @@ $fond-footer : #1E1E1E;
 
   @media (max-width: $table-width) {
     font-size: 15px;
-    line-height: 23px;
   }
 }
 
-// 5 colonnes placées comme dans la maquette :
-// logo x 272 · adresse x 548 · menu x 853 · heures x 1037 · contact x 1358
+// Web/Texte petit : menu et politique de confidentialité
+%footer-texte-petit {
+  font-size: widthCalc(16);
+  line-height: 1.45;
+  @media (max-width: $table-width) { font-size: 16px; }
+}
+
 .site-footer__inner {
   display: grid;
-  grid-template-columns: widthCalc(276) widthCalc(305) widthCalc(184) widthCalc(321) auto;
+  // largeurs = écarts entre les x de la maquette
+  grid-template-columns: widthCalc(307) widthCalc(304.65) widthCalc(188.66) widthCalc(317.94) auto;
   align-items: start;
-  padding: widthCalc(120) widthCalc(120) widthCalc(80) widthCalc(272);
+  box-sizing: border-box;
+  height: widthCalc(300);
+  padding: widthCalc(91.5) 0 0 widthCalc(262.75);
 
   @media (max-width: $table-width) {
     grid-template-columns: 1fr;
     gap: 32px;
-    padding: 56px 24px 48px;
+    height: auto;
+    padding: 48px 24px;
   }
 }
 
+// Logo 270 × 142 (le SVG inclut sa marge), y 70.44
 .site-footer__logo {
   display: block;
-  width: widthCalc(220);
+  width: widthCalc(270);
+  margin-top: widthCalc(-21.06);
   text-decoration: none !important;
   img { display: block; width: 100%; height: auto; }
-  @media (max-width: $table-width) { width: 180px; }
+  @media (max-width: $table-width) { width: 200px; margin: -20px 0 0 -20px; }
 }
 
 .site-footer__titre {
@@ -64,27 +76,36 @@ $fond-footer : #1E1E1E;
   font-weight: 700;
 }
 
-// Heures : jours à gauche, plages alignées en 2e colonne (x 1194 dans la maquette)
+// Adresse et contact commencent à y 96 (menu et heures à y 91.5)
+.site-footer__adresse,
+.site-footer__contact {
+  margin-top: widthCalc(4.5);
+  @media (max-width: $table-width) { margin-top: 0; }
+}
+
+.site-footer__menu { @extend %footer-texte-petit; }
+
+// Heures : plages à x 1215.75 (152.69 après les jours)
 .site-footer__heures {
   dl > div {
     display: grid;
-    grid-template-columns: widthCalc(157) auto;
+    grid-template-columns: widthCalc(152.69) auto;
     @media (max-width: $table-width) { grid-template-columns: 160px auto; }
   }
 }
 
-// Icônes sociales : mêmes fichiers que le header, passées en blanc
+// Icônes sociales : 33 × 33 à y 195, x 1063 / 1101.69 / 1141
 .site-footer__reseaux {
   display: flex;
-  gap: widthCalc(6);
-  margin-top: widthCalc(28);
+  gap: widthCalc(5.6);
+  margin-top: widthCalc(13.5);
 
   .social-links__item { display: block; border-radius: 50%; }
   img {
     display: block;
-    width: widthCalc(40);
-    height: widthCalc(40);
-    filter: brightness(0) invert(1);
+    width: widthCalc(33);
+    height: widthCalc(33);
+    filter: brightness(0) invert(1); // icônes du header passées en blanc
     transition: opacity .2s ease;
   }
   .social-links__item:hover img,
@@ -92,12 +113,14 @@ $fond-footer : #1E1E1E;
 
   @media (max-width: $table-width) {
     gap: 8px;
-    margin-top: 20px;
-    img { width: 40px; height: 40px; }
+    margin-top: 16px;
+    img { width: 36px; height: 36px; }
   }
 }
 
+// Politique de confidentialité : y 200
 .site-footer__legal {
-  margin-top: widthCalc(50) !important;
+  @extend %footer-texte-petit;
+  margin-top: widthCalc(36) !important;
   @media (max-width: $table-width) { margin-top: 24px !important; }
 }

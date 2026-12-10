@@ -23,7 +23,7 @@
 		<div class="site-footer__inner">
 
 			<a class="site-footer__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php echo esc_attr( $vsc_infos['nom'] . ' — ' . __( 'Accueil', 'vsc-theme' ) ); ?>">
-				<img src="<?php echo esc_url( $vsc_theme_uri . '/images/logo-blanc.svg' ); ?>" width="210" height="86" alt="">
+				<img src="<?php echo esc_url( $vsc_theme_uri . '/images/logo-blanc.svg' ); ?>" width="270" height="142" alt="">
 			</a>
 
 			<div class="site-footer__col site-footer__adresse">

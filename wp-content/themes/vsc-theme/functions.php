@@ -139,17 +139,17 @@ function vsc_coordonnees() {
 		'nom'           => 'Clinique Dentaire Boisbriand',
 		'tel_label'     => '450 437-6446',
 		'tel_href'      => 'tel:+14504376446',
-		'courriel'      => 'info@dentaireboisbriand.com', // TODO : à confirmer (lu sur la maquette).
+		'courriel'      => 'info@dentisteboisbriand.com',
 		'adresse'       => '116, chemin de la Grande-Côte, Boisbriand',
-		'adresse_rue'   => '116, chemin de la Grande-Côte', // TODO : la maquette du footer semble indiquer 115 — à confirmer.
-		'adresse_ville' => 'Boisbriand (Québec) J7G 1C2',   // TODO : code postal lu sur la maquette — à confirmer.
+		'adresse_rue'   => '116, chemin de la Grande-Côte',
+		'adresse_ville' => 'Boisbriand (Québec) J7G 1C2',
 		'rdv_url'       => '#', // TODO : lien de prise de rendez-vous en ligne.
 		'contact_url'   => home_url( '/nous-joindre/' ),
 		'equipe_url'    => home_url( '/notre-equipe/' ),
-		// TODO : heures lues sur la maquette — à confirmer avec la clinique.
+		// Heures : valeurs de la maquette Figma (footer).
 		'heures'        => array(
-			'Lundi - mercredi'   => '9 h 30 à 20 h',
-			'Jeudi - vendredi'   => '9 h 30 à 16 h 30',
+			'Lundi - mercredi'   => '8 h 30 à 20 h',
+			'Jeudi - vendredi'   => '8 h 30 à 16 h 00',
 			'Samedi et dimanche' => 'Fermé',
 		),
 		// Liens gérés dans Apparence → Personnaliser → Réseaux sociaux (inc/customizer.php).

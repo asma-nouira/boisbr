@@ -91,10 +91,10 @@ ul {
 }
 
 h1, .h1, .titre-xl {
-  font-size: calc(100vw / 19.2);
-  line-height: calc(105vw / 19.2);
+  font-size: max(56px, calc(100vw / 19.2));
+  line-height: 1.05;
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   h1, .h1, .titre-xl {
     font-size: 44px;
     line-height: 48px;
@@ -102,10 +102,10 @@ h1, .h1, .titre-xl {
 }
 
 h2, .h2 {
-  font-size: calc(50vw / 19.2);
-  line-height: calc(54vw / 19.2);
+  font-size: max(34px, calc(50vw / 19.2));
+  line-height: 1.08;
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   h2, .h2 {
     font-size: 32px;
     line-height: 38px;
@@ -113,10 +113,10 @@ h2, .h2 {
 }
 
 .titre-lg {
-  font-size: calc(100vw / 19.2);
-  line-height: calc(105vw / 19.2);
+  font-size: max(56px, calc(100vw / 19.2));
+  line-height: 1.05;
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .titre-lg {
     font-size: 32px;
     line-height: 38px;
@@ -126,14 +126,14 @@ h2, .h2 {
 .surtitre {
   font-family: "Nunito Bold", sans-serif;
   font-weight: 700;
-  font-size: calc(14vw / 19.2);
-  line-height: calc(17vw / 19.2);
+  font-size: max(12px, calc(14vw / 19.2));
+  line-height: 1.21;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #C2A878;
   margin-bottom: calc(23vw / 19.2);
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .surtitre {
     font-size: 13px;
     line-height: 17px;
@@ -143,11 +143,11 @@ h2, .h2 {
 
 .texte {
   font-family: "Nunito Regular", sans-serif;
-  font-size: calc(18vw / 19.2);
-  line-height: calc(24vw / 19.2);
+  font-size: max(15px, calc(18vw / 19.2));
+  line-height: 1.33;
   color: #000;
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .texte {
     font-size: 16px;
     line-height: 23px;
@@ -216,7 +216,7 @@ body {
   color: #000000;
   font-family: "Nunito Regular";
   font-weight: 400;
-  font-size: 0.9375vw;
+  font-size: max(15px, calc(18vw / 19.2));
   line-height: 1.33;
 }
 
@@ -319,7 +319,7 @@ body {
 .bloc-intro .btn-group {
   padding: calc(47vw / 19.2) 0 0;
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .bloc-intro {
     padding: 48px 24px 56px;
   }
@@ -349,7 +349,7 @@ body {
   content: "·";
   margin: 0 calc(6vw / 19.2);
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .liste-points {
     flex-direction: column;
   }
@@ -364,13 +364,24 @@ body {
   justify-content: center;
   gap: calc(18vw / 19.2);
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .btn-group {
     flex-direction: column;
     gap: 12px;
   }
   .btn-group .btn {
     width: 100%;
+    box-sizing: border-box;
+    white-space: normal;
+    text-align: center;
+  }
+}
+@media (max-width: 1023px) and (min-width: 600px) {
+  .btn-group {
+    flex-direction: row;
+  }
+  .btn-group .btn {
+    width: auto;
   }
 }
 
@@ -379,9 +390,9 @@ body {
   padding: 0 calc(38vw / 19.2);
   font-family: "Nunito SemiBold", "Nunito Bold", sans-serif;
   font-weight: 600;
-  font-size: calc(16vw / 19.2);
+  font-size: max(15px, calc(16vw / 19.2));
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .btn--lg {
     height: 59px;
     padding: 0 24px;
@@ -507,14 +518,14 @@ body {
 .notre-clinique {
   display: flex;
   align-items: center;
-  height: calc(1076vw / 19.2);
+  min-height: calc(1076vw / 19.2);
   padding: 0 calc(126vw / 19.2) 0 calc(174vw / 19.2);
   overflow: hidden;
 }
 .notre-clinique .surtitre {
   color: #000;
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .notre-clinique {
     flex-direction: column;
     align-items: stretch;
@@ -531,7 +542,7 @@ body {
 .notre-clinique__texte .texte p + p {
   margin-top: calc(24vw / 19.2);
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .notre-clinique__texte {
     padding-top: 50px;
     margin-right: 0;
@@ -546,7 +557,7 @@ body {
   margin-bottom: calc(25vw / 19.2);
   padding-right: calc(150vw / 19.2);
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .notre-clinique__titre {
     margin-bottom: 20px;
   }
@@ -562,8 +573,8 @@ body {
   display: block;
   font-family: "Fraunces", Georgia, serif;
   font-weight: 400;
-  font-size: calc(25vw / 19.2);
-  line-height: calc(32vw / 19.2);
+  font-size: max(20px, calc(25vw / 19.2));
+  line-height: 1.28;
   margin-bottom: calc(8vw / 19.2);
 }
 .notre-clinique__chiffres span {
@@ -571,7 +582,7 @@ body {
   max-width: calc(140vw / 19.2);
   font-family: "Nunito Regular", sans-serif;
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .notre-clinique__chiffres {
     flex-wrap: wrap;
     gap: 20px 28px;
@@ -597,7 +608,7 @@ body {
   align-self: stretch;
   min-width: 0;
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .galerie-defilante {
     --gap: 12px;
     flex: none;
@@ -631,7 +642,7 @@ body {
   border-radius: 24px;
   background: rgba(255, 255, 255, 0.25);
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .galerie-defilante__item {
     border-radius: 12px;
   }
@@ -713,7 +724,7 @@ body {
   background: #000;
   clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .galerie-defilante__pause {
     right: 36px;
     bottom: 12px;
@@ -736,7 +747,7 @@ body {
   padding: calc(140vw / 19.2) calc(152vw / 19.2) calc(120vw / 19.2);
   background: #fff;
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .nos-soins {
     padding: 56px 0;
   }
@@ -759,7 +770,7 @@ body {
   padding: 0 calc(60vw / 19.2);
   margin-bottom: calc(14vw / 19.2);
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .nos-soins__entete {
     flex-direction: column;
     align-items: flex-start;
@@ -782,9 +793,11 @@ body {
   display: flex;
   flex-direction: column;
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .carte-soin {
-    flex: 0 0 78%;
+    flex: 0 0 min(78%, 340px) !important;
+    max-width: none !important;
+    margin: 0 !important;
     scroll-snap-align: start;
   }
 }
@@ -794,7 +807,7 @@ body {
   overflow: hidden;
   background: #f1ece4;
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .carte-soin__image {
     margin-bottom: 20px;
     border-radius: 16px;
@@ -819,13 +832,13 @@ body {
 .carte-soin__titre {
   font-family: "Fraunces", Georgia, serif;
   font-weight: 400;
-  font-size: calc(30vw / 19.2);
-  line-height: calc(38vw / 19.2);
+  font-size: max(22px, calc(30vw / 19.2));
+  line-height: 1.27;
   letter-spacing: -0.01em;
   color: #7897AB;
   margin: 0 0 calc(20vw / 19.2);
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .carte-soin__titre {
     font-size: 24px;
     line-height: 30px;
@@ -834,13 +847,13 @@ body {
 }
 .carte-soin__texte {
   font-family: "Nunito Regular", sans-serif;
-  font-size: calc(16vw / 19.2);
-  line-height: calc(24vw / 19.2);
+  font-size: max(15px, calc(16vw / 19.2));
+  line-height: 1.5;
   padding-right: calc(10vw / 19.2);
   color: #000;
   min-height: calc(120vw / 19.2);
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .carte-soin__texte {
     font-size: 15px;
     line-height: 22px;
@@ -854,11 +867,11 @@ body {
   margin-top: auto;
   padding-top: calc(32vw / 19.2);
   font-family: "Nunito Regular", sans-serif;
-  font-size: calc(16vw / 19.2);
+  font-size: max(15px, calc(16vw / 19.2));
   line-height: 1;
   color: #C2A878;
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .carte-soin__lien {
     gap: 8px;
     padding-top: 20px;
@@ -876,7 +889,7 @@ body {
   height: calc(14vw / 19.2);
   transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .carte-soin__lien svg {
     width: 13px;
     height: 13px;
@@ -929,7 +942,7 @@ body {
   overflow: hidden;
   background: rgba(255, 255, 255, 0.08);
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .diaporama {
     border-radius: 16px;
   }
@@ -961,7 +974,7 @@ body {
   margin: 0 calc(30vw / 19.2);
   padding: calc(156vw / 19.2) calc(150vw / 19.2) calc(112vw / 19.2) calc(270vw / 19.2);
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .equipe {
     margin: 0;
     padding: 56px 24px;
@@ -975,7 +988,7 @@ body {
   color: #fff;
   margin-bottom: calc(28vw / 19.2);
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .equipe__texte h2 {
     margin-bottom: 16px;
   }
@@ -984,7 +997,7 @@ body {
   color: #fff;
   margin-bottom: calc(40vw / 19.2);
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .equipe__texte .texte {
     margin-bottom: 28px;
   }
@@ -993,7 +1006,7 @@ body {
 .rcsd {
   padding: calc(138vw / 19.2) calc(139vw / 19.2) calc(125vw / 19.2) calc(280vw / 19.2);
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .rcsd {
     padding: 56px 24px;
   }
@@ -1002,7 +1015,7 @@ body {
 .rcsd__texte {
   padding-right: 4.5833333333vw;
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .rcsd__texte {
     padding-right: 0;
   }
@@ -1010,7 +1023,7 @@ body {
 .rcsd__texte h2 {
   margin-bottom: calc(28vw / 19.2);
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .rcsd__texte h2 {
     margin-bottom: 16px;
   }
@@ -1018,7 +1031,7 @@ body {
 .rcsd__texte .texte {
   margin-bottom: calc(40vw / 19.2);
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .rcsd__texte .texte {
     margin-bottom: 28px;
   }
@@ -1029,7 +1042,7 @@ body {
   border-radius: 24px;
   background: #DADFD9;
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .rcsd__encadre {
     padding: 32px 24px;
     border-radius: 16px;
@@ -1039,7 +1052,7 @@ body {
   margin-bottom: calc(24vw / 19.2);
   color: #000;
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .rcsd__encadre h3 {
     margin-bottom: 12px;
   }
@@ -1055,7 +1068,7 @@ body {
   color: #000;
   margin-bottom: calc(70vw / 19.2);
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .faq {
     padding: 56px 24px !important;
   }
@@ -1090,8 +1103,8 @@ body {
   padding: calc(24vw / 19.2) calc(78vw / 19.2) calc(23vw / 19.2) 0 !important;
   font-family: "Fraunces", Georgia, serif;
   font-weight: 400;
-  font-size: calc(30vw / 19.2);
-  line-height: calc(38vw / 19.2);
+  font-size: max(22px, calc(30vw / 19.2));
+  line-height: 1.27;
   letter-spacing: -0.01em;
   color: #000 !important;
   transition: color 0.25s ease;
@@ -1104,7 +1117,7 @@ body {
   outline-offset: 4px;
   border-radius: 4px;
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .vce-faq-toggle .vce-faq-toggle-title-text {
     padding: 18px 52px 18px 0 !important;
     font-size: 20px;
@@ -1128,7 +1141,7 @@ body {
 .vce-faq-toggle .vce-faq-toggle-icon::before, .vce-faq-toggle .vce-faq-toggle-icon::after {
   display: none !important;
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .vce-faq-toggle .vce-faq-toggle-icon {
     width: 36px !important;
     height: 36px !important;
@@ -1141,8 +1154,8 @@ body {
   margin: 0 !important;
   padding: 0 calc(80vw / 19.2) calc(23vw / 19.2) 0 !important;
   font-family: "Nunito Regular", sans-serif;
-  font-size: calc(16vw / 19.2);
-  line-height: calc(22vw / 19.2);
+  font-size: max(15px, calc(16vw / 19.2));
+  line-height: 1.375;
   color: #000;
 }
 .vce-faq-toggle .vce-faq-toggle-text-block p {
@@ -1157,7 +1170,7 @@ body {
 .vce-faq-toggle .vce-faq-toggle-text-block a[href^="tel:"] {
   white-space: nowrap;
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .vce-faq-toggle .vce-faq-toggle-text-block {
     padding: 0 0 18px !important;
     font-size: 15px;
@@ -1181,7 +1194,7 @@ body {
 .carrieres {
   padding: calc(162vw / 19.2) calc(277vw / 19.2) calc(115vw / 19.2) calc(333vw / 19.2) !important;
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .carrieres {
     padding: 56px 24px !important;
   }
@@ -1201,7 +1214,7 @@ body {
   color: #fff;
   margin-bottom: calc(36vw / 19.2);
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .carrieres__texte {
     padding-right: 0 !important;
     margin-bottom: 32px !important;
@@ -1231,7 +1244,7 @@ body {
 .rdv .btn {
   padding: 0 calc(46vw / 19.2);
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .rdv {
     padding: 56px 24px !important;
   }
@@ -1255,7 +1268,7 @@ body {
   margin-top: calc(30vw / 19.2);
   font-family: "Nunito Bold", sans-serif;
   font-weight: 700;
-  font-size: calc(64vw / 19.2);
+  font-size: max(44px, calc(64vw / 19.2));
   line-height: 1.1;
   letter-spacing: 0.01em;
   white-space: nowrap;
@@ -1265,10 +1278,49 @@ body {
 .rdv__tel:hover, .rdv__tel:focus-visible {
   color: #C2A878;
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .rdv__tel {
     margin-top: 24px;
     font-size: 40px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .nos-soins__cartes .vce-row-content {
+    flex-wrap: nowrap !important;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 24px;
+    padding: 0 24px 8px;
+    scrollbar-width: none;
+  }
+  .nos-soins__cartes .vce-row-content::-webkit-scrollbar {
+    display: none;
+  }
+}
+@media (min-width: 1024px) {
+  .notre-clinique > .vce-row-content > .vce-col:has(.galerie-defilante) {
+    position: relative;
+  }
+  .notre-clinique .vce-col:has(.galerie-defilante) > .vce-col-inner,
+  .notre-clinique .vce-col:has(.galerie-defilante) > .vce-col-inner > .vce-col-content {
+    position: static !important;
+  }
+  .notre-clinique .galerie-defilante {
+    position: absolute !important;
+    inset: 0;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .nos-soins__cartes .vce-row-content {
+    flex-wrap: wrap !important;
+    gap: 48px 36px;
+  }
+  .nos-soins__cartes .carte-soin {
+    flex: 0 0 calc(50% - 18px) !important;
+    max-width: calc(50% - 18px) !important;
+    margin: 0 !important;
   }
 }
 /*# sourceMappingURL=../css/style.css.map */

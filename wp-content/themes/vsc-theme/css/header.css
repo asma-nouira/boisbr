@@ -333,7 +333,7 @@ body.admin-bar .site-header {
   }
   .main-menu > li > a {
     font-family: "Nunito Regular", "Nunito", Arial, sans-serif;
-    font-size: calc(16vw / 19.2);
+    font-size: max(14px, calc(16vw / 19.2));
     line-height: 1.3;
     white-space: nowrap;
     padding: calc(10vw / 19.2) 0;
@@ -378,7 +378,7 @@ body.admin-bar .site-header {
     display: block;
     padding: calc(12vw / 19.2) 0;
     font-family: "Nunito Regular", "Nunito", Arial, sans-serif;
-    font-size: calc(16vw / 19.2);
+    font-size: max(14px, calc(16vw / 19.2));
     line-height: 1.35;
     white-space: nowrap;
   }
@@ -510,7 +510,7 @@ body.admin-bar .site-header {
 }
 .header-actions__link {
   font-family: "Nunito Regular", "Nunito", Arial, sans-serif;
-  font-size: calc(16vw / 19.2);
+  font-size: max(14px, calc(16vw / 19.2));
   color: #000;
   white-space: nowrap;
   margin-right: calc(26vw / 19.2);
@@ -520,15 +520,15 @@ body.admin-bar .site-header {
   color: #C2A878;
 }
 .header-actions .btn {
-  height: calc(40vw / 19.2);
+  height: max(36px, calc(40vw / 19.2));
   padding: 0 calc(24vw / 19.2);
-  font-size: calc(17vw / 19.2);
+  font-size: max(14px, calc(17vw / 19.2));
 }
 .header-actions .btn--tel {
   margin-right: calc(13vw / 19.2);
   font-family: "Nunito SemiBold", "Nunito Bold", "Nunito", Arial, sans-serif;
   font-weight: 600;
-  font-size: calc(15vw / 19.2);
+  font-size: max(14px, calc(15vw / 19.2));
 }
 .header-actions .btn--primary {
   margin-right: calc(10vw / 19.2);

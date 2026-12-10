@@ -269,7 +269,7 @@ body.admin-bar .site-header {
 
       > a {
         font-family: $nunito;
-        font-size: widthCalc(16);
+        font-size: fontCalc(16, 14);
         line-height: 1.3;
         white-space: nowrap;
         padding: widthCalc(10) 0;
@@ -317,7 +317,7 @@ body.admin-bar .site-header {
         display: block;
         padding: widthCalc(12) 0;
         font-family: $nunito;
-        font-size: widthCalc(16);
+        font-size: fontCalc(16, 14);
         line-height: 1.35;
         white-space: nowrap;
       }
@@ -448,7 +448,7 @@ body.admin-bar .site-header {
 
   &__link {
     font-family: $nunito;
-    font-size: widthCalc(16);
+    font-size: fontCalc(16, 14);
     color: $noir;
     white-space: nowrap;
     margin-right: widthCalc(26);
@@ -457,15 +457,15 @@ body.admin-bar .site-header {
   }
 
   .btn {
-    height: widthCalc(40);
+    height: max(36px, #{widthCalc(40)});
     padding: 0 widthCalc(24);
-    font-size: widthCalc(17);
+    font-size: fontCalc(17, 14);
   }
   .btn--tel {
     margin-right: widthCalc(13);
     font-family: $nunito-semi;
     font-weight: 600;
-    font-size: widthCalc(15);
+    font-size: fontCalc(15, 14);
   }
   .btn--primary { margin-right: widthCalc(10); }
 }

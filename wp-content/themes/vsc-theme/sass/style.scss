@@ -59,7 +59,7 @@ body{
   color:#000000;
   font-family: 'Nunito Regular';
   font-weight:400 ;
-  font-size: calc(18vw / 19.2);
+  font-size: fontCalc(18, 15);
   line-height: 1.33;
 }
 /***************/
@@ -139,7 +139,9 @@ body{
   @media (max-width: $table-width) {
     flex-direction: column;
     gap: 12px;
-    .btn { width: 100%; }
+    .btn { width: 100%; box-sizing: border-box; white-space: normal; text-align: center; }
+    // Tablette : boutons côte à côte, largeur naturelle
+    @media (min-width: 600px) { flex-direction: row; .btn { width: auto; } }
   }
 }
 
@@ -148,7 +150,7 @@ body{
   padding: 0 widthCalc(38);
   font-family: 'Nunito SemiBold', 'Nunito Bold', sans-serif;
   font-weight: 600;
-  font-size: widthCalc(16);
+  font-size: fontCalc(16, 15);
   @media (max-width: $table-width) { height: 59px; padding: 0 24px; font-size: 16px; }
 }
 
@@ -234,7 +236,7 @@ body{
 .notre-clinique {
   display: flex;
   align-items: center;
-  height: widthCalc(1076);
+  min-height: widthCalc(1076); // grandit si le texte est plus haut (petits desktops)
   padding: 0 widthCalc(126) 0 widthCalc(174);
   overflow: hidden;
 
@@ -277,8 +279,8 @@ body{
     display: block;
     font-family: 'Fraunces', Georgia, serif;
     font-weight: 400;
-    font-size: widthCalc(25);
-    line-height: widthCalc(32);
+    font-size: fontCalc(25, 20);
+    line-height: 1.28;
     margin-bottom: widthCalc(8);
   }
   span {
@@ -450,7 +452,7 @@ body{
   display: flex;
   flex-direction: column;
 
-  @media (max-width: $table-width) { flex: 0 0 78%; scroll-snap-align: start; }
+  @media (max-width: $table-width) { flex: 0 0 min(78%, 340px) !important; max-width: none !important; margin: 0 !important; scroll-snap-align: start; }
 
   &__image {
     margin: 0 0 widthCalc(45);
@@ -481,8 +483,8 @@ body{
   &__titre {
     font-family: 'Fraunces', Georgia, serif;
     font-weight: 400;
-    font-size: widthCalc(30);
-    line-height: widthCalc(38);
+    font-size: fontCalc(30, 22);
+    line-height: 1.27;
     letter-spacing: -.01em;
     color: $bleu;
     margin: 0 0 widthCalc(20);
@@ -491,8 +493,8 @@ body{
 
   &__texte {
     font-family: 'Nunito Regular', sans-serif;
-    font-size: widthCalc(16);
-    line-height: widthCalc(24);
+    font-size: fontCalc(16, 15);
+    line-height: 1.5;
     padding-right: widthCalc(10);
     color: #000;
     min-height: widthCalc(120);
@@ -508,7 +510,7 @@ body{
     margin-top: auto;              // collé en bas de la carte
     padding-top: widthCalc(32);    // espace minimum sous le texte le plus long
     font-family: 'Nunito Regular', sans-serif;
-    font-size: widthCalc(16);
+    font-size: fontCalc(16, 15);
     line-height: 1;
     color: $beige;
     @media (max-width: $table-width) { gap: 8px; padding-top: 20px; font-size: 15px; }
@@ -686,8 +688,8 @@ body{
     padding: widthCalc(24) widthCalc(78) widthCalc(23) 0 !important; // place pour le rond à droite
     font-family: 'Fraunces', Georgia, serif;
     font-weight: 400;
-    font-size: widthCalc(30);
-    line-height: widthCalc(38);
+    font-size: fontCalc(30, 22);
+    line-height: 1.27;
     letter-spacing: -.01em;
     color: #000 !important;
     transition: color .25s ease;
@@ -731,8 +733,8 @@ body{
     margin: 0 !important;
     padding: 0 widthCalc(80) widthCalc(23) 0 !important;
     font-family: 'Nunito Regular', sans-serif;
-    font-size: widthCalc(16);
-    line-height: widthCalc(22);
+    font-size: fontCalc(16, 15);
+    line-height: 1.375;
     color: #000;
 
     p { margin: 0; }
@@ -818,7 +820,7 @@ body{
   margin-top: widthCalc(30);
   font-family: 'Nunito Bold', sans-serif;
   font-weight: 700;
-  font-size: widthCalc(64);
+  font-size: fontCalc(64, 44);
   line-height: 1.1;
   letter-spacing: .01em;
   white-space: nowrap;
@@ -830,5 +832,43 @@ body{
   @media (max-width: $table-width) {
     margin-top: 24px;
     font-size: 40px;
+  }
+}
+
+// Cartes « Nos soins » en mobile / tablette : carrousel horizontal (glisser au doigt)
+// au lieu de 4 grandes cartes empilées. La rangée VC porte la classe « nos-soins__cartes ».
+@media (max-width: $table-width) {
+  .nos-soins__cartes .vce-row-content {
+    flex-wrap: nowrap !important;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 24px;
+    padding: 0 24px 8px;
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+  }
+}
+
+// Desktop : la galerie remplit la colonne sans en dicter la hauteur.
+// C'est le texte (ou la hauteur minimale de la maquette) qui fixe la hauteur du bloc ;
+// sinon, sur un petit desktop, la galerie (très haute) écrasait le texte coupé.
+@media (min-width: $table-width + 1) {
+  .notre-clinique > .vce-row-content > .vce-col:has(.galerie-defilante) { position: relative; }
+  .notre-clinique .vce-col:has(.galerie-defilante) > .vce-col-inner,
+  .notre-clinique .vce-col:has(.galerie-defilante) > .vce-col-inner > .vce-col-content { position: static !important; }
+  .notre-clinique .galerie-defilante {
+    position: absolute !important;
+    inset: 0;
+  }
+}
+
+// Cartes « Nos soins » sur petit desktop (1024 – 1279) : 2 × 2 au lieu de 4 colonnes trop étroites
+@media (min-width: $table-width + 1) and (max-width: 1279px) {
+  .nos-soins__cartes .vce-row-content { flex-wrap: wrap !important; gap: 48px 36px; }
+  .nos-soins__cartes .carte-soin {
+    flex: 0 0 calc(50% - 18px) !important;
+    max-width: calc(50% - 18px) !important;
+    margin: 0 !important; // l'espace vient du gap (VC ajoute ses propres marges de colonne)
   }
 }

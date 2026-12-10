@@ -12,7 +12,7 @@
   background: #1F1F1F;
   color: #fff;
   font-family: "Nunito Regular", sans-serif;
-  font-size: calc(15vw / 19.2);
+  font-size: max(13px, calc(15vw / 19.2));
   line-height: 1.5;
 }
 .site-footer a {
@@ -38,17 +38,17 @@
   list-style: none;
   padding: 0;
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .site-footer {
     font-size: 15px;
   }
 }
 
 .site-footer__legal, .site-footer__menu {
-  font-size: calc(16vw / 19.2);
+  font-size: max(14px, calc(16vw / 19.2));
   line-height: 1.45;
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .site-footer__legal, .site-footer__menu {
     font-size: 16px;
   }
@@ -62,12 +62,35 @@
   height: calc(300vw / 19.2);
   padding: calc(91.5vw / 19.2) 0 0 calc(262.75vw / 19.2);
 }
-@media (max-width: 767px) {
+@media (min-width: 1024px) and (max-width: 1599px) {
+  .site-footer__inner {
+    grid-template-columns: repeat(5, auto);
+    justify-content: space-between;
+    column-gap: 32px;
+    height: auto;
+    padding: 64px 48px;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .site-footer__inner {
+    grid-template-columns: repeat(3, 1fr);
+    justify-content: normal;
+    row-gap: 40px;
+  }
+}
+@media (max-width: 1023px) {
   .site-footer__inner {
     grid-template-columns: 1fr;
     gap: 32px;
     height: auto;
     padding: 48px 24px;
+  }
+}
+@media (min-width: 600px) and (max-width: 1023px) {
+  .site-footer__inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 32px;
+    padding: 56px 48px;
   }
 }
 
@@ -82,7 +105,13 @@
   width: 100%;
   height: auto;
 }
-@media (max-width: 767px) {
+@media (min-width: 1024px) and (max-width: 1599px) {
+  .site-footer__logo {
+    width: 200px;
+    margin-top: -16px;
+  }
+}
+@media (max-width: 1023px) {
   .site-footer__logo {
     width: 200px;
     margin: -20px 0 0 -20px;
@@ -98,7 +127,7 @@
 .site-footer__contact {
   margin-top: calc(4.5vw / 19.2);
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .site-footer__adresse,
   .site-footer__contact {
     margin-top: 0;
@@ -107,12 +136,18 @@
 
 .site-footer__heures dl > div {
   display: grid;
-  grid-template-columns: calc(152.69vw / 19.2) auto;
+  grid-template-columns: minmax(calc(152.69vw / 19.2), max-content) auto;
 }
-@media (max-width: 767px) {
+@media (max-width: 1599px) {
   .site-footer__heures dl > div {
-    grid-template-columns: 160px auto;
+    grid-template-columns: minmax(150px, max-content) auto;
   }
+}
+.site-footer__heures dt {
+  padding-right: 12px;
+}
+.site-footer__heures dt, .site-footer__heures dd {
+  white-space: nowrap;
 }
 
 .site-footer__reseaux {
@@ -135,7 +170,7 @@
 .site-footer__reseaux .social-links__item:focus-visible img {
   opacity: 0.7;
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .site-footer__reseaux {
     gap: 8px;
     margin-top: 16px;
@@ -149,7 +184,7 @@
 .site-footer__legal {
   margin-top: calc(36vw / 19.2) !important;
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .site-footer__legal {
     margin-top: 24px !important;
   }

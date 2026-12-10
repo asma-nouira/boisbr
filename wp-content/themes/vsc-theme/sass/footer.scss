@@ -16,7 +16,7 @@ $fond-footer : #1F1F1F;
   background: $fond-footer;
   color: #fff;
   font-family: 'Nunito Regular', sans-serif;
-  font-size: widthCalc(15);   // Web/Footer
+  font-size: fontCalc(15, 13);   // Web/Footer
   line-height: 1.5;
 
   a {
@@ -39,7 +39,7 @@ $fond-footer : #1F1F1F;
 
 // Web/Texte petit : menu et politique de confidentialité
 %footer-texte-petit {
-  font-size: widthCalc(16);
+  font-size: fontCalc(16, 14);
   line-height: 1.45;
   @media (max-width: $table-width) { font-size: 16px; }
 }
@@ -53,11 +53,33 @@ $fond-footer : #1F1F1F;
   height: widthCalc(300);
   padding: widthCalc(91.5) 0 0 widthCalc(262.75);
 
+  // Petits desktops : les colonnes fixes deviennent trop étroites pour le texte (taille minimale),
+  // on garde les 5 colonnes mais réparties sur la largeur.
+  @media (min-width: $table-width + 1) and (max-width: 1599px) {
+    grid-template-columns: repeat(5, auto);
+    justify-content: space-between;
+    column-gap: 32px;
+    height: auto;
+    padding: 64px 48px;
+  }
+  // 1024 – 1279 : 3 colonnes sur 2 rangées (logo · adresse · menu / heures · contact)
+  @media (min-width: $table-width + 1) and (max-width: 1279px) {
+    grid-template-columns: repeat(3, 1fr);
+    justify-content: normal;
+    row-gap: 40px;
+  }
+
   @media (max-width: $table-width) {
     grid-template-columns: 1fr;
     gap: 32px;
     height: auto;
     padding: 48px 24px;
+  }
+  // Tablette : 2 colonnes
+  @media (min-width: 600px) and (max-width: $table-width) {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 32px;
+    padding: 56px 48px;
   }
 }
 
@@ -68,6 +90,7 @@ $fond-footer : #1F1F1F;
   margin-top: widthCalc(-21.06);
   text-decoration: none !important;
   img { display: block; width: 100%; height: auto; }
+  @media (min-width: $table-width + 1) and (max-width: 1599px) { width: 200px; margin-top: -16px; }
   @media (max-width: $table-width) { width: 200px; margin: -20px 0 0 -20px; }
 }
 
@@ -87,11 +110,14 @@ $fond-footer : #1F1F1F;
 
 // Heures : plages à x 1215.75 (152.69 après les jours)
 .site-footer__heures {
+  // Colonne des jours : 152.69 dans la maquette, mais jamais plus étroite que le texte
   dl > div {
     display: grid;
-    grid-template-columns: widthCalc(152.69) auto;
-    @media (max-width: $table-width) { grid-template-columns: 160px auto; }
+    grid-template-columns: minmax(widthCalc(152.69), max-content) auto;
+    @media (max-width: 1599px) { grid-template-columns: minmax(150px, max-content) auto; }
   }
+  dt { padding-right: 12px; }
+  dt, dd { white-space: nowrap; }
 }
 
 // Icônes sociales : 33 × 33 à y 195, x 1063 / 1101.69 / 1141

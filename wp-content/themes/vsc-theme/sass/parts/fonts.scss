@@ -1,9 +1,14 @@
 $desktop-width: 1366px;
-$table-width: 767px;
+$table-width: 1023px; // mobile + tablette : mise en page empilée en px
 $table-width-for-hide: 767px;
 $mobile-width: 425px;
 @function widthCalc($int) {
   @return calc(#{$int}vw / 19.2);
+}
+// Taille de texte : valeur de la maquette ÷ 1920 (comme widthCalc), mais jamais sous $min px.
+// En 1920 rien ne change ; sur un écran plus petit, le texte reste lisible.
+@function fontCalc($int, $min) {
+  @return max(#{$min}px, #{widthCalc($int)});
 }
 @function widthCalcFixedSize($int,$divided:1920) {
   @return calc(#{$int}vw / 13.66);

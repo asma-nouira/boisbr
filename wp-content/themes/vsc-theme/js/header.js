@@ -288,7 +288,10 @@
 	document.querySelectorAll( '.nos-soins__cartes' ).forEach( function ( rangee ) {
 		var piste = rangee.querySelector( '.vce-row-content' );
 		var cartes = piste ? Array.prototype.slice.call( piste.querySelectorAll( '.carte-soin' ) ) : [];
-		if ( cartes.length < 2 ) {
+		// Visual Composer peut enregistrer les points ajoutés dans l'éditeur : on retire ces copies,
+		// et on n'en ajoute pas dans l'éditeur pour qu'elles ne soient plus enregistrées.
+		rangee.querySelectorAll( '.carrousel-points' ).forEach( function ( vieux ) { vieux.remove(); } );
+		if ( cartes.length < 2 || document.documentElement.classList.contains( 'vsc-editeur' ) ) {
 			return;
 		}
 		var points = document.createElement( 'div' );
@@ -343,7 +346,10 @@
 	document.querySelectorAll( '.services-carrousel' ).forEach( function ( rangee ) {
 		var piste = rangee.querySelector( ':scope > .vce-row-content' );
 		var cartes = piste ? piste.querySelectorAll( ':scope > .carte-soin' ) : [];
-		if ( cartes.length < 2 ) {
+		// Visual Composer peut enregistrer les flèches ajoutées dans l'éditeur (flèches en double) :
+		// on retire ces copies, et on n'en ajoute pas dans l'éditeur pour qu'elles ne soient plus enregistrées.
+		rangee.querySelectorAll( '.carrousel-fleches' ).forEach( function ( vieux ) { vieux.remove(); } );
+		if ( cartes.length < 2 || document.documentElement.classList.contains( 'vsc-editeur' ) ) {
 			return;
 		}
 		var zone = document.createElement( 'div' );

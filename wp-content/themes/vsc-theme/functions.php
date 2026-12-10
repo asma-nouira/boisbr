@@ -152,11 +152,8 @@ function vsc_coordonnees() {
 			'Jeudi - vendredi'   => '9 h 30 à 16 h 30',
 			'Samedi et dimanche' => 'Fermé',
 		),
-		'reseaux'       => array(
-			'facebook'  => array( 'url' => '#', 'label' => 'Facebook' ),     // TODO : URL de la page Facebook.
-			'instagram' => array( 'url' => '#', 'label' => 'Instagram' ),    // TODO : URL du compte Instagram.
-			'google'    => array( 'url' => '#', 'label' => 'Fiche Google' ), // TODO : URL de la fiche Google Business.
-		),
+		// Liens gérés dans Apparence → Personnaliser → Réseaux sociaux (inc/customizer.php).
+		'reseaux'       => vsc_reseaux_sociaux(),
 	);
 }
 

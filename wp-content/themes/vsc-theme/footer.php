@@ -54,6 +54,8 @@
 						<div><dt><?php echo esc_html( $vsc_jours ); ?></dt><dd><?php echo esc_html( $vsc_plage ); ?></dd></div>
 					<?php endforeach; ?>
 				</dl>
+				<?php // Liens gérés dans Apparence → Personnaliser → Réseaux sociaux. ?>
+				<?php if ( $vsc_infos['reseaux'] ) : ?>
 				<div class="social-links site-footer__reseaux">
 					<?php foreach ( $vsc_infos['reseaux'] as $vsc_reseau => $vsc_info ) : ?>
 						<a class="social-links__item" href="<?php echo esc_url( $vsc_info['url'] ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( $vsc_info['label'] ); ?>">
@@ -61,6 +63,7 @@
 						</a>
 					<?php endforeach; ?>
 				</div>
+				<?php endif; ?>
 			</div>
 
 			<div class="site-footer__col site-footer__contact">

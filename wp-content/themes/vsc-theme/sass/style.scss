@@ -1255,6 +1255,8 @@ body{
     .texte p { margin: 0; }
     strong { font-family: 'Nunito Bold', sans-serif; font-weight: 700; }
     .texte + p { margin: widthCalc(28) 0 0; @media (max-width: $table-width) { margin-top: 24px; } }
+    // Bouton sous le texte : aligné à gauche, 32 dessous (maquette « Prévention et diagnostic »)
+    .btn-group { justify-content: flex-start; margin-top: widthCalc(32); @media (max-width: $table-width) { margin-top: 24px; } }
   }
   // Titre plus long sur 2 lignes (« À quand remonte votre dernière visite? » : 531 de large)
   &--titre-large .bloc-formulaire__texte h2 { max-width: widthCalc(531); @media (max-width: $table-width) { max-width: none; } }

@@ -2015,6 +2015,15 @@ body {
     margin-top: 24px;
   }
 }
+.bloc-formulaire .bloc-formulaire__texte .btn-group {
+  justify-content: flex-start;
+  margin-top: calc(32vw / 19.2);
+}
+@media (max-width: 1023px) {
+  .bloc-formulaire .bloc-formulaire__texte .btn-group {
+    margin-top: 24px;
+  }
+}
 .bloc-formulaire--titre-large .bloc-formulaire__texte h2 {
   max-width: calc(531vw / 19.2);
 }

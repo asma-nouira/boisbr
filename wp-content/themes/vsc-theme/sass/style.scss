@@ -1057,3 +1057,188 @@ body{
     }
   }
 }
+
+/* ===== Pages de soins (ex. « Urgence dentaire ») =====
+   Cotes relevées dans la maquette « Urgence dentaire - 1920 ». */
+
+// --- Bloc photo + texte (réutilisable sur toutes les pages de soins) ---
+// Rangée VC : « bloc-image-texte » + une couleur : « bloc-image-texte--gris » ou « bloc-image-texte--beige ».
+//   « bloc-image-texte--centre » : texte centré verticalement sur la photo (sinon aligné en haut).
+// Colonnes : « bloc-image-texte__image » (Single Image, classe « bloc-image-texte__photo ») et « bloc-image-texte__texte ».
+// L'ordre des colonnes dans VC donne le côté de la photo (à gauche ou à droite).
+// 1920 : marges 288, photo 635 × 572, 72 entre la photo et le texte.
+.bloc-image-texte {
+  padding: widthCalc(104) widthCalc(288) widthCalc(144);
+  @media (max-width: $table-width) { padding: 56px 24px; }
+
+  &--gris  { background: #DADFD9; }
+  &--beige { background: $beige; }
+
+  > .vce-row-content {
+    flex-wrap: nowrap !important;
+    align-items: flex-start;
+    gap: widthCalc(72);
+    @media (max-width: $table-width) { flex-direction: column; flex-wrap: wrap !important; gap: 32px; }
+  }
+  &--centre > .vce-row-content { align-items: center; }
+
+  .bloc-image-texte__image {
+    flex: 0 0 widthCalc(635) !important;
+    max-width: widthCalc(635) !important;
+    @media (max-width: $table-width) { flex-basis: auto !important; max-width: 560px !important; width: 100%; }
+  }
+  .bloc-image-texte__texte {
+    flex: 1 1 0 !important;
+    max-width: none !important;
+    min-width: 0;
+    @media (max-width: $table-width) { flex-basis: auto !important; width: 100%; }
+  }
+  // Mobile : la photo passe toujours au-dessus du texte
+  @media (max-width: $table-width) {
+    .bloc-image-texte__image { order: -1; }
+  }
+
+  // Photo : 635 × 572, coins arrondis, recadrée (VC impose sa propre largeur / hauteur)
+  .bloc-image-texte__photo {
+    margin: 0 !important;
+    figure, .vce-single-image-wrapper, .vce-single-image-figure-inner { display: block; width: 100% !important; margin: 0; }
+    .vce-single-image-inner {
+      display: block; position: relative; width: 100% !important;
+      padding-bottom: 90.08% !important; // 572 / 635
+      border-radius: widthCalc(24); overflow: hidden;
+      @media (max-width: $table-width) { border-radius: 16px; }
+    }
+    img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  }
+
+  // Texte
+  h2 { margin-bottom: widthCalc(24); @media (max-width: $table-width) { margin-bottom: 16px; } }
+  // Fond beige (maquette) : titres noirs sur 2 lignes, texte un peu plus étroit (594)
+  &--beige h2 { color: #000; max-width: widthCalc(440); @media (max-width: $table-width) { max-width: none; } }
+  &--beige .bloc-image-texte__texte .vce-col-content { max-width: widthCalc(594); @media (max-width: $table-width) { max-width: none; } }
+  .texte {
+    p { margin: 0 0 widthCalc(18); @media (max-width: $table-width) { margin-bottom: 14px; } }
+    ul { margin: 0 0 widthCalc(18); padding-left: widthCalc(24); @media (max-width: $table-width) { margin-bottom: 14px; padding-left: 22px; } }
+    li { margin: 0; }
+    strong { font-family: 'Nunito Bold', sans-serif; font-weight: 700; }
+    > :last-child { margin-bottom: 0; }
+  }
+  .texte + h2 { margin-top: widthCalc(48); @media (max-width: $table-width) { margin-top: 36px; } }
+  .texte + p { margin: widthCalc(28) 0 0; @media (max-width: $table-width) { margin-top: 24px; } }
+}
+
+// --- Bloc « Ne restez pas avec la douleur » : texte à gauche, formulaire à droite ---
+// Rangée VC : « bloc-formulaire » ; colonnes « bloc-formulaire__texte » et « bloc-formulaire__form ».
+// Le formulaire est un Contact Form 7 placé dans <div class="formulaire-rdv">…</div>.
+.bloc-formulaire {
+  padding: widthCalc(132) widthCalc(260) 0 widthCalc(296);
+  @media (max-width: $table-width) { padding: 56px 24px 0; }
+
+  > .vce-row-content {
+    flex-wrap: nowrap !important;
+    gap: widthCalc(130);
+    @media (max-width: $table-width) { flex-direction: column; flex-wrap: wrap !important; gap: 40px; }
+  }
+  .bloc-formulaire__texte {
+    flex: 0 0 widthCalc(571) !important;
+    max-width: widthCalc(571) !important;
+    @media (max-width: $table-width) { flex-basis: auto !important; max-width: none !important; width: 100%; }
+    h2 { max-width: widthCalc(400); margin-bottom: widthCalc(20); @media (max-width: $table-width) { max-width: none; margin-bottom: 16px; } }
+    .texte p { margin: 0; }
+    strong { font-family: 'Nunito Bold', sans-serif; font-weight: 700; }
+    .texte + p { margin: widthCalc(28) 0 0; @media (max-width: $table-width) { margin-top: 24px; } }
+  }
+  .bloc-formulaire__form {
+    flex: 1 1 0 !important;
+    max-width: none !important;
+    min-width: 0;
+    @media (max-width: $table-width) { flex-basis: auto !important; width: 100%; }
+  }
+}
+
+.formulaire-rdv__intro {
+  margin: 0 0 widthCalc(24);
+  font-family: 'Nunito Regular', sans-serif;
+  font-size: fontCalc(15, 13);
+  line-height: 1.4;
+  color: $ardoise;
+  strong { font-family: 'Nunito Bold', sans-serif; font-weight: 700; color: #000; }
+  a { color: inherit; text-decoration: none; white-space: nowrap; }
+  a:hover, a:focus-visible { text-decoration: underline; }
+  @media (max-width: $table-width) { font-size: 14px; margin-bottom: 20px; }
+}
+
+.formulaire-rdv {
+  // Contact Form 7 ajoute des <p> et des <br> autour des champs : on les neutralise
+  .formulaire-rdv__champs > p { display: contents; }
+  br { display: none; }
+
+  .formulaire-rdv__champs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: widthCalc(20);
+    @media (max-width: $table-width) { gap: 12px; }
+    @media (max-width: 599px) { grid-template-columns: 1fr; }
+  }
+  .formulaire-rdv__champ { display: block; margin: 0; }
+  .formulaire-rdv__champ--large { grid-column: 1 / -1; }
+  .wpcf7-form-control-wrap { display: block; }
+
+  input[type="text"], input[type="email"], input[type="tel"], textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    height: max(48px, #{widthCalc(58)});
+    padding: 0 widthCalc(30);
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: #DADFD9;
+    font-family: 'Nunito Regular', sans-serif;
+    font-size: fontCalc(15, 15);
+    color: #000;
+    transition: border-color .2s ease, background-color .2s ease;
+    @media (max-width: $table-width) { padding: 0 20px; }
+
+    &::placeholder { color: #6B6B6B; opacity: 1; }
+    &:focus { outline: none; border-color: $ardoise; background: #fff; }
+  }
+  textarea {
+    height: max(120px, #{widthCalc(130)});
+    padding-top: widthCalc(18);
+    padding-bottom: widthCalc(18);
+    border-radius: max(16px, #{widthCalc(24)});
+    resize: vertical;
+    @media (max-width: $table-width) { padding-top: 14px; padding-bottom: 14px; }
+  }
+
+  .formulaire-rdv__consentement {
+    margin: widthCalc(20) 0 widthCalc(28);
+    font-family: 'Nunito Regular', sans-serif;
+    font-size: fontCalc(13, 13);
+    line-height: 1.35;
+    color: #000;
+    @media (max-width: $table-width) { margin: 16px 0 24px; }
+
+    .wpcf7-list-item { margin: 0; }
+    label { display: flex; align-items: flex-start; gap: widthCalc(12); cursor: pointer; @media (max-width: $table-width) { gap: 10px; } }
+    input[type="checkbox"] {
+      flex: 0 0 auto;
+      width: 16px; height: 16px;
+      margin: 1px 0 0;
+      accent-color: $ardoise;
+    }
+    a { color: inherit; text-decoration: underline; }
+  }
+
+  .wpcf7-submit { cursor: pointer; padding: 0 widthCalc(40); @media (max-width: $table-width) { padding: 0 32px; } }
+  .wpcf7-spinner { vertical-align: middle; }
+  .wpcf7-response-output { margin: 20px 0 0 !important; font-family: 'Nunito Regular', sans-serif; font-size: 15px; }
+}
+
+// --- Arc « Une clinique qui vous ressemble » seul, sous le formulaire ---
+// Rangée VC : « cta-arc cta-arc--seul » avec seulement le SVG (Raw HTML).
+.cta-arc--seul {
+  padding: widthCalc(60) 0 widthCalc(140);
+  @media (max-width: $table-width) { padding: 32px 24px 56px; }
+  .cta-arc__svg { margin-top: 0; width: widthCalc(640); @media (max-width: $table-width) { width: min(100%, 360px); } }
+}

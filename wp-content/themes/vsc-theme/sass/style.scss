@@ -119,7 +119,7 @@ body{
   }
   /* ===== FIN DU CSS ===== */
   .sans-transition * { transition: none !important; }
-.page-id-18, .page-id-22, .page-id-30, .page-id-32, .page-id-34, .page-id-36 {
+.page-id-18, .page-id-22, .page-id-24, .page-id-30, .page-id-32, .page-id-34, .page-id-36 {
 
 .bloc-intro {
 padding-bottom: widthCalc(100)!important;
@@ -1101,7 +1101,8 @@ padding-bottom: widthCalc(100)!important;
   .page-id-16 .hero-clinique,
   .parent-pageid-16 .hero-clinique,
   .page-id-22 .hero-clinique, // Info patient : même hero 1920 × 640
-  .page-id-18 .hero-clinique { // Carrières : idem
+  .page-id-18 .hero-clinique, // Carrières : idem
+  .page-id-24 .hero-clinique { // Coin des enfants : idem
     aspect-ratio: 1920 / 640;
 
     // Le SVG (viewBox 998 × 483) est agrandi et décalé pour que l'arc tombe à la place de la maquette
@@ -1787,3 +1788,145 @@ padding-bottom: widthCalc(100)!important;
   @media (max-width: $table-width) { padding: 32px 24px 56px; }
   .cta-arc__svg { margin-top: 0; width: widthCalc(640); @media (max-width: $table-width) { width: min(100%, 360px); } }
 }
+
+// --- Maquette « Coin des enfants - 1920 » ---
+// « Première visite de votre enfant » : fond olive, photo à x 294 (120 du haut), texte à x 991, titre 60 sous le haut de la photo
+.bloc-image-texte.bloc-image-texte--olive.bloc-image-texte--visite {
+  @media (min-width: $table-width + 1) { padding-left: widthCalc(294); padding-right: widthCalc(309); }
+  > .vce-row-content { gap: widthCalc(62); @media (max-width: $table-width) { gap: 32px; } }
+  .bloc-image-texte__texte .vce-col-content {
+    max-width: widthCalc(620);
+    @media (min-width: $table-width + 1) { padding-top: widthCalc(60); }
+    @media (max-width: $table-width) { max-width: none; }
+  }
+  h2 { margin-bottom: widthCalc(26); @media (max-width: $table-width) { margin-bottom: 16px; } }
+  .intertitre { color: #fff; margin: 0 0 widthCalc(20); @media (max-width: $table-width) { margin-bottom: 14px; } }
+}
+
+// « Avant / Pendant / Après la visite » : 3 cartes sauge de 468 de haut, 106 au-dessus et au-dessous
+.bloc-info.bloc-info--visite {
+  padding: widthCalc(106) widthCalc(291);
+  @media (max-width: $table-width) { padding: 48px 24px; }
+}
+.carte-info.carte-info--sauge.carte-info--liste {
+  padding-bottom: widthCalc(37);
+  @media (max-width: $table-width) { padding-bottom: 24px; }
+  h3 { margin-bottom: widthCalc(19); @media (max-width: $table-width) { margin-bottom: 12px; } }
+  ul { margin: 0; padding-left: widthCalc(27); @media (max-width: $table-width) { padding-left: 22px; } }
+  li { margin: 0; }
+}
+
+// « Croissance des dents » : fond bleu, texte à x 291 (titre 61 sous le haut de la photo), photo à x 991
+// (115 du haut, 110 du bas). Dans VC : colonne texte EN PREMIER, puis la photo.
+.bloc-image-texte.bloc-image-texte--bleu.bloc-image-texte--croissance {
+  @media (min-width: $table-width + 1) { padding: widthCalc(115) widthCalc(294) widthCalc(110) widthCalc(291); }
+  > .vce-row-content { gap: widthCalc(80); @media (max-width: $table-width) { gap: 32px; } }
+  .bloc-image-texte__texte .vce-col-content {
+    max-width: widthCalc(620);
+    @media (min-width: $table-width + 1) { padding-top: widthCalc(61); }
+    @media (max-width: $table-width) { max-width: none; }
+  }
+  h2 { margin-bottom: widthCalc(23); @media (max-width: $table-width) { margin-bottom: 16px; } }
+  .texte { @include liste-info(0); }
+}
+
+// Titres 48 des blocs de texte de cette page
+.bloc-texte, .bloc-carie, .bloc-obturation {
+  h2 { font-size: fontCalc(48, 34); line-height: 1.15; margin-bottom: widthCalc(23);
+    @media (max-width: $table-width) { font-size: 32px; line-height: 37px; margin-bottom: 16px; } }
+  .texte p { margin: 0; }
+}
+
+// « Sucette » : texte pleine largeur (1351), 81 sous le fond bleu ; « Pourquoi ? » 29 sous le texte, décalé de 3
+// Rangée VC : « bloc-texte », une colonne, un Text Block.
+.bloc-texte {
+  padding: widthCalc(81) widthCalc(278) 0 widthCalc(291);
+  @media (max-width: $table-width) { padding: 48px 24px 0; }
+  .retrait {
+    margin-top: widthCalc(29); padding-left: widthCalc(3); max-width: widthCalc(1338);
+    @media (max-width: $table-width) { margin-top: 24px; padding-left: 0; max-width: none; }
+    .intertitre { margin: 0 0 widthCalc(12); @media (max-width: $table-width) { margin-bottom: 8px; } }
+  }
+}
+
+// « Carie du jeune enfant » : texte 640 à x 291, carte beige pâle 638 à x 991 (68 plus bas que le titre),
+// 63 sous « Sucette », 123 avant le fond beige pâle. Colonnes « bloc-carie__texte » et « bloc-carie__carte ».
+.bloc-carie {
+  padding: widthCalc(63) widthCalc(291) widthCalc(123);
+  @media (max-width: $table-width) { padding: 48px 24px 56px; }
+  > .vce-row-content {
+    flex-wrap: nowrap !important; align-items: flex-start; gap: widthCalc(60);
+    @media (max-width: $table-width) { flex-direction: column; flex-wrap: wrap !important; gap: 32px; }
+  }
+  .bloc-carie__texte { flex: 0 0 widthCalc(640) !important; max-width: widthCalc(640) !important; }
+  .bloc-carie__carte { flex: 1 1 0 !important; max-width: none !important; min-width: 0; @media (min-width: $table-width + 1) { padding-top: widthCalc(68); } }
+  .bloc-carie__texte, .bloc-carie__carte { @media (max-width: $table-width) { flex-basis: auto !important; max-width: none !important; width: 100%; } }
+  .intertitre { max-width: widthCalc(620); margin: 0 0 widthCalc(24); @media (max-width: $table-width) { max-width: none; margin-bottom: 16px; } }
+  .intertitre.intertitre--liste { margin-bottom: widthCalc(12); @media (max-width: $table-width) { margin-bottom: 8px; } }
+  .texte { @include liste-info(20); }
+}
+// Carte « Voici comment procéder » : beige pâle, 48 de marge, titre → liste 16, liste → texte 20
+.carte-conseil {
+  background: #E0DECF; border-radius: widthCalc(24);
+  padding: widthCalc(48);
+  @media (max-width: $table-width) { border-radius: 16px; padding: 24px; }
+  h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: fontCalc(30, 24); line-height: 1.2; color: $bleu; margin: 0 0 widthCalc(16);
+    @media (max-width: $table-width) { font-size: 24px; line-height: 29px; margin-bottom: 12px; } }
+  @include liste-info(20);
+  p { margin: 0; }
+}
+
+// « Obturation d'une dent primaire » : fond beige pâle, texte 640 à x 291 (titre 90 du haut),
+// dessin 575 × 452 à x 1039 (87 du haut), 126 sous le texte. Colonnes « bloc-obturation__texte » et « bloc-obturation__dessin ».
+.bloc-obturation {
+  background: #E0DECF;
+  padding: widthCalc(87) widthCalc(306) widthCalc(126) widthCalc(291);
+  @media (max-width: $table-width) { padding: 48px 24px 56px; }
+  > .vce-row-content {
+    flex-wrap: nowrap !important; align-items: flex-start; gap: widthCalc(108);
+    @media (max-width: $table-width) { flex-direction: column; flex-wrap: wrap !important; gap: 32px; }
+  }
+  .bloc-obturation__texte { flex: 0 0 widthCalc(640) !important; max-width: widthCalc(640) !important; @media (min-width: $table-width + 1) { padding-top: widthCalc(3); } }
+  .bloc-obturation__dessin { flex: 1 1 0 !important; max-width: none !important; min-width: 0; }
+  .bloc-obturation__texte, .bloc-obturation__dessin { @media (max-width: $table-width) { flex-basis: auto !important; max-width: none !important; width: 100%; } }
+  h2 { max-width: widthCalc(547); margin-bottom: widthCalc(16); @media (max-width: $table-width) { max-width: none; margin-bottom: 16px; } }
+  .intertitre { margin: 0 0 widthCalc(20); @media (max-width: $table-width) { margin-bottom: 14px; } }
+  .texte p { margin-bottom: widthCalc(24); @media (max-width: $table-width) { margin-bottom: 14px; } &:last-child { margin-bottom: 0; } }
+}
+// Dessin à colorier : image 575 × 452 arrondie, puis « Dessins à colorier » + bouton, centrés, 19 sous l'image
+.dessin-colorier {
+  margin: 0;
+  img { display: block; width: 100%; height: auto; aspect-ratio: 575 / 452; object-fit: cover; border-radius: widthCalc(24); @media (max-width: $table-width) { border-radius: 16px; } }
+  figcaption {
+    display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: widthCalc(23);
+    margin-top: widthCalc(19);
+    @media (max-width: $table-width) { gap: 12px 20px; margin-top: 16px; }
+  }
+  .dessin-colorier__titre {
+    font-family: 'Nunito SemiBold', 'Nunito Bold', sans-serif; font-weight: 600;
+    font-size: fontCalc(28, 22); line-height: 1.2; letter-spacing: -.01em; color: #000; margin: 0;
+    @media (max-width: $table-width) { font-size: 22px; }
+  }
+}
+
+// « Prêt pour sa première visite ? » : 118 sous le fond beige pâle, titre 519 sur 2 lignes, texte 570
+.bloc-formulaire.bloc-formulaire--rdv.bloc-formulaire--enfant {
+  padding-top: widthCalc(118);
+  @media (max-width: $table-width) { padding-top: 56px; }
+  .bloc-formulaire__texte h2 { max-width: widthCalc(560); margin-bottom: widthCalc(11); @media (max-width: $table-width) { max-width: none; margin-bottom: 12px; } }
+  .bloc-formulaire__texte .texte { max-width: widthCalc(570); @media (max-width: $table-width) { max-width: none; } }
+}
+
+// Intro de Coin des enfants : texte de 988 (4 lignes) collé au titre, boutons 37 sous le texte
+.page-id-24 .bloc-intro {
+  @media (min-width: $table-width + 1) {
+    .texte { padding: 0 widthCalc(366) !important; }
+    .btn-group { padding-top: widthCalc(37); }
+  }
+}
+// Titre « Première visite de votre enfant » sur 2 lignes, comme dans la maquette
+.bloc-image-texte--visite h2 { max-width: widthCalc(580); @media (max-width: $table-width) { max-width: none; } }
+// Première puce de « Carie du jeune enfant » sur une ligne (liste de 643 dans la maquette)
+.bloc-carie .texte ul { @media (min-width: $table-width + 1) { margin-right: widthCalc(-8); } }
+// Arc final : 63 avant le pied de page
+.page-id-24 .cta-arc--seul { @media (min-width: $table-width + 1) { padding-bottom: widthCalc(63); } }

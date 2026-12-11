@@ -7,17 +7,17 @@
  * Leaflet est fourni dans le thème (js/leaflet/) et n'est chargé que sur les pages qui utilisent le shortcode.
  *
  * Attributs (facultatifs) :
- *   [vsc_map lat="45.61596" lng="-73.81806" zoom="16"]
+ *   [vsc_map lat="45.6158047" lng="-73.8180164" zoom="16"]
  */
 function vsc_map( $atts ) {
 	$a = shortcode_atts(
 		array(
-			'lat'     => '45.6159596',
-			'lng'     => '-73.8180593',
+			'lat'     => '45.6158047',
+			'lng'     => '-73.8180164',
 			'zoom'    => '16',
 			'nom'     => 'Clinique dentaire Boisbriand',
 			'adresse' => '116, chemin de la Grande-Côte',
-			'lien'    => 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode( '116 chemin de la Grande-Côte, Boisbriand, QC J7G 1C2' ),
+			'lien'    => 'https://www.google.com/maps/place/Clinique+dentaire+Boisbriand/@45.6158084,-73.8205913,17z/data=!4m14!1m7!3m6!1s0x4cc9265b710cc7d9:0xba6978faa4e3e69c!2sClinique+dentaire+Boisbriand!8m2!3d45.6158047!4d-73.8180164!16s%2Fg%2F1wk6zcwx!3m5!1s0x4cc9265b710cc7d9:0xba6978faa4e3e69c!8m2!3d45.6158047!4d-73.8180164!16s%2Fg%2F1wk6zcwx?entry=ttu',
 		),
 		$atts,
 		'vsc_map'

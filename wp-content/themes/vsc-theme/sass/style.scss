@@ -1221,6 +1221,73 @@ body{
 .bloc-image-texte--blanc .accroche { max-width: widthCalc(490); @media (max-width: $table-width) { max-width: none; } }
 .bloc-image-texte--seul .accroche { max-width: none; }
 
+// Couleurs et écarts propres à chaque fond. Sélecteurs doublés (.bloc-image-texte.bloc-image-texte--x)
+// pour passer devant les règles de base du sous-titre et de l'accroche, déclarées plus haut.
+.bloc-image-texte.bloc-image-texte--olive,
+.bloc-image-texte.bloc-image-texte--bleu,
+.bloc-image-texte.bloc-image-texte--taupe {
+  &, h2, .texte, .sous-titre, .accroche { color: #fff; }
+}
+
+// --- Variantes de la maquette « Restaurations dentaires - 1920 » ---
+.bloc-image-texte.bloc-image-texte--taupe,
+.bloc-image-texte.bloc-image-texte--sable,
+.bloc-image-texte.bloc-image-texte--habille {
+  h2 { font-size: fontCalc(48, 34); line-height: 1.15; margin-bottom: widthCalc(32);
+    @media (max-width: $table-width) { font-size: 32px; line-height: 37px; margin-bottom: 12px; } }
+  .texte p { margin-bottom: widthCalc(24); @media (max-width: $table-width) { margin-bottom: 14px; } }
+}
+// Fonds pleins : 815 de haut, photo centrée, 120 au-dessus et au-dessous
+.bloc-image-texte.bloc-image-texte--taupe,
+.bloc-image-texte.bloc-image-texte--sable {
+  padding-top: widthCalc(120); padding-bottom: widthCalc(120);
+  @media (max-width: $table-width) { padding-top: 48px; padding-bottom: 48px; }
+  .bloc-image-texte__texte .vce-col-content { max-width: widthCalc(630); @media (max-width: $table-width) { max-width: none; } }
+}
+// Taupe (« Obturations ») : texte blanc, titre → sous-titre 21, sous-titre → texte 20, bouton 25 sous le texte
+.bloc-image-texte.bloc-image-texte--taupe {
+  background: #959581;
+  h2 { margin-bottom: widthCalc(21); }
+  // Dans la maquette, le texte est 19 plus bas que le centre de la photo
+  .bloc-image-texte__texte .vce-col-content { @media (min-width: $table-width + 1) { padding-top: widthCalc(38); } }
+  .btn-group { justify-content: flex-start; margin-top: widthCalc(25); @media (max-width: $table-width) { margin-top: 20px; } }
+}
+// Sable (« Couronne sur implant ») : beige #C2A878, tout en noir, écarts plus serrés (18 / 13 / 20)
+.bloc-image-texte.bloc-image-texte--sable {
+  background: $beige;
+  &, h2, .texte, .sous-titre, .accroche { color: #000; }
+  h2 { margin-bottom: widthCalc(18); }
+  .sous-titre { margin-bottom: widthCalc(13); }
+  .accroche { margin-top: widthCalc(20); }
+}
+// Habillé (« Couronnes dentaires » + « Ponts dentaires ») : la photo flotte à droite et le texte
+// passe dessous une fois la photo finie. Dans VC : colonne photo EN PREMIER, puis la colonne texte.
+// 1920 : texte 620 à côté de la photo (80 d'écart), puis 1335 sous la photo.
+.bloc-image-texte.bloc-image-texte--habille {
+  padding-top: widthCalc(120); padding-bottom: widthCalc(105);
+  @media (max-width: $table-width) { padding-top: 48px; padding-bottom: 56px; }
+  @media (min-width: $table-width + 1) {
+    > .vce-row-content { display: block !important; }
+    .bloc-image-texte__image {
+      float: right;
+      width: widthCalc(635) !important; flex: none !important;
+      margin: 0 0 widthCalc(12) widthCalc(80);
+    }
+    // Le texte ne doit pas créer de bloc isolé, sinon il ne contourne pas la photo
+    .bloc-image-texte__texte,
+    .bloc-image-texte__texte .vce-col-inner,
+    .bloc-image-texte__texte .vce-col-content,
+    .bloc-image-texte__texte .vce-text-block,
+    .bloc-image-texte__texte .vce-text-block-wrapper { display: block !important; overflow: visible !important; width: auto !important; max-width: none !important; }
+    > .vce-row-content::after { content: ""; display: table; clear: both; }
+  }
+  .accroche { max-width: widthCalc(805); @media (max-width: $table-width) { max-width: none; } }
+  .accroche + h2 { margin-top: widthCalc(90); @media (max-width: $table-width) { margin-top: 40px; } }
+}
+
+// Citation un peu plus près du bloc du dessus (Restaurations : 77 au lieu de 99)
+.bloc-citation.bloc-citation--compact { padding-top: widthCalc(77); @media (max-width: $table-width) { padding-top: 40px; } }
+
 // --- Citation centrée entre deux blocs (« Un suivi régulier, c'est la meilleure façon… ») ---
 // Rangée VC : « bloc-citation » ; un Text Block avec <p class="citation">…</p>.
 // 1920 : 804 de large, centrée, 99 sous le bloc précédent ; le bloc suivant garde son propre espace.

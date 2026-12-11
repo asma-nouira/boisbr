@@ -1103,7 +1103,8 @@ padding-bottom: widthCalc(100)!important;
   .page-id-22 .hero-clinique, // Info patient : même hero 1920 × 640
   .page-id-18 .hero-clinique, // Carrières : idem
   .page-id-24 .hero-clinique, // Coin des enfants : idem
-  .page-id-14 .hero-clinique { // Notre équipe : idem
+  .page-id-14 .hero-clinique, // Notre équipe : idem
+  .page-id-20 .hero-clinique { // Nous joindre : idem
     aspect-ratio: 1920 / 640;
 
     // Le SVG (viewBox 998 × 483) est agrandi et décalé pour que l'arc tombe à la place de la maquette
@@ -1596,7 +1597,8 @@ padding-bottom: widthCalc(100)!important;
 // Arc final de Carrières : 83 sous la note du formulaire, 109 avant le pied de page
 .page-id-18 .cta-arc--seul { @media (min-width: $table-width + 1) { padding-top: widthCalc(83); padding-bottom: widthCalc(109); } }
 // Formulaire de candidature (Contact Form 7 « Candidature — Carrières »)
-.formulaire-rdv.formulaire-rdv--candidature {
+.formulaire-rdv.formulaire-rdv--candidature,
+.formulaire-rdv.formulaire-rdv--joindre {
   // Liste déroulante : même champ que les autres, avec un chevron à droite
   select {
     display: block; width: 100%; box-sizing: border-box;
@@ -2026,3 +2028,149 @@ padding-bottom: widthCalc(100)!important;
     .cta-arc__svg { margin-top: widthCalc(40); width: widthCalc(640); } // arc de 644 de large, 40 sous les boutons
   }
 }
+
+// --- Maquette « Nous joindre - 1920 » (page 20) ---
+// Intro : surtitre 120 sous le hero, texte 888 de large 34 sous le titre, boutons 46 dessous, 120 avant les cartes
+.page-id-20 .bloc-intro {
+  @media (min-width: $table-width + 1) {
+    padding-top: widthCalc(74); padding-bottom: widthCalc(120); // 74 + fil d'Ariane = surtitre 120 sous le hero
+    .texte { padding: widthCalc(34) widthCalc(516) 0; }
+    .btn-group { padding-top: widthCalc(46); }
+  }
+}
+// Trois cartes sauge 419 × 360 (Adresse, Coordonnées, Heures), 40 entre elles, de x 291 à 1629
+.bloc-contact {
+  padding: 0 widthCalc(291);
+  @media (max-width: $table-width) { padding: 0 24px; }
+  > .vce-row-content {
+    flex-wrap: nowrap !important; gap: widthCalc(40); align-items: stretch;
+    @media (max-width: $table-width) { flex-direction: column; flex-wrap: wrap !important; gap: 16px; }
+  }
+  > .vce-row-content > .vce-col { flex: 1 1 0 !important; max-width: none !important; min-width: 0; @media (max-width: $table-width) { flex-basis: auto !important; width: 100%; } }
+  .vce-col-inner, .vce-col-content, .vce-text-block, .vce-text-block-wrapper { height: 100%; }
+}
+.carte-contact {
+  box-sizing: border-box; height: 100%; min-height: widthCalc(360);
+  padding: widthCalc(40); border-radius: widthCalc(24); background: #DADED8;
+  font-family: 'Nunito Regular', sans-serif; font-size: fontCalc(16, 15); line-height: 1.45; color: #000;
+  @media (max-width: $table-width) { min-height: 0; padding: 28px 24px; border-radius: 16px; }
+  h2 { margin: 0 0 widthCalc(16); font-family: 'Fraunces', serif; font-weight: 400; font-size: fontCalc(30, 26); line-height: 1.2; color: #7897AB; @media (max-width: $table-width) { margin-bottom: 14px; } }
+  p { margin: 0; }
+  strong, dt { font-family: 'Nunito Bold', sans-serif; font-weight: 700; }
+  a { color: inherit; text-decoration: none; &:hover { text-decoration: underline; } }
+  .carte-contact__adresse { font-size: fontCalc(18, 16); line-height: 24px; @media (max-width: $table-width) { line-height: 1.45; } }
+  .carte-contact__note { margin-top: widthCalc(16); @media (max-width: $table-width) { margin-top: 12px; } }
+  .carte-contact__lien { display: inline-block; margin-top: widthCalc(14); font-family: 'Nunito Bold', sans-serif; font-weight: 700; font-size: fontCalc(18, 16); line-height: 24px; color: #36505B; @media (max-width: $table-width) { margin-top: 12px; } }
+  // Liste libellé / valeur : libellé 110 de large, valeur à 162
+  dl { display: grid; grid-template-columns: widthCalc(110) 1fr; column-gap: widthCalc(12); row-gap: widthCalc(8); margin: 0; @media (max-width: $table-width) { grid-template-columns: 112px 1fr; column-gap: 12px; row-gap: 6px; } }
+  dl.carte-contact__heures { row-gap: widthCalc(11); @media (max-width: $table-width) { row-gap: 6px; } }
+  dt { line-height: 1.45; color: #36505B; }
+  dt.carte-contact__long { line-height: 1.3125; } // « Google My Business » sur 2 lignes
+  dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+}
+// Photo d'équipe 1338 × 550 (41 sous les cartes) et bandeau « Urgence dentaire? » 112 de haut (41 sous la photo)
+.bloc-contact-photo {
+  padding: widthCalc(41) widthCalc(291) 0;
+  @media (max-width: $table-width) { padding: 16px 24px 0; }
+  // Image VC en mode « absolute » : la boîte garde le ratio 1338 × 550 (padding-bottom), l'image la remplit
+  .photo-equipe, .photo-equipe figure, .photo-equipe .vce-single-image-wrapper { display: block; width: 100%; margin: 0 !important; line-height: 0; }
+  .photo-equipe .vce-single-image-figure-inner { display: block; width: 100% !important; }
+  .photo-equipe .vce-single-image-inner { display: block; width: 100% !important; overflow: hidden; border-radius: widthCalc(24); @media (max-width: $table-width) { padding-bottom: 75% !important; border-radius: 16px; } }
+  .photo-equipe img { width: 100%; height: 100%; object-fit: cover; }
+}
+.bandeau-urgence {
+  margin: widthCalc(41) 0 0; padding: widthCalc(28) widthCalc(216) widthCalc(36); border-radius: widthCalc(24); background: #36505B;
+  font-family: 'Nunito Regular', sans-serif; font-size: fontCalc(18, 16); line-height: 24px; color: #fff; text-align: center;
+  @media (max-width: $table-width) { margin-top: 16px; padding: 20px 24px; border-radius: 16px; line-height: 1.45; }
+  strong { font-family: 'Nunito Bold', sans-serif; font-weight: 700; }
+  a { color: inherit; }
+}
+// « Comment vous rendre à la clinique ? » : titre à x 297 (82 sous le bandeau), colonnes à x 303 (767) et x 1120 (504), 36 sous le titre
+.bloc-acces {
+  padding: widthCalc(82) widthCalc(296) widthCalc(70) widthCalc(297);
+  @media (max-width: $table-width) { padding: 56px 24px; }
+  h2 { margin: 0 0 widthCalc(36); font-size: fontCalc(48, 32); line-height: 1.15; letter-spacing: -0.01em; @media (max-width: $table-width) { margin-bottom: 24px; } }
+  .bloc-acces__colonnes {
+    display: grid; grid-template-columns: widthCalc(773) widthCalc(504); justify-content: space-between;
+    font-family: 'Nunito Regular', sans-serif; font-size: fontCalc(18, 16); line-height: 24px; color: #000;
+    @media (max-width: $table-width) { grid-template-columns: 1fr; row-gap: 24px; line-height: 1.45; }
+    > div:first-child { padding-left: widthCalc(6); @media (max-width: $table-width) { padding-left: 0; } }
+  }
+  p, ul { margin: 0; }
+  ul { padding-left: 1.5em; list-style: disc; }
+  li { margin: 0; }
+  strong { font-family: 'Nunito Bold', sans-serif; font-weight: 700; }
+  a { color: inherit; font-family: 'Nunito Bold', sans-serif; font-weight: 700; text-decoration: none; &:hover { text-decoration: underline; } }
+}
+// Carte pleine largeur, 675 de haut ; repère 56 × 72 et étiquette blanche 330 × 118 (shortcode [vsc_map])
+.bloc-carte {
+  padding: 0;
+  .vce-col-content, .vce-text-block, .vce-text-block-wrapper { padding: 0 !important; margin: 0 !important; }
+}
+.carte-clinique {
+  position: relative; height: widthCalc(675); background: #D2D0C2;
+  @media (max-width: $table-width) { height: 420px; }
+  .carte-clinique__carte { position: absolute; inset: 0; z-index: 0; background: #D2D0C2; font-family: 'Nunito Regular', sans-serif; }
+  // Fond teinté aux couleurs de la maquette (beige #D2D0C2)
+  .leaflet-tile-pane { filter: grayscale(1) sepia(.35) brightness(.97) contrast(.8); }
+  .leaflet-control-attribution { font-size: 10px; background: rgba(255, 255, 255, .7); }
+  .leaflet-control-zoom a { color: #36505B; }
+}
+.carte-clinique__marque {
+  background: none; border: 0;
+  .carte-clinique__repere { display: block; width: 56px; height: 72px; }
+  // Étiquette : 50 à droite du centre du repère, 20 au-dessus de sa pointe haute
+  .carte-clinique__etiquette {
+    position: absolute; left: 78px; bottom: 92px; width: 330px; box-sizing: border-box;
+    padding: 20px 24px 19px; border-radius: 24px; background: #fff; box-shadow: 0 6px 10px rgba(0, 0, 0, .12);
+    pointer-events: auto; cursor: default; text-align: left;
+    @media (max-width: $table-width) { left: -110px; bottom: 84px; width: 276px; padding: 16px 20px; border-radius: 16px; }
+  }
+  p { margin: 0; }
+  .carte-clinique__nom { font-family: 'Nunito Bold', sans-serif; font-weight: 700; font-size: 16px; line-height: 24px; color: #36505B; }
+  .carte-clinique__adresse { margin-top: 2px; font-family: 'Nunito Regular', sans-serif; font-size: 15px; line-height: 1.5; color: #000; }
+  .carte-clinique__lien { display: inline-block; margin-top: 7px; font-family: 'Nunito Bold', sans-serif; font-weight: 700; font-size: 15px; line-height: 1.5; color: #7897AB; text-decoration: none; &:hover { text-decoration: underline; } }
+}
+// Formulaire : titre 99 sous la carte (colonnes 640 / 664 comme --rdv), champs 60 de haut, coins de 24
+.bloc-formulaire.bloc-formulaire--rdv.bloc-formulaire--joindre {
+  @media (min-width: $table-width + 1) { padding-top: widthCalc(99); }
+  .bloc-formulaire__texte .texte p { line-height: 24px; }
+  .bloc-formulaire__texte .texte strong { line-height: 26px; }
+}
+.carte-merci {
+  margin-top: widthCalc(49); max-width: widthCalc(600); box-sizing: border-box;
+  padding: widthCalc(40); border-radius: widthCalc(24); background: #DADED8;
+  @media (max-width: $table-width) { margin-top: 24px; max-width: none; padding: 28px 24px; border-radius: 16px; }
+  display: none;
+  .est-envoye & { display: block; }
+  h3 { margin: 0 0 widthCalc(12); font-family: 'Fraunces', serif; font-weight: 400; font-size: fontCalc(30, 26); line-height: 1.2; color: #7897AB; }
+  p { margin: 0; font-family: 'Nunito Regular', sans-serif; font-size: fontCalc(18, 16); line-height: 24px; color: #000; }
+}
+.formulaire-rdv.formulaire-rdv--joindre {
+  input[type="text"], input[type="email"], input[type="tel"], select {
+    height: max(48px, #{widthCalc(60)}); padding-left: widthCalc(32); border-radius: max(16px, #{widthCalc(24)}); background-color: #DADED8;
+    font-size: fontCalc(18, 16);
+    @media (max-width: $table-width) { padding-left: 20px; }
+  }
+  select { color: #000; }
+  textarea { height: max(120px, #{widthCalc(130)}); padding: widthCalc(20) widthCalc(32); background: #DADED8; font-size: fontCalc(18, 16); line-height: 24px; @media (max-width: $table-width) { padding: 14px 20px; } }
+  .formulaire-rdv__champs { gap: widthCalc(20); }
+  .formulaire-rdv__liste { display: block; margin-top: widthCalc(25); @media (max-width: $table-width) { margin-top: 20px; } }
+  .formulaire-rdv__groupe { margin-top: widthCalc(24); @media (max-width: $table-width) { margin-top: 20px; } }
+  .formulaire-rdv__groupe + .formulaire-rdv__groupe { margin-top: widthCalc(24); }
+  .formulaire-rdv__liste + .formulaire-rdv__groupe { margin-top: widthCalc(24); }
+  .formulaire-rdv__groupe legend { margin-bottom: widthCalc(10); }
+  .formulaire-rdv__groupe .wpcf7-radio, .formulaire-rdv__groupe .wpcf7-checkbox { display: flex; flex-wrap: wrap; gap: widthCalc(8) widthCalc(32); @media (max-width: $table-width) { gap: 8px 24px; } }
+  .formulaire-rdv__groupe .wpcf7-list-item { margin: 0; }
+  .formulaire-rdv__groupe input[type="radio"] { width: 20px; height: 20px; margin: 0; accent-color: $ardoise; }
+  .formulaire-rdv__message { margin-top: widthCalc(25); @media (max-width: $table-width) { margin-top: 20px; } }
+  .formulaire-rdv__aide { margin: widthCalc(8) 0 0 widthCalc(32); @media (max-width: $table-width) { margin: 6px 0 0 20px; } }
+  .formulaire-rdv__consentement { margin: widthCalc(24) 0 0; color: #000;
+    label { gap: widthCalc(16); @media (max-width: $table-width) { gap: 12px; } }
+    input[type="checkbox"] { width: 20px; height: 20px; margin: 0; }
+  }
+  .formulaire-rdv__obligatoire { margin: widthCalc(12) 0 widthCalc(24); }
+}
+.page-id-20 .cta-arc--seul { @media (min-width: $table-width + 1) { padding-top: widthCalc(56); padding-bottom: widthCalc(66); } }
+// Après l'envoi (js/header.js ajoute .est-envoye à la rangée) : la carte « Merci! » remplace le formulaire
+.bloc-formulaire.est-envoye .formulaire-rdv--joindre { display: none; }

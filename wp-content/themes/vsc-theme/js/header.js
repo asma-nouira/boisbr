@@ -452,3 +452,16 @@
 	}, { threshold: 0.3 } );
 	blocs.forEach( function ( b ) { io.observe( b ); } );
 }() );
+
+/* ---------- Nous joindre : carte « Merci! » à la place du formulaire après l'envoi ---------- */
+document.addEventListener( 'wpcf7mailsent', function ( e ) {
+	var rangee = e.target.closest( '.bloc-formulaire' );
+	var merci = rangee ? rangee.querySelector( '.carte-merci' ) : null;
+	if ( ! merci ) {
+		return;
+	}
+	rangee.classList.add( 'est-envoye' );
+	merci.setAttribute( 'tabindex', '-1' );
+	merci.focus( { preventScroll: true } );
+	merci.scrollIntoView( { behavior: 'smooth', block: 'center' } );
+} );

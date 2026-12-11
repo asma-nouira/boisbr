@@ -119,7 +119,7 @@ body{
   }
   /* ===== FIN DU CSS ===== */
   .sans-transition * { transition: none !important; }
-.page-id-30, .page-id-32, .page-id-34, .page-id-36 {
+.page-id-22, .page-id-30, .page-id-32, .page-id-34, .page-id-36 {
 
 .bloc-intro {
 padding-bottom: widthCalc(100)!important;
@@ -1099,7 +1099,8 @@ padding-bottom: widthCalc(100)!important;
 // rien à changer dans Visual Composer.
 @media (min-width: 768px) {
   .page-id-16 .hero-clinique,
-  .parent-pageid-16 .hero-clinique {
+  .parent-pageid-16 .hero-clinique,
+  .page-id-22 .hero-clinique { // Info patient : même hero 1920 × 640
     aspect-ratio: 1920 / 640;
 
     // Le SVG (viewBox 998 × 483) est agrandi et décalé pour que l'arc tombe à la place de la maquette
@@ -1370,6 +1371,135 @@ padding-bottom: widthCalc(100)!important;
 // --- Variantes de la maquette « Appareils de protection - 1920 » ---
 // Formulaire juste après un bloc blanc (« Plaque occlusale ») : titre 110 sous l'accroche (75 du bloc + 35)
 .bloc-formulaire.bloc-formulaire--apres-blanc { padding-top: widthCalc(35); @media (max-width: $table-width) { padding-top: 0; } }
+
+// --- Maquette « Info patient - 1920 » ---
+// Surtitre aligné à gauche dans un bloc, 16 au-dessus du titre
+.bloc-image-texte .surtitre, .bloc-info .surtitre, .bloc-rcsd .surtitre {
+  text-align: left; margin-bottom: widthCalc(16);
+  @media (max-width: $table-width) { margin-bottom: 12px; }
+}
+// Intertitre : Nunito Bold 20
+.intertitre {
+  font-family: 'Nunito Bold', sans-serif; font-weight: 700;
+  font-size: fontCalc(20, 17); line-height: 1.4;
+  @media (max-width: $table-width) { font-size: 18px; line-height: 25px; }
+}
+// Listes à puces des blocs : retrait 27, sans espace entre les puces
+@mixin liste-info($bas) {
+  ul { margin: 0 0 widthCalc($bas); padding-left: widthCalc(27); @media (max-width: $table-width) { margin-bottom: 14px; padding-left: 22px; } }
+  li { margin: 0; }
+}
+
+// « Nouveaux patients » : fond taupe foncé, photo à x 272, texte à x 991 (84 d'écart), tout en blanc
+.bloc-image-texte.bloc-image-texte--pierre {
+  background: #7A7A72;
+  padding: widthCalc(112) widthCalc(278) widthCalc(138) widthCalc(272);
+  @media (max-width: $table-width) { padding: 48px 24px; }
+  &, h2, .texte, .surtitre, .intertitre, .sous-titre { color: #fff; }
+  > .vce-row-content { gap: widthCalc(84); @media (max-width: $table-width) { gap: 32px; } }
+  .bloc-image-texte__texte .vce-col-content {
+    max-width: widthCalc(651);
+    @media (min-width: $table-width + 1) { padding-top: widthCalc(16); }
+    @media (max-width: $table-width) { max-width: none; }
+  }
+  h2 { font-size: fontCalc(48, 34); line-height: 1.15; max-width: widthCalc(620); margin-bottom: widthCalc(30);
+    @media (max-width: $table-width) { font-size: 32px; line-height: 37px; max-width: none; margin-bottom: 16px; } }
+  .texte {
+    > p { max-width: widthCalc(620); margin-bottom: widthCalc(24); @media (max-width: $table-width) { max-width: none; margin-bottom: 14px; } }
+    // 19 au-dessus (24 du paragraphe moins 5), 21 au-dessous
+    .intertitre { margin: widthCalc(-5) 0 widthCalc(21); @media (max-width: $table-width) { margin: 20px 0 10px; } }
+    @include liste-info(19);
+  }
+  .btn-group { justify-content: flex-start; margin-top: widthCalc(31); @media (max-width: $table-width) { margin-top: 24px; } }
+}
+
+// « Paiement, assurances et RAMQ » : bloc texte pleine largeur, puis 2 cartes beige pâle
+// Rangée VC : « bloc-info », une colonne, un Text Block.
+.bloc-info {
+  padding: widthCalc(110) widthCalc(294) widthCalc(106) widthCalc(291);
+  @media (max-width: $table-width) { padding: 56px 24px; }
+  h2 { font-size: fontCalc(48, 34); line-height: 1.15; max-width: widthCalc(900); margin-bottom: widthCalc(27);
+    @media (max-width: $table-width) { font-size: 32px; line-height: 37px; max-width: none; margin-bottom: 16px; } }
+  .texte { max-width: widthCalc(933); p { margin: 0; } @media (max-width: $table-width) { max-width: none; } }
+  .sous-titre {
+    font-family: 'Nunito Bold', sans-serif; font-weight: 700;
+    font-size: fontCalc(24, 18); line-height: 1.1667;
+    margin: widthCalc(48) 0 widthCalc(31);
+    @media (max-width: $table-width) { font-size: 20px; line-height: 28px; margin: 32px 0 16px; }
+  }
+}
+.cartes-info {
+  display: grid; grid-template-columns: 1fr 1fr; gap: widthCalc(37);
+  @media (max-width: $table-width) { grid-template-columns: 1fr; gap: 16px; }
+}
+.carte-info {
+  background: #E0DECF; border-radius: widthCalc(24);
+  padding: widthCalc(40) widthCalc(40) widthCalc(42);
+  @media (max-width: $table-width) { border-radius: 16px; padding: 24px; }
+  h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: fontCalc(30, 24); line-height: 1.2; color: $bleu; margin: 0 0 widthCalc(12);
+    @media (max-width: $table-width) { font-size: 24px; line-height: 29px; margin-bottom: 8px; } }
+  p { margin: 0; }
+}
+
+// « Services couverts par la RAMQ » : fond beige pâle, texte à x 300, photo à droite, 120 au-dessus et au-dessous
+.bloc-image-texte.bloc-image-texte--lin {
+  background: #E0DECF;
+  padding: widthCalc(120) widthCalc(294) widthCalc(120) widthCalc(300);
+  @media (max-width: $table-width) { padding: 48px 24px; }
+  > .vce-row-content { gap: widthCalc(71); @media (max-width: $table-width) { gap: 32px; } }
+  // Dans la maquette, le titre est 83 sous le haut de la photo
+  .bloc-image-texte__texte .vce-col-content {
+    max-width: widthCalc(620);
+    @media (min-width: $table-width + 1) { padding-top: widthCalc(83); }
+    @media (max-width: $table-width) { max-width: none; }
+  }
+  h2 { font-size: fontCalc(48, 34); line-height: 1.15; max-width: widthCalc(569); margin-bottom: widthCalc(30);
+    @media (max-width: $table-width) { font-size: 32px; line-height: 37px; max-width: none; margin-bottom: 16px; } }
+  .texte {
+    p { margin-bottom: widthCalc(12); @media (max-width: $table-width) { margin-bottom: 12px; } }
+    @include liste-info(20);
+    a { color: inherit; font-family: 'Nunito Bold', sans-serif; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  }
+}
+
+// « Régime canadien de soins dentaires » : fond bleu, texte à gauche (652), encadré blanc à droite (620)
+// Rangée VC : « bloc-rcsd » ; colonnes « bloc-rcsd__texte » et « bloc-rcsd__aside ».
+.bloc-rcsd {
+  background: $bleu;
+  padding: widthCalc(129) widthCalc(294) widthCalc(110) widthCalc(284);
+  @media (max-width: $table-width) { padding: 48px 24px; }
+  &, h2, .texte, .surtitre { color: #fff; }
+  > .vce-row-content {
+    flex-wrap: nowrap !important; align-items: flex-start; gap: widthCalc(70);
+    @media (max-width: $table-width) { flex-direction: column; flex-wrap: wrap !important; gap: 32px; }
+  }
+  .bloc-rcsd__texte { flex: 0 0 widthCalc(652) !important; max-width: widthCalc(652) !important; }
+  .bloc-rcsd__aside { flex: 1 1 0 !important; max-width: none !important; min-width: 0; @media (min-width: $table-width + 1) { padding-top: widthCalc(9); } }
+  .bloc-rcsd__texte, .bloc-rcsd__aside { @media (max-width: $table-width) { flex-basis: auto !important; max-width: none !important; width: 100%; } }
+  h2 { font-size: fontCalc(48, 34); line-height: 1.15; margin-bottom: widthCalc(30);
+    @media (max-width: $table-width) { font-size: 32px; line-height: 37px; margin-bottom: 16px; } }
+  .texte p { margin: 0 0 widthCalc(24); @media (max-width: $table-width) { margin-bottom: 14px; } &:last-child { margin-bottom: 0; } }
+  .encadre + .texte { margin-top: widthCalc(23); padding: 0 widthCalc(6) 0 widthCalc(14); @media (max-width: $table-width) { margin-top: 20px; padding: 0; } }
+  .btn-group { justify-content: flex-start; margin-top: widthCalc(31); padding-left: widthCalc(4); @media (max-width: $table-width) { margin-top: 24px; padding-left: 0; } }
+}
+.encadre {
+  background: #fff; color: #000; border-radius: widthCalc(24);
+  padding: widthCalc(19) widthCalc(32) widthCalc(18);
+  @media (max-width: $table-width) { border-radius: 16px; padding: 20px 24px; }
+  .intertitre { color: #36505B; margin: 0 0 widthCalc(4); @media (max-width: $table-width) { margin-bottom: 6px; } }
+  p { margin: 0; color: #000; }
+}
+
+// Formulaire de fin de page sans mention d'urgence : titre 640 sur une ligne, 92 sous le bloc bleu
+.bloc-formulaire.bloc-formulaire--rdv {
+  padding: widthCalc(92) widthCalc(278) 0 widthCalc(283);
+  @media (max-width: $table-width) { padding: 56px 24px 0; }
+  > .vce-row-content { gap: widthCalc(55); @media (max-width: $table-width) { gap: 32px; } }
+  // Colonne texte de 640 pour garder le titre sur une ligne ; le formulaire reste à x 978
+  .bloc-formulaire__texte { @media (min-width: $table-width + 1) { flex: 0 0 widthCalc(640) !important; max-width: widthCalc(640) !important; } }
+  .bloc-formulaire__texte h2 { max-width: widthCalc(640); margin-bottom: widthCalc(18); @media (max-width: $table-width) { max-width: none; margin-bottom: 16px; } }
+  .bloc-formulaire__texte .texte { max-width: widthCalc(600); @media (max-width: $table-width) { max-width: none; } }
+}
 
 // --- Bloc « Ne restez pas avec la douleur » : texte à gauche, formulaire à droite ---
 // Rangée VC : « bloc-formulaire » ; colonnes « bloc-formulaire__texte » et « bloc-formulaire__form ».

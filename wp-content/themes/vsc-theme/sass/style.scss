@@ -119,7 +119,7 @@ body{
   }
   /* ===== FIN DU CSS ===== */
   .sans-transition * { transition: none !important; }
-.page-id-18, .page-id-22, .page-id-24, .page-id-30, .page-id-32, .page-id-34, .page-id-36 {
+.page-id-14, .page-id-18, .page-id-22, .page-id-24, .page-id-30, .page-id-32, .page-id-34, .page-id-36 {
 
 .bloc-intro {
 padding-bottom: widthCalc(100)!important;
@@ -1102,7 +1102,8 @@ padding-bottom: widthCalc(100)!important;
   .parent-pageid-16 .hero-clinique,
   .page-id-22 .hero-clinique, // Info patient : même hero 1920 × 640
   .page-id-18 .hero-clinique, // Carrières : idem
-  .page-id-24 .hero-clinique { // Coin des enfants : idem
+  .page-id-24 .hero-clinique, // Coin des enfants : idem
+  .page-id-14 .hero-clinique { // Notre équipe : idem
     aspect-ratio: 1920 / 640;
 
     // Le SVG (viewBox 998 × 483) est agrandi et décalé pour que l'arc tombe à la place de la maquette
@@ -1930,3 +1931,98 @@ padding-bottom: widthCalc(100)!important;
 .bloc-carie .texte ul { @media (min-width: $table-width + 1) { margin-right: widthCalc(-8); } }
 // Arc final : 63 avant le pied de page
 .page-id-24 .cta-arc--seul { @media (min-width: $table-width + 1) { padding-bottom: widthCalc(63); } }
+
+// --- Maquette « Notre équipe - 1920 » ---
+// Intro : texte 34 sous le titre, « Nos dentistes » 80 sous le bouton
+.page-id-14 .bloc-intro {
+  padding-bottom: widthCalc(80) !important;
+  @media (max-width: $table-width) { padding-bottom: 32px !important; }
+  .texte { @media (min-width: $table-width + 1) { padding-top: widthCalc(34) !important; } }
+}
+// Titre de section centré (« Nos dentistes », « Gestion de la clinique »). Rangée VC : « bloc-titre-section ».
+.bloc-titre-section {
+  padding: 0 widthCalc(291);
+  @media (max-width: $table-width) { padding: 0 24px; }
+  text-align: center;
+  h2 { font-size: fontCalc(48, 34); line-height: 1.15; margin: 0;
+    @media (max-width: $table-width) { font-size: 32px; line-height: 37px; } }
+  // Fond olive : 110 au-dessus du titre, 77 jusqu'à la photo
+  &--olive {
+    background: #4C583E;
+    padding-top: widthCalc(110); padding-bottom: widthCalc(77);
+    @media (max-width: $table-width) { padding-top: 48px; padding-bottom: 28px; }
+    h2 { color: #fff; }
+  }
+}
+// Fiche d'un membre : photo 520 × 640, texte 718, 100 d'écart, 110 au-dessus et au-dessous, texte centré sur la photo.
+// Rangée VC : « bloc-membre » (+ --lin / --olive / --premier / --haut) ; colonnes « bloc-membre__image » (Single Image
+// « bloc-membre__photo ») et « bloc-membre__texte ». L'ordre des colonnes dans VC donne le côté de la photo.
+.bloc-membre {
+  padding: widthCalc(110) widthCalc(291);
+  @media (max-width: $table-width) { padding: 48px 24px; }
+  > .vce-row-content {
+    flex-wrap: nowrap !important; align-items: center; gap: widthCalc(100);
+    @media (max-width: $table-width) { flex-direction: column; flex-wrap: wrap !important; align-items: stretch; gap: 28px; }
+  }
+  &--haut > .vce-row-content { align-items: flex-start; }
+  &--lin { background: #E0DECF; }
+  &--olive {
+    background: #4C583E;
+    &, h2, .surtitre, .texte, .formation { color: #fff; }
+  }
+  // « Dre Caroline Provencher » : 116 sous « Nos dentistes », 147 avant le fond beige
+  &--premier {
+    padding-top: widthCalc(116); padding-bottom: widthCalc(147);
+    @media (max-width: $table-width) { padding-top: 28px; padding-bottom: 48px; }
+  }
+  // « Marie-France Durocher » : photo et texte alignés en haut, 106 sous le texte
+  &--olive.bloc-membre--haut {
+    padding-top: 0; padding-bottom: widthCalc(106);
+    @media (max-width: $table-width) { padding-top: 0; padding-bottom: 56px; }
+  }
+
+  .bloc-membre__image {
+    flex: 0 0 widthCalc(520) !important; max-width: widthCalc(520) !important;
+    @media (max-width: $table-width) { flex-basis: auto !important; max-width: 420px !important; width: 100%; order: -1; }
+  }
+  .bloc-membre__texte {
+    flex: 1 1 0 !important; max-width: none !important; min-width: 0;
+    @media (max-width: $table-width) { flex-basis: auto !important; width: 100%; }
+  }
+  .bloc-membre__photo {
+    margin: 0 !important;
+    figure, .vce-single-image-wrapper, .vce-single-image-figure-inner { display: block; width: 100% !important; margin: 0; }
+    .vce-single-image-inner {
+      display: block; position: relative; width: 100% !important;
+      padding-bottom: 123.08% !important; // 640 / 520
+      border-radius: widthCalc(24); overflow: hidden;
+      @media (max-width: $table-width) { border-radius: 16px; }
+    }
+    img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  }
+
+  // Surtitre → nom 12, nom → formation 15, formation → bio 24
+  .surtitre { text-align: left; margin: 0 0 widthCalc(12); @media (max-width: $table-width) { margin-bottom: 10px; } }
+  h2 { font-size: fontCalc(48, 34); line-height: 1.15; margin: 0 0 widthCalc(15);
+    @media (max-width: $table-width) { font-size: 32px; line-height: 37px; margin-bottom: 12px; } }
+  .formation {
+    font-family: 'Nunito Bold', sans-serif; font-weight: 700;
+    font-size: fontCalc(18, 16); line-height: 1.3333; color: #36505B;
+    margin: 0 0 widthCalc(24);
+    @media (max-width: $table-width) { font-size: 17px; line-height: 24px; margin-bottom: 16px; }
+  }
+  h2 + .texte { margin-top: widthCalc(27); @media (max-width: $table-width) { margin-top: 16px; } } // sans formation : 27 sous le nom (les marges se fusionnent)
+  .texte p { margin: 0 0 widthCalc(24); @media (max-width: $table-width) { margin-bottom: 14px; } &:last-child { margin-bottom: 0; } }
+}
+
+// « Au plaisir de vous voir à la clinique. » : 140 sous le fond olive
+.page-id-14 .cta-arc:not(.cta-arc--seul) {
+  @media (min-width: $table-width + 1) { padding-top: widthCalc(140); }
+}
+.page-id-14 .cta-arc:not(.cta-arc--seul) {
+  @media (min-width: $table-width + 1) {
+    .texte { margin-top: widthCalc(27); }      // 27 sous le titre
+    .btn-group { margin-top: widthCalc(34); }  // 34 sous le texte
+    .cta-arc__svg { margin-top: widthCalc(40); width: widthCalc(640); } // arc de 644 de large, 40 sous les boutons
+  }
+}

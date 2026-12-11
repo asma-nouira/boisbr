@@ -13,8 +13,11 @@
 
 	/* ---------- Sticky : état « défilé » (header compact + ombre) ---------- */
 	var ticking = false;
+	// Desktop : le header ne se compacte qu'une fois les 52 px qu'il perd (sur 1920) passés sous lui,
+	// pour qu'aucun vide n'apparaisse entre le header et la page (voir la marge dans header.scss).
 	function updateScrolled() {
-		header.classList.toggle( 'is-scrolled', window.scrollY > 10 );
+		var seuil = desktop.matches ? Math.ceil( 52 * window.innerWidth / 1920 ) + 1 : 10;
+		header.classList.toggle( 'is-scrolled', window.scrollY > seuil );
 		ticking = false;
 	}
 	window.addEventListener( 'scroll', function () {

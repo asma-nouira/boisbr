@@ -218,6 +218,14 @@ body.admin-bar .site-header {
   background: #fff;
   transition: box-shadow 0.3s ease;
 }
+@media (min-width: 1280px) {
+  .site-header {
+    transition: box-shadow 0.3s ease, margin-bottom 0.3s ease;
+  }
+  .site-header.is-scrolled {
+    margin-bottom: calc(52vw / 19.2);
+  }
+}
 .site-header.is-scrolled {
   box-shadow: 0 6px 24px -12px rgba(55, 81, 92, 0.35);
 }

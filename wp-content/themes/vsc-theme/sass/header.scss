@@ -157,6 +157,13 @@ body.admin-bar .site-header {
   background: #fff;
   transition: box-shadow .3s ease;
 
+  // Desktop : le header passe de 148 à 96 de haut. Une marge de 52 compense pour que la page ne remonte pas :
+  // sinon le navigateur recale le défilement, on repasse au-dessus du seuil et le header « tremble ».
+  @include desktop {
+    transition: box-shadow .3s ease, margin-bottom .3s ease;
+    &.is-scrolled { margin-bottom: widthCalc(148 - 96); }
+  }
+
   &.is-scrolled {
     box-shadow: 0 6px 24px -12px rgba($ardoise, .35);
   }

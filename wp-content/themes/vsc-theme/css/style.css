@@ -220,6 +220,17 @@ body {
   line-height: 1.33;
 }
 
+.plr-100 {
+  padding-left: 5.2083333333vw;
+  padding-right: 5.2083333333vw;
+}
+@media (max-width: 1023px) {
+  .plr-100 {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
 /***************/
 .hero-clinique {
   position: relative;

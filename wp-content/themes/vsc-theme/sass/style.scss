@@ -1321,6 +1321,35 @@ padding-bottom: widthCalc(100)!important;
   }
 }
 
+// --- Variantes de la maquette « Gencives, chirurgie et traitement de canal - 1920 » ---
+// Titre d'intro très long (2 lignes) : un peu plus de largeur et d'interlettrage serré
+.bloc-intro .titre-xl.titre-xl--long {
+  padding: 0 widthCalc(270); letter-spacing: -.02em;
+  @media (max-width: $table-width) { padding: 0; }
+}
+// Fond sauge (« Parodontie ») : titre bleu, texte noir 651 de large, 120 au-dessus et au-dessous
+.bloc-image-texte.bloc-image-texte--sauge {
+  background: #DADED8;
+  padding-top: widthCalc(120); padding-bottom: widthCalc(120);
+  @media (max-width: $table-width) { padding-top: 48px; padding-bottom: 48px; }
+  h2 { font-size: fontCalc(48, 34); line-height: 1.15; margin-bottom: widthCalc(24);
+    @media (max-width: $table-width) { font-size: 32px; line-height: 37px; margin-bottom: 12px; } }
+  .texte p { margin-bottom: widthCalc(24); @media (max-width: $table-width) { margin-bottom: 14px; } }
+  .texte p:last-child { margin-bottom: 0; }
+  .bloc-image-texte__texte .vce-col-content { max-width: widthCalc(655); @media (max-width: $table-width) { max-width: none; } }
+}
+// Citation sur 3 lignes (1088 de large), 146 avant le bloc suivant
+.bloc-citation.bloc-citation--large {
+  padding-left: widthCalc(416); padding-right: widthCalc(416); padding-bottom: widthCalc(26);
+  @media (max-width: $table-width) { padding-left: 24px; padding-right: 24px; padding-bottom: 0; }
+}
+// Bloc habillé : accroche sur toute la ligne, titre plus serré après une accroche (65), plus d'air en bas (128)
+.bloc-image-texte--habille .accroche.accroche--pleine { max-width: none; }
+.bloc-image-texte--habille .accroche + h2.titre-serre { margin-top: widthCalc(65); @media (max-width: $table-width) { margin-top: 40px; } }
+// Formulaire juste après un fond plein : titre 91 sous le fond (au lieu de 132)
+.bloc-formulaire.bloc-formulaire--serre { padding-top: widthCalc(91); @media (max-width: $table-width) { padding-top: 48px; } }
+.bloc-image-texte.bloc-image-texte--habille.bloc-image-texte--fin-large { padding-bottom: widthCalc(128); @media (max-width: $table-width) { padding-bottom: 56px; } }
+
 // --- Bloc « Ne restez pas avec la douleur » : texte à gauche, formulaire à droite ---
 // Rangée VC : « bloc-formulaire » ; colonnes « bloc-formulaire__texte » et « bloc-formulaire__form ».
 // Le formulaire est un Contact Form 7 placé dans <div class="formulaire-rdv">…</div>.

@@ -2146,6 +2146,103 @@ body {
   }
 }
 
+.bloc-intro .titre-xl.titre-xl--long {
+  padding: 0 calc(270vw / 19.2);
+  letter-spacing: -0.02em;
+}
+@media (max-width: 1023px) {
+  .bloc-intro .titre-xl.titre-xl--long {
+    padding: 0;
+  }
+}
+
+.bloc-image-texte.bloc-image-texte--sauge {
+  background: #DADED8;
+  padding-top: calc(120vw / 19.2);
+  padding-bottom: calc(120vw / 19.2);
+}
+@media (max-width: 1023px) {
+  .bloc-image-texte.bloc-image-texte--sauge {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+}
+.bloc-image-texte.bloc-image-texte--sauge h2 {
+  font-size: max(34px, calc(48vw / 19.2));
+  line-height: 1.15;
+  margin-bottom: calc(24vw / 19.2);
+}
+@media (max-width: 1023px) {
+  .bloc-image-texte.bloc-image-texte--sauge h2 {
+    font-size: 32px;
+    line-height: 37px;
+    margin-bottom: 12px;
+  }
+}
+.bloc-image-texte.bloc-image-texte--sauge .texte p {
+  margin-bottom: calc(24vw / 19.2);
+}
+@media (max-width: 1023px) {
+  .bloc-image-texte.bloc-image-texte--sauge .texte p {
+    margin-bottom: 14px;
+  }
+}
+.bloc-image-texte.bloc-image-texte--sauge .texte p:last-child {
+  margin-bottom: 0;
+}
+.bloc-image-texte.bloc-image-texte--sauge .bloc-image-texte__texte .vce-col-content {
+  max-width: calc(655vw / 19.2);
+}
+@media (max-width: 1023px) {
+  .bloc-image-texte.bloc-image-texte--sauge .bloc-image-texte__texte .vce-col-content {
+    max-width: none;
+  }
+}
+
+.bloc-citation.bloc-citation--large {
+  padding-left: calc(416vw / 19.2);
+  padding-right: calc(416vw / 19.2);
+  padding-bottom: calc(26vw / 19.2);
+}
+@media (max-width: 1023px) {
+  .bloc-citation.bloc-citation--large {
+    padding-left: 24px;
+    padding-right: 24px;
+    padding-bottom: 0;
+  }
+}
+
+.bloc-image-texte--habille .accroche.accroche--pleine {
+  max-width: none;
+}
+
+.bloc-image-texte--habille .accroche + h2.titre-serre {
+  margin-top: calc(65vw / 19.2);
+}
+@media (max-width: 1023px) {
+  .bloc-image-texte--habille .accroche + h2.titre-serre {
+    margin-top: 40px;
+  }
+}
+
+.bloc-formulaire.bloc-formulaire--serre {
+  padding-top: calc(91vw / 19.2);
+}
+@media (max-width: 1023px) {
+  .bloc-formulaire.bloc-formulaire--serre {
+    padding-top: 48px;
+  }
+}
+
+.bloc-image-texte.bloc-image-texte--habille.bloc-image-texte--fin-large {
+  padding-bottom: calc(128vw / 19.2);
+}
+@media (max-width: 1023px) {
+  .bloc-image-texte.bloc-image-texte--habille.bloc-image-texte--fin-large {
+    padding-bottom: 56px;
+  }
+}
+
 .bloc-formulaire {
   padding: calc(132vw / 19.2) calc(260vw / 19.2) 0 calc(296vw / 19.2);
 }

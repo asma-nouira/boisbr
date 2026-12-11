@@ -338,6 +338,10 @@ body {
   transition: none !important;
 }
 
+.page-id-30 .bloc-intro .text {
+  padding-top: calc(30vw / 19.2);
+}
+
 .bloc-intro {
   text-align: center;
   padding: calc(110vw / 19.2) 0 calc(130vw / 19.2);

@@ -1142,6 +1142,7 @@ body{
     .vce-single-image-inner {
       display: block; position: relative; width: 100% !important;
       padding-bottom: 90.08% !important; // 572 / 635
+      @media (max-width: $table-width) { padding-bottom: 76.02% !important; } // mobile : 342 × 260
       border-radius: widthCalc(24); overflow: hidden;
       @media (max-width: $table-width) { border-radius: 16px; }
     }
@@ -1162,6 +1163,76 @@ body{
   }
   .texte + h2 { margin-top: widthCalc(48); @media (max-width: $table-width) { margin-top: 36px; } }
   .texte + p { margin: widthCalc(28) 0 0; @media (max-width: $table-width) { margin-top: 24px; } }
+
+  // --- Variantes de la maquette « Prévention et diagnostic - 1920 » ---
+  // Fonds pleins : photo et texte centrés verticalement, environ 120 au-dessus et au-dessous.
+  &--olive, &--bleu, &--beige-pale, &--blanc, &--seul {
+    h2 { font-size: fontCalc(48, 34); line-height: 1.15; margin-bottom: widthCalc(32);
+      @media (max-width: $table-width) { font-size: 32px; line-height: 37px; margin-bottom: 12px; } }
+  }
+  &--olive, &--bleu {
+    padding-top: widthCalc(120); padding-bottom: widthCalc(120);
+    @media (max-width: $table-width) { padding-top: 48px; padding-bottom: 48px; }
+    &, h2, .texte, .sous-titre, .accroche { color: #fff; }
+  }
+  &--olive { background: #4C583E; }
+  &--bleu  { background: $bleu; }
+  &--beige-pale {
+    background: #E0DECF;
+    padding-top: widthCalc(108); padding-bottom: widthCalc(138);
+    @media (max-width: $table-width) { padding-top: 30px; padding-bottom: 48px; }
+  }
+  // Fond blanc : photo et texte alignés en haut (« Nettoyage dentaire »)
+  &--blanc {
+    padding-top: widthCalc(98); padding-bottom: widthCalc(75); // 75 sous l'accroche (plus basse que la photo)
+    @media (max-width: $table-width) { padding-top: 48px; padding-bottom: 56px; }
+  }
+  // Texte seul sur toute la largeur, sous un bloc blanc (« Scellants dentaires »)
+  &--seul {
+    padding-top: 0; padding-bottom: widthCalc(110);
+    @media (max-width: $table-width) { padding-top: 0; padding-bottom: 56px; }
+  }
+  // Textes de ces blocs : 619 de large environ (le titre peut déborder un peu)
+  &--olive, &--bleu, &--beige-pale, &--blanc {
+    .bloc-image-texte__texte .vce-col-content { max-width: widthCalc(630); @media (max-width: $table-width) { max-width: none; } }
+  }
+  &--olive, &--bleu, &--beige-pale, &--blanc, &--seul {
+    .texte p { margin-bottom: widthCalc(24); @media (max-width: $table-width) { margin-bottom: 14px; } }
+  }
+
+  // Sous-titre (Nunito Bold 24) et phrase d'accroche (Fraunces 26, bleu)
+  .sous-titre {
+    font-family: 'Nunito Bold', sans-serif; font-weight: 700;
+    font-size: fontCalc(24, 18); line-height: 1.1667;
+    margin: 0 0 widthCalc(20);
+    @media (max-width: $table-width) { font-size: 20px; line-height: 28px; margin-bottom: 12px; }
+  }
+  .accroche {
+    font-family: 'Fraunces', Georgia, serif; font-weight: 400;
+    font-size: fontCalc(26, 20); line-height: 1.3077; letter-spacing: -.01em;
+    color: $bleu;
+    max-width: widthCalc(610);
+    margin: widthCalc(28) 0 0;
+    @media (max-width: $table-width) { font-size: 22px; line-height: 29px; max-width: none; margin-top: 20px; }
+  }
+}
+
+// Largeur des accroches selon la maquette : 490 (Nettoyage), toute la ligne (Scellants)
+.bloc-image-texte--blanc .accroche { max-width: widthCalc(490); @media (max-width: $table-width) { max-width: none; } }
+.bloc-image-texte--seul .accroche { max-width: none; }
+
+// --- Citation centrée entre deux blocs (« Un suivi régulier, c'est la meilleure façon… ») ---
+// Rangée VC : « bloc-citation » ; un Text Block avec <p class="citation">…</p>.
+// 1920 : 804 de large, centrée, 99 sous le bloc précédent ; le bloc suivant garde son propre espace.
+.bloc-citation {
+  padding: widthCalc(99) widthCalc(558) 0;
+  @media (max-width: $table-width) { padding: 40px 24px 0; }
+  .citation {
+    font-family: 'Fraunces', Georgia, serif; font-weight: 400;
+    font-size: fontCalc(44, 30); line-height: 1.091; letter-spacing: -.01em;
+    color: $bleu; text-align: center; margin: 0;
+    @media (max-width: $table-width) { font-size: 32px; line-height: 37px; }
+  }
 }
 
 // --- Bloc « Ne restez pas avec la douleur » : texte à gauche, formulaire à droite ---
@@ -1185,6 +1256,8 @@ body{
     strong { font-family: 'Nunito Bold', sans-serif; font-weight: 700; }
     .texte + p { margin: widthCalc(28) 0 0; @media (max-width: $table-width) { margin-top: 24px; } }
   }
+  // Titre plus long sur 2 lignes (« À quand remonte votre dernière visite? » : 531 de large)
+  &--titre-large .bloc-formulaire__texte h2 { max-width: widthCalc(531); @media (max-width: $table-width) { max-width: none; } }
   .bloc-formulaire__form {
     flex: 1 1 0 !important;
     max-width: none !important;

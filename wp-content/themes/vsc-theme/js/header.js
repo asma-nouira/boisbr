@@ -143,7 +143,7 @@
 	}
 	document.querySelectorAll( '.bloc-image-texte__texte .vce-col-content, .bloc-formulaire__texte .vce-col-content, .bloc-formulaire__form .vce-col-content' ).forEach( function ( col ) {
 		var d = 0;
-		Array.prototype.forEach.call( col.querySelectorAll( 'h2, .texte, .formulaire-rdv__intro, .btn-group, .wpcf7' ), function ( el ) {
+		Array.prototype.forEach.call( col.querySelectorAll( 'h2, .sous-titre, .texte, .accroche, .formulaire-rdv__intro, .btn-group, .wpcf7' ), function ( el ) {
 			// Un élément déjà dans un autre élément animé ne s'anime pas une 2e fois
 			if ( el.parentElement.closest( '.reveal' ) ) {
 				return;
@@ -152,6 +152,7 @@
 			d++;
 		} );
 	} );
+	document.querySelectorAll( '.bloc-citation .citation' ).forEach( function ( el ) { anime( el, 0 ); } );
 	document.querySelectorAll( '.bloc-image-texte__photo' ).forEach( function ( photo ) {
 		photo.classList.add( 'reveal', 'reveal--photo' );
 	} );

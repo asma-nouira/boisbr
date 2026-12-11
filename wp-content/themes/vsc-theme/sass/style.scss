@@ -1324,7 +1324,7 @@ padding-bottom: widthCalc(100)!important;
 // --- Variantes de la maquette « Gencives, chirurgie et traitement de canal - 1920 » ---
 // Titre d'intro très long (2 lignes) : un peu plus de largeur et d'interlettrage serré
 .bloc-intro .titre-xl.titre-xl--long {
-  padding: 0 widthCalc(270); letter-spacing: -.02em;
+  padding: 0 widthCalc(270); letter-spacing: -2%;
   @media (max-width: $table-width) { padding: 0; }
 }
 // Fond sauge (« Parodontie ») : titre bleu, texte noir 651 de large, 120 au-dessus et au-dessous

@@ -2148,7 +2148,7 @@ body {
 
 .bloc-intro .titre-xl.titre-xl--long {
   padding: 0 calc(270vw / 19.2);
-  letter-spacing: -0.02em;
+  letter-spacing: -2%;
 }
 @media (max-width: 1023px) {
   .bloc-intro .titre-xl.titre-xl--long {

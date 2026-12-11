@@ -62,12 +62,12 @@ body{
   font-size: fontCalc(18, 15);
   line-height: 1.33;
 }
-.plr-100{
-  padding-left: calc(100vw / 19.2);
-   padding-right: calc(100vw / 19.2);
+.mlr-100{
+  margin-left: calc(100vw / 19.2);
+   margin-right: calc(100vw / 19.2);
    @media(max-width: $table-width){
-    padding-left: 0;
-    padding-right: 0;
+    margin-left: 0;
+    margin-right: 0;
    }
 }
 /***************/

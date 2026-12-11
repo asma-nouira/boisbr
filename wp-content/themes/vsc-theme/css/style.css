@@ -145,7 +145,7 @@ h2, .h2 {
   font-family: "Nunito Regular", sans-serif;
   font-size: max(15px, calc(18vw / 19.2));
   line-height: 1.33;
-  color: #000;
+  color: #000 !important;
 }
 @media (max-width: 1023px) {
   .texte {

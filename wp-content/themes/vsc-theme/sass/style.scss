@@ -119,7 +119,7 @@ body{
   }
   /* ===== FIN DU CSS ===== */
   .sans-transition * { transition: none !important; }
-.page-id-22, .page-id-30, .page-id-32, .page-id-34, .page-id-36 {
+.page-id-18, .page-id-22, .page-id-30, .page-id-32, .page-id-34, .page-id-36 {
 
 .bloc-intro {
 padding-bottom: widthCalc(100)!important;
@@ -1100,7 +1100,8 @@ padding-bottom: widthCalc(100)!important;
 @media (min-width: 768px) {
   .page-id-16 .hero-clinique,
   .parent-pageid-16 .hero-clinique,
-  .page-id-22 .hero-clinique { // Info patient : même hero 1920 × 640
+  .page-id-22 .hero-clinique, // Info patient : même hero 1920 × 640
+  .page-id-18 .hero-clinique { // Carrières : idem
     aspect-ratio: 1920 / 640;
 
     // Le SVG (viewBox 998 × 483) est agrandi et décalé pour que l'arc tombe à la place de la maquette
@@ -1499,6 +1500,172 @@ padding-bottom: widthCalc(100)!important;
   .bloc-formulaire__texte { @media (min-width: $table-width + 1) { flex: 0 0 widthCalc(640) !important; max-width: widthCalc(640) !important; } }
   .bloc-formulaire__texte h2 { max-width: widthCalc(640); margin-bottom: widthCalc(18); @media (max-width: $table-width) { max-width: none; margin-bottom: 16px; } }
   .bloc-formulaire__texte .texte { max-width: widthCalc(600); @media (max-width: $table-width) { max-width: none; } }
+}
+
+// --- Maquette « Carrières - 1920 » ---
+// « Pourquoi nous rejoindre ? » : fond bleu, photo à x 294 (120 du haut), texte à x 991, titre 69 sous le haut de la photo
+.bloc-image-texte.bloc-image-texte--bleu.bloc-image-texte--equipe {
+  @media (min-width: $table-width + 1) { padding-left: widthCalc(294); padding-right: widthCalc(309); }
+  > .vce-row-content { gap: widthCalc(62); @media (max-width: $table-width) { gap: 32px; } }
+  .bloc-image-texte__texte .vce-col-content {
+    max-width: widthCalc(620);
+    @media (min-width: $table-width + 1) { padding-top: widthCalc(69); }
+    @media (max-width: $table-width) { max-width: none; }
+  }
+  h2 { margin-bottom: widthCalc(27); @media (max-width: $table-width) { margin-bottom: 16px; } }
+  .intertitre { color: #fff; margin: widthCalc(28) 0 widthCalc(12); @media (max-width: $table-width) { margin: 20px 0 10px; } }
+  .texte { @include liste-info(0); }
+}
+
+// « Nos avantages » : 3 cartes sauge (419 × 215, 40 d'écart), 39 sous le titre, 129 sous les cartes
+.bloc-info.bloc-info--avantages {
+  padding: widthCalc(110) widthCalc(291) widthCalc(129);
+  @media (max-width: $table-width) { padding: 56px 24px; }
+  h2 { margin-bottom: widthCalc(39); @media (max-width: $table-width) { margin-bottom: 20px; } }
+}
+.cartes-info.cartes-info--trois { grid-template-columns: repeat(3, 1fr); gap: widthCalc(40); @media (max-width: $table-width) { grid-template-columns: 1fr; gap: 16px; } }
+.carte-info.carte-info--sauge {
+  background: #DADED8;
+  padding-bottom: widthCalc(46);
+  @media (max-width: $table-width) { padding-bottom: 24px; }
+  h3 { margin-bottom: widthCalc(6); @media (max-width: $table-width) { margin-bottom: 8px; } }
+}
+
+// « Postes recherchés » : fond sauge, texte 638 à gauche (titre 53 sous le haut de la carte), cartes de poste à droite
+// Rangée VC : « bloc-postes » ; colonnes « bloc-postes__texte » (Text Block + Raw HTML des flèches) et « bloc-postes__liste ».
+.bloc-postes {
+  background: #DADED8;
+  padding: widthCalc(120) widthCalc(291);
+  @media (max-width: $table-width) { padding: 48px 24px; }
+  > .vce-row-content {
+    flex-wrap: nowrap !important; align-items: flex-start; gap: widthCalc(62);
+    @media (max-width: $table-width) { flex-direction: column; flex-wrap: wrap !important; gap: 24px; }
+  }
+  .bloc-postes__texte {
+    flex: 0 0 widthCalc(638) !important; max-width: widthCalc(638) !important;
+    @media (min-width: $table-width + 1) { padding-top: widthCalc(53); }
+  }
+  .bloc-postes__liste { flex: 1 1 0 !important; max-width: none !important; min-width: 0; }
+  .bloc-postes__texte, .bloc-postes__liste { @media (max-width: $table-width) { flex-basis: auto !important; max-width: none !important; width: 100%; } }
+  h2 { font-size: fontCalc(48, 34); line-height: 1.15; margin-bottom: widthCalc(23);
+    @media (max-width: $table-width) { font-size: 32px; line-height: 37px; margin-bottom: 16px; } }
+  .texte p { margin: 0; }
+}
+// Flèches du carrousel : 37 × 36, 66 d'écart, 26 sous le texte, alignées à droite (8 du bord)
+.postes-fleches {
+  display: flex; justify-content: flex-end; gap: widthCalc(66);
+  margin-top: widthCalc(26); padding-right: widthCalc(8);
+  @media (max-width: $table-width) { justify-content: flex-start; gap: 40px; margin-top: 20px; padding-right: 0; }
+  button {
+    display: block; width: widthCalc(38); height: widthCalc(36); min-width: 30px; min-height: 30px;
+    padding: 0; border: 0; background: none; cursor: pointer;
+    transition: opacity .2s ease;
+    svg { display: block; width: 100%; height: 100%; }
+    &[disabled] { opacity: .3; cursor: default; }
+    &:focus-visible { outline: 2px solid $ardoise; outline-offset: 4px; }
+  }
+  .postes-fleches__prec svg { transform: rotate(180deg); }
+}
+// Piste défilante : une carte de poste visible à la fois
+.postes-piste {
+  display: flex; gap: widthCalc(24); overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  scrollbar-width: none; &::-webkit-scrollbar { display: none; }
+  @media (max-width: $table-width) { gap: 16px; }
+}
+.carte-poste {
+  flex: 0 0 100%; scroll-snap-align: start; box-sizing: border-box;
+  background: #fff; border-radius: widthCalc(24);
+  padding: widthCalc(40);
+  @media (max-width: $table-width) { border-radius: 16px; padding: 24px; }
+  .surtitre { text-align: left; margin: 0 0 widthCalc(12); @media (max-width: $table-width) { margin-bottom: 10px; } }
+  h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: fontCalc(36, 26); line-height: 1.2222; letter-spacing: -.01em; color: $bleu; margin: 0 0 widthCalc(12);
+    @media (max-width: $table-width) { font-size: 28px; line-height: 34px; margin-bottom: 10px; } }
+  .texte { margin: 0; }
+  .btn-group { justify-content: flex-start; margin-top: widthCalc(24); @media (max-width: $table-width) { margin-top: 20px; } }
+}
+
+// « Postulez en quelques minutes » : 119 sous le fond sauge, titre 600 sur 2 lignes, texte en gras (interligne 26)
+.bloc-formulaire.bloc-formulaire--rdv.bloc-formulaire--candidature {
+  padding-top: widthCalc(119);
+  @media (max-width: $table-width) { padding-top: 56px; }
+  .bloc-formulaire__texte h2 { max-width: widthCalc(600); margin-bottom: widthCalc(11); @media (max-width: $table-width) { max-width: none; margin-bottom: 12px; } }
+  .bloc-formulaire__texte .texte p { font-family: 'Nunito Bold', sans-serif; font-weight: 700; line-height: 1.4444; }
+}
+// Arc final de Carrières : 83 sous la note du formulaire, 109 avant le pied de page
+.page-id-18 .cta-arc--seul { @media (min-width: $table-width + 1) { padding-top: widthCalc(83); padding-bottom: widthCalc(109); } }
+// Formulaire de candidature (Contact Form 7 « Candidature — Carrières »)
+.formulaire-rdv.formulaire-rdv--candidature {
+  // Liste déroulante : même champ que les autres, avec un chevron à droite
+  select {
+    display: block; width: 100%; box-sizing: border-box;
+    height: max(48px, #{widthCalc(58)});
+    padding: 0 widthCalc(60) 0 widthCalc(30);
+    border: 1px solid transparent; border-radius: 999px;
+    background: #DADFD9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5 7.5l5 5 5-5' stroke='%2336505B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right widthCalc(32) center / 20px;
+    appearance: none; -webkit-appearance: none;
+    font-family: 'Nunito Regular', sans-serif; font-size: fontCalc(15, 15); color: #000;
+    cursor: pointer;
+    @media (max-width: $table-width) { padding: 0 48px 0 20px; background-position: right 20px center; }
+    &:invalid, &.est-vide { color: #6B6B6B; }
+    &:focus { outline: none; border-color: $ardoise; background-color: #fff; }
+  }
+  // Groupes de cases : titre Nunito Bold 16 bleu foncé, cases 20 × 20, 32 entre les choix
+  .formulaire-rdv__groupe {
+    border: 0; padding: 0; margin: widthCalc(20) 0 0; min-width: 0;
+    @media (max-width: $table-width) { margin-top: 20px; }
+    legend { padding: 0; margin: 0 0 widthCalc(10); font-family: 'Nunito Bold', sans-serif; font-weight: 700; font-size: fontCalc(16, 15); line-height: 1.5; color: #36505B; }
+    .wpcf7-checkbox { display: flex; flex-wrap: wrap; gap: widthCalc(8) widthCalc(32); @media (max-width: $table-width) { gap: 8px 24px; } }
+    .wpcf7-list-item { margin: 0; }
+    label { display: flex; align-items: center; gap: widthCalc(10); cursor: pointer; font-family: 'Nunito Regular', sans-serif; font-size: fontCalc(16, 15); line-height: 1.45; color: #000; @media (max-width: $table-width) { gap: 8px; } }
+    input[type="checkbox"] { width: 20px; height: 20px; margin: 0; accent-color: $ardoise; }
+  }
+  .formulaire-rdv__groupe + .formulaire-rdv__groupe { margin-top: widthCalc(25); @media (max-width: $table-width) { margin-top: 20px; } }
+  // Fichiers : champ gris avec un faux bouton « Parcourir » ; le vrai champ couvre tout le libellé (invisible)
+  .formulaire-rdv__fichier {
+    margin-top: widthCalc(20);
+    @media (max-width: $table-width) { margin-top: 16px; }
+    label {
+      position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      height: max(48px, #{widthCalc(58)}); box-sizing: border-box;
+      padding: 0 widthCalc(10) 0 widthCalc(30);
+      border-radius: 999px; background: #DADFD9; cursor: pointer;
+      @media (max-width: $table-width) { padding: 0 6px 0 20px; }
+      &::after {
+        content: "Parcourir"; flex: 0 0 auto;
+        padding: 0 widthCalc(28); height: max(36px, #{widthCalc(40)}); line-height: max(36px, #{widthCalc(40)});
+        border-radius: 999px; background: #fff;
+        font-family: 'Nunito Bold', sans-serif; font-weight: 700; font-size: fontCalc(15, 14); color: #36505B;
+        @media (max-width: $table-width) { padding: 0 18px; }
+      }
+      &:focus-within { outline: 2px solid $ardoise; outline-offset: 2px; }
+    }
+    .wpcf7-form-control-wrap { position: absolute; inset: 0; }
+    input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+    .wpcf7-not-valid-tip { position: absolute; top: 100%; left: 0; margin-top: 26px; font-size: 14px; }
+  }
+  .formulaire-rdv__fichier-nom { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: 'Nunito Regular', sans-serif; font-size: fontCalc(15, 15); color: #6B6B6B; }
+  .formulaire-rdv__fichier.a-un-fichier .formulaire-rdv__fichier-nom { color: #000; }
+  .formulaire-rdv__aide { display: block; margin: widthCalc(6) 0 0 widthCalc(32); font-family: 'Nunito Regular', sans-serif; font-size: fontCalc(14, 13); line-height: 1.429; color: #6B6B6B; @media (max-width: $table-width) { margin: 6px 0 0 20px; } }
+  .formulaire-rdv__message { display: block; margin-top: widthCalc(20); @media (max-width: $table-width) { margin-top: 16px; } }
+  .formulaire-rdv__consentement {
+    margin: widthCalc(26) 0 0; font-size: fontCalc(14, 13); line-height: 1.429;
+    @media (max-width: $table-width) { margin-top: 20px; }
+    input[type="checkbox"] { width: 20px; height: 20px; margin: 0; }
+  }
+  .formulaire-rdv__obligatoire { margin: widthCalc(12) 0 widthCalc(24); font-family: 'Nunito Regular', sans-serif; font-size: fontCalc(14, 13); line-height: 1.429; color: #6B6B6B; @media (max-width: $table-width) { margin: 12px 0 20px; } }
+}
+.formulaire-rdv__note {
+  margin: widthCalc(24) 0 0; font-family: 'Nunito Regular', sans-serif; font-size: fontCalc(16, 15); line-height: 1.45; color: #000;
+  a { color: inherit; }
+  @media (max-width: $table-width) { margin-top: 20px; }
+}
+// Message affiché à la place du formulaire après l'envoi
+.candidature-merci {
+  background: #DADED8; border-radius: widthCalc(24); padding: widthCalc(40);
+  @media (max-width: $table-width) { border-radius: 16px; padding: 24px; }
+  h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: fontCalc(30, 24); line-height: 1.2; color: $bleu; margin: 0 0 widthCalc(12); }
+  p { margin: 0; }
+  &[hidden] { display: none; }
 }
 
 // --- Bloc « Ne restez pas avec la douleur » : texte à gauche, formulaire à droite ---

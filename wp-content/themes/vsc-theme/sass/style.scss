@@ -119,9 +119,16 @@ body{
   }
   /* ===== FIN DU CSS ===== */
   .sans-transition * { transition: none !important; }
-.page-id-30 .bloc-intro .text{
-  padding-top:widthCalc(30) ;
+.page-id-30 {
+.bloc-intro {
+.text{
+  padding-top:widthCalc(30) !important;
 }
+.titre-xl{
+  letter-spacing: -0.02px;
+}
+}
+} 
 .bloc-intro {
   text-align: center;
   padding: widthCalc(110) 0 widthCalc(130); // haut et bas estimés d'après la capture

@@ -4006,7 +4006,7 @@ body {
 
 @media (min-width: 1024px) {
   .page-id-24 .bloc-intro .texte {
-    padding: 0 calc(366vw / 19.2) !important;
+    padding: calc(47vw / 19.2) calc(366vw / 19.2) 0 !important;
   }
   .page-id-24 .bloc-intro .btn-group {
     padding-top: calc(37vw / 19.2);

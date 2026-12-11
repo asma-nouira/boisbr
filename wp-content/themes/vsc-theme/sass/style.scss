@@ -1917,10 +1917,10 @@ padding-bottom: widthCalc(100)!important;
   .bloc-formulaire__texte .texte { max-width: widthCalc(570); @media (max-width: $table-width) { max-width: none; } }
 }
 
-// Intro de Coin des enfants : texte de 988 (4 lignes) collé au titre, boutons 37 sous le texte
+// Intro de Coin des enfants : texte de 988 (4 lignes), 47 sous le titre (maquette), boutons 37 sous le texte
 .page-id-24 .bloc-intro {
   @media (min-width: $table-width + 1) {
-    .texte { padding: 0 widthCalc(366) !important; }
+    .texte { padding: widthCalc(47) widthCalc(366) 0 !important; }
     .btn-group { padding-top: widthCalc(37); }
   }
 }

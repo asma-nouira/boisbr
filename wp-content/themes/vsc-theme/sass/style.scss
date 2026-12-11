@@ -119,7 +119,7 @@ body{
   }
   /* ===== FIN DU CSS ===== */
   .sans-transition * { transition: none !important; }
-.page-id-30, .page-id-32 {
+.page-id-30, .page-id-32, .page-id-34, .page-id-36 {
 
 .bloc-intro {
 padding-bottom: widthCalc(100)!important;
@@ -1366,6 +1366,10 @@ padding-bottom: widthCalc(100)!important;
   .accroche { margin-top: widthCalc(29); }
   .bloc-image-texte__texte .vce-col-content { max-width: widthCalc(655); @media (max-width: $table-width) { max-width: none; } }
 }
+
+// --- Variantes de la maquette « Appareils de protection - 1920 » ---
+// Formulaire juste après un bloc blanc (« Plaque occlusale ») : titre 110 sous l'accroche (75 du bloc + 35)
+.bloc-formulaire.bloc-formulaire--apres-blanc { padding-top: widthCalc(35); @media (max-width: $table-width) { padding-top: 0; } }
 
 // --- Bloc « Ne restez pas avec la douleur » : texte à gauche, formulaire à droite ---
 // Rangée VC : « bloc-formulaire » ; colonnes « bloc-formulaire__texte » et « bloc-formulaire__form ».

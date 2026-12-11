@@ -239,6 +239,23 @@ body{
   .titre-anime .ligne:nth-child(2) > span { --l: 1; }
   .titre-anime .ligne:nth-child(3) > span { --l: 2; }
   .titre-anime.is-visible .ligne > span { transform: none; }
+
+  // Photo des blocs image + texte : s'ouvre du bas vers le haut, l'image se pose en dézoomant.
+  // Le masque est sur l'intérieur (déjà arrondi) : la photo elle-même reste « visible »
+  // pour que l'IntersectionObserver la détecte.
+  .reveal--photo {
+    opacity: 1;
+    transform: none;
+    .vce-single-image-inner {
+      clip-path: inset(100% 0 0 0);
+      transition: clip-path 1.1s cubic-bezier(.6, 0, .2, 1);
+    }
+    img { transform: scale(1.15); transition: transform 1.6s cubic-bezier(.2, .7, .2, 1); }
+    &.is-visible {
+      .vce-single-image-inner { clip-path: inset(0); }
+      img { transform: none; }
+    }
+  }
 }
 .titre-anime .ligne {
   display: block;

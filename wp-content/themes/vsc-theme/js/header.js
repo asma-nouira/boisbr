@@ -129,7 +129,54 @@
 			}
 		} );
 	}, { rootMargin: '0px 0px -10% 0px', threshold: 0.15 } );
-	document.querySelectorAll( '.reveal' ).forEach( function ( el ) { io.observe( el ); } );
+
+	/* Blocs des pages de soins (montés dans VC sans classes reveal) :
+	   même animation que l'accueil, ajoutée ici pour ne rien avoir à cocher dans l'éditeur.
+	   Titre puis texte puis bouton, en cascade ; la photo s'ouvre à part. */
+	function anime( el, delai ) {
+		if ( el && ! el.classList.contains( 'reveal' ) ) {
+			el.classList.add( 'reveal' );
+			if ( delai ) {
+				el.classList.add( 'reveal--d' + Math.min( delai, 4 ) );
+			}
+		}
+	}
+	document.querySelectorAll( '.bloc-image-texte__texte .vce-col-content, .bloc-formulaire__texte .vce-col-content, .bloc-formulaire__form .vce-col-content' ).forEach( function ( col ) {
+		var d = 0;
+		Array.prototype.forEach.call( col.querySelectorAll( 'h2, .texte, .formulaire-rdv__intro, .btn-group, .wpcf7' ), function ( el ) {
+			// Un élément déjà dans un autre élément animé ne s'anime pas une 2e fois
+			if ( el.parentElement.closest( '.reveal' ) ) {
+				return;
+			}
+			anime( el, d );
+			d++;
+		} );
+	} );
+	document.querySelectorAll( '.bloc-image-texte__photo' ).forEach( function ( photo ) {
+		photo.classList.add( 'reveal', 'reveal--photo' );
+	} );
+	// Carrousel : les cartes hors écran (à droite) ne seraient jamais « vues » ;
+	// toutes les cartes apparaissent donc ensemble quand le carrousel arrive à l'écran.
+	var carrousels = new IntersectionObserver( function ( entries ) {
+		entries.forEach( function ( e ) {
+			if ( e.isIntersecting ) {
+				e.target.querySelectorAll( '.carte-soin' ).forEach( function ( c ) { c.classList.add( 'is-visible' ); } );
+				carrousels.unobserve( e.target );
+			}
+		} );
+	}, { rootMargin: '0px 0px -10% 0px', threshold: 0.15 } );
+	document.querySelectorAll( '.services-carrousel' ).forEach( function ( rangee ) {
+		rangee.querySelectorAll( '.carte-soin' ).forEach( function ( carte, i ) {
+			anime( carte, i % 3 );
+		} );
+		carrousels.observe( rangee );
+	} );
+
+	document.querySelectorAll( '.reveal' ).forEach( function ( el ) {
+		if ( ! el.closest( '.services-carrousel' ) ) {
+			io.observe( el );
+		}
+	} );
 }() );
 /* Galerie qui défile vers le haut (bloc « Notre clinique »).
    - Répète les photos de chaque colonne pour une boucle sans fin et sans trou,

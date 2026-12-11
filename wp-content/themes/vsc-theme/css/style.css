@@ -524,6 +524,24 @@ body {
 .js-reveal .titre-anime.is-visible .ligne > span {
   transform: none;
 }
+.js-reveal .reveal--photo {
+  opacity: 1;
+  transform: none;
+}
+.js-reveal .reveal--photo .vce-single-image-inner {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.1s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.js-reveal .reveal--photo img {
+  transform: scale(1.15);
+  transition: transform 1.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.js-reveal .reveal--photo.is-visible .vce-single-image-inner {
+  clip-path: inset(0);
+}
+.js-reveal .reveal--photo.is-visible img {
+  transform: none;
+}
 
 .titre-anime .ligne {
   display: block;

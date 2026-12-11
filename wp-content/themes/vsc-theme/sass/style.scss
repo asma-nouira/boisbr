@@ -1344,11 +1344,28 @@ padding-bottom: widthCalc(100)!important;
   @media (max-width: $table-width) { padding-left: 24px; padding-right: 24px; padding-bottom: 0; }
 }
 // Bloc habillé : accroche sur toute la ligne, titre plus serré après une accroche (65), plus d'air en bas (128)
-.bloc-image-texte--habille .accroche.accroche--pleine { max-width: none; }
+.bloc-image-texte .accroche.accroche--pleine { max-width: none; }
 .bloc-image-texte--habille .accroche + h2.titre-serre { margin-top: widthCalc(65); @media (max-width: $table-width) { margin-top: 40px; } }
 // Formulaire juste après un fond plein : titre 91 sous le fond (au lieu de 132)
 .bloc-formulaire.bloc-formulaire--serre { padding-top: widthCalc(91); @media (max-width: $table-width) { padding-top: 48px; } }
 .bloc-image-texte.bloc-image-texte--habille.bloc-image-texte--fin-large { padding-bottom: widthCalc(128); @media (max-width: $table-width) { padding-bottom: 56px; } }
+
+// --- Variantes de la maquette « Dentisterie esthétique et neuromodulateurs - 1920 » ---
+// Fond blanc dont la photo descend plus bas que le texte : 119 sous la photo (« Facettes dentaires »)
+// Citation courte qui passe sur 2 lignes dans la maquette (première ligne de 651 environ)
+.bloc-citation.bloc-citation--etroite { padding-left: widthCalc(610); padding-right: widthCalc(610); @media (max-width: $table-width) { padding-left: 24px; padding-right: 24px; } }
+.bloc-image-texte.bloc-image-texte--blanc.bloc-image-texte--fin-photo { padding-bottom: widthCalc(119); @media (max-width: $table-width) { padding-bottom: 56px; } }
+// Sable aligné en haut (« Neuromodulateurs ») : 108 au-dessus, texte 651 de large, écarts 20 / 21 / 29
+.bloc-image-texte.bloc-image-texte--sable.bloc-image-texte--haut {
+  padding-top: widthCalc(108); padding-bottom: widthCalc(102);
+  // Photo à x 276 et texte jusqu'à 1642 : un peu moins de marge à gauche et à droite
+  @media (min-width: $table-width + 1) { padding-left: widthCalc(276); padding-right: widthCalc(270); }
+  @media (max-width: $table-width) { padding-top: 48px; padding-bottom: 48px; }
+  h2 { margin-bottom: widthCalc(20); }
+  .sous-titre { margin-bottom: widthCalc(21); }
+  .accroche { margin-top: widthCalc(29); }
+  .bloc-image-texte__texte .vce-col-content { max-width: widthCalc(655); @media (max-width: $table-width) { max-width: none; } }
+}
 
 // --- Bloc « Ne restez pas avec la douleur » : texte à gauche, formulaire à droite ---
 // Rangée VC : « bloc-formulaire » ; colonnes « bloc-formulaire__texte » et « bloc-formulaire__form ».

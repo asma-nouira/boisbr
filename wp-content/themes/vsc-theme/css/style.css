@@ -365,6 +365,41 @@ body {
   }
 }
 
+.fil-ariane {
+  font-family: "Nunito Regular", sans-serif;
+  font-size: max(13px, calc(14vw / 19.2));
+  line-height: 1.4;
+  color: #37515C;
+  margin: 0 0 calc(28vw / 19.2);
+  padding: 0 calc(360vw / 19.2);
+}
+.fil-ariane p {
+  margin: 0;
+}
+.fil-ariane a {
+  color: #37515C;
+  text-decoration: none;
+  opacity: 0.75;
+  transition: opacity 0.2s ease;
+}
+.fil-ariane a:hover, .fil-ariane a:focus-visible {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.fil-ariane .breadcrumb_last {
+  font-weight: 700;
+}
+.fil-ariane .breadcrumb_last strong {
+  font-weight: inherit;
+}
+@media (max-width: 1023px) {
+  .fil-ariane {
+    padding: 0;
+    margin-bottom: 16px;
+  }
+}
+
 .liste-points {
   display: flex;
   flex-wrap: wrap;

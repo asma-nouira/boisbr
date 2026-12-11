@@ -35,3 +35,15 @@ function vsc_theme_pingback_header() {
 	}
 }
 add_action( 'wp_head', 'vsc_theme_pingback_header' );
+
+/**
+ * Fil d'Ariane Yoast ([wpseo_breadcrumb]) : le premier lien s'appelle « Accueil » et non « Home ».
+ * Ne change que le libellé par défaut de Yoast ; un libellé choisi dans Yoast est conservé.
+ */
+function vsc_theme_fil_ariane_accueil( $liens ) {
+	if ( ! empty( $liens[0]['text'] ) && 'Home' === $liens[0]['text'] ) {
+		$liens[0]['text'] = 'Accueil';
+	}
+	return $liens;
+}
+add_filter( 'wpseo_breadcrumb_links', 'vsc_theme_fil_ariane_accueil' );

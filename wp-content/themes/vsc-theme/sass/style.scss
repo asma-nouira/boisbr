@@ -133,6 +133,26 @@ body{
     .btn-group    { padding: 28px 0 0; }
   }
 }
+// Fil d'Ariane Yoast ([wpseo_breadcrumb] dans un <div class="fil-ariane">), en haut du bloc d'intro.
+// Pas dans la maquette : discret, centré, au-dessus du surtitre.
+.fil-ariane {
+  font-family: 'Nunito Regular', sans-serif;
+  font-size: fontCalc(14, 13);
+  line-height: 1.4;
+  color: $ardoise;
+  margin: 0 0 widthCalc(28);
+  padding: 0 widthCalc(360);
+  p { margin: 0; } // Yoast entoure le fil d'un <p> selon les réglages
+  a {
+    color: $ardoise;
+    text-decoration: none;
+    opacity: .75;
+    transition: opacity .2s ease;
+    &:hover, &:focus-visible { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
+  }
+  .breadcrumb_last { font-weight: 700; strong { font-weight: inherit; } }
+  @media (max-width: $table-width) { padding: 0; margin-bottom: 16px; }
+}
 // .surtitre, .texte, h1 (.titre-xl), h2 et .titre-lg : voir parts/typographie.scss
 .liste-points {
   display: flex;

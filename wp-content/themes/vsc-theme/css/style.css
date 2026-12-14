@@ -602,6 +602,7 @@ body {
 .titre-anime .ligne {
   display: block;
   overflow: hidden;
+  letter-spacing: -2%;
   padding-bottom: 0.06em;
 }
 .titre-anime .ligne > span {

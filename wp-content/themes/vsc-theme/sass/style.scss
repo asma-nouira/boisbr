@@ -299,6 +299,7 @@ padding-bottom: widthCalc(100)!important;
 .titre-anime .ligne {
   display: block;
   overflow: hidden;
+  letter-spacing: -2%;
   padding-bottom: .06em; // garde les jambages (q, p) visibles
   > span { display: block; }
 }

@@ -3440,14 +3440,13 @@ body {
 .formulaire-rdv__intro {
   margin: 0 0 calc(24vw / 19.2);
   font-family: "Nunito Regular", sans-serif;
-  font-size: max(13px, calc(15vw / 19.2));
+  font-size: max(13px, calc(16vw / 19.2));
   line-height: 1.4;
   color: #37515C;
 }
 .formulaire-rdv__intro strong {
   font-family: "Nunito Bold", sans-serif;
   font-weight: 700;
-  color: #000;
 }
 .formulaire-rdv__intro a {
   color: inherit;

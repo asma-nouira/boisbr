@@ -1788,7 +1788,7 @@ padding-bottom: widthCalc(100)!important;
 // --- Arc « Une clinique qui vous ressemble » seul, sous le formulaire ---
 // Rangée VC : « cta-arc cta-arc--seul » avec seulement le SVG (Raw HTML).
 .cta-arc--seul {
-  padding: widthCalc(60) 0 widthCalc(140);
+  padding: widthCalc(60) 0 widthCalc(130);
   @media (max-width: $table-width) { padding: 32px 24px 56px; }
   .cta-arc__svg { margin-top: 0; width: widthCalc(640); @media (max-width: $table-width) { width: min(100%, 360px); } }
 }

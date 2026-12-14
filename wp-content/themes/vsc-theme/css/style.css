@@ -3592,7 +3592,7 @@ body {
 }
 
 .cta-arc--seul {
-  padding: calc(60vw / 19.2) 0 calc(140vw / 19.2);
+  padding: calc(60vw / 19.2) 0 calc(130vw / 19.2);
 }
 @media (max-width: 1023px) {
   .cta-arc--seul {

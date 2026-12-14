@@ -15,11 +15,11 @@ get_header();
 
 			<section class="error-404 not-found">
 				<header class="page-header">
-					<h1 class="page-title"> Oups ! La page que vous recherchez est introuvable.</h1>
+					<h1 class="page-title"> Oups! La page que vous recherchez est introuvable.</h1>
 				</header><!-- .page-header -->
 
 				<div class="page-content">
-					<p class="404">Il n'y a pas de contenu à cet emplacement. Visitez notre <a href="/">page d'accueil !</a></p>
+					<p class="404">Il n'y a pas de contenu à cet emplacement. Visitez notre <a href="/">page d'accueil!</a></p>
 
 				</div><!-- .page-content -->
 			</section><!-- .error-404 -->

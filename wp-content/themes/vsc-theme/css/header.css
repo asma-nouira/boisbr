@@ -356,7 +356,7 @@ body.admin-bar .site-header {
   }
   .main-menu .sub-menu {
     position: absolute;
-    top: 100%;
+    top: calc(100% + calc(10vw / 19.2));
     left: calc(-24vw / 19.2);
     min-width: calc(260vw / 19.2);
     padding: calc(24vw / 19.2);
@@ -374,26 +374,37 @@ body.admin-bar .site-header {
     left: 0;
     right: 0;
     bottom: 100%;
-    height: calc(12vw / 19.2);
-  }
-  .main-menu .sub-menu > li {
-    border-bottom: 1px solid #E3E8EB;
-  }
-  .main-menu .sub-menu > li:last-child {
-    border-bottom: 0;
+    height: calc(24vw / 19.2);
   }
   .main-menu .sub-menu a {
     display: block;
-    padding: calc(12vw / 19.2) 0;
+    padding: calc(8vw / 19.2) 0;
     font-family: "Nunito Regular", "Nunito", Arial, sans-serif;
     font-size: max(14px, calc(16vw / 19.2));
     line-height: 1.35;
     white-space: nowrap;
   }
+  .main-menu .sub-menu > li:first-child {
+    margin-bottom: calc(12vw / 19.2);
+    border-bottom: 1px solid #E3E8EB;
+  }
   .main-menu .sub-menu > li:first-child > a {
-    padding-top: 0;
+    padding: 0 0 calc(16vw / 19.2);
+    font-family: "Nunito Bold", "Nunito", Arial, sans-serif;
+    font-weight: 700;
+    color: #000;
+  }
+  .main-menu .sub-menu > li:first-child > a:hover, .main-menu .sub-menu > li:first-child > a:focus-visible {
+    color: #C2A878;
   }
   .main-menu .sub-menu > li:last-child > a {
+    padding-bottom: 0;
+  }
+  .main-menu .sub-menu > li:only-child {
+    margin-bottom: 0;
+    border-bottom: 0;
+  }
+  .main-menu .sub-menu > li:only-child > a {
     padding-bottom: 0;
   }
   .main-menu > li:hover > .sub-menu,

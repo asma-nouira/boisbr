@@ -143,7 +143,7 @@ function vsc_coordonnees() {
 		'adresse'       => '116, chemin de la Grande-Côte, Boisbriand',
 		'adresse_rue'   => '116, chemin de la Grande-Côte',
 		'adresse_ville' => 'Boisbriand (Québec) J7G 1C2',
-		'rdv_url'       => '#', // TODO : lien de prise de rendez-vous en ligne.
+		'rdv_url'       => home_url( '/nous-joindre/#contact' ), // Formulaire de Nous joindre ; à remplacer par le lien de réservation en ligne s'il y en a un.
 		'contact_url'   => home_url( '/nous-joindre/' ),
 		'equipe_url'    => home_url( '/notre-equipe/' ),
 		// Heures : valeurs de la maquette Figma (footer).
@@ -230,3 +230,28 @@ if ( defined( 'JETPACK__VERSION' ) ) {
 
 
 include_once "integrated_vc.php";
+
+/**
+ * Règle typographique du site : pas d'espace avant « ? » et « ! ».
+ * Retire l'espace (normale ou insécable) dans le texte affiché seulement : balises, attributs, scripts et styles ne sont pas touchés.
+ */
+function vsc_ponctuation_sans_espace( $html ) {
+	if ( ! is_string( $html ) || false === strpbrk( $html, '?!' ) ) {
+		return $html;
+	}
+	$parts = preg_split( '#(<script\b[^>]*>.*?</script>|<style\b[^>]*>.*?</style>|<textarea\b[^>]*>.*?</textarea>|<[^>]+>)#is', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
+	if ( false === $parts ) {
+		return $html;
+	}
+	foreach ( $parts as $i => $part ) {
+		if ( $i % 2 ) {
+			continue; // Balise ou bloc script/style : inchangé.
+		}
+		$propre = preg_replace( '/(?<=[\p{L}\p{N}»”’)])(?:\s|&nbsp;|&#160;|&#8239;|\x{00A0}|\x{202F})+(?=[?!])/u', '', $part );
+		if ( null !== $propre ) {
+			$parts[ $i ] = $propre;
+		}
+	}
+	return implode( '', $parts );
+}
+add_filter( 'the_content', 'vsc_ponctuation_sans_espace', 99 );

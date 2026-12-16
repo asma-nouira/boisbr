@@ -1288,6 +1288,11 @@ body {
     margin-bottom: 28px;
   }
 }
+@media (min-width: 768px) and (max-width: 1023px) {
+  .carrieres__texte {
+    padding-right: 28px !important;
+  }
+}
 
 .rdv {
   padding: calc(130vw / 19.2) calc(560vw / 19.2) calc(86vw / 19.2) !important;
@@ -1726,6 +1731,11 @@ body {
 }
 .bloc-image-texte--centre > .vce-row-content {
   align-items: center;
+}
+@media (max-width: 1023px) {
+  .bloc-image-texte--centre > .vce-row-content {
+    align-items: flex-start;
+  }
 }
 .bloc-image-texte .bloc-image-texte__image {
   flex: 0 0 calc(635vw / 19.2) !important;
@@ -5338,5 +5348,39 @@ body {
 .page-recherche .pagination .page-numbers.dots {
   background: none;
   padding: 0;
+}
+
+/* ===== Tablette à l'horizontale et petits ordinateurs (dès 1024) ===== */
+@media (min-width: 1024px) and (max-width: 1599px) {
+  .notre-clinique__chiffres {
+    flex-wrap: wrap;
+    gap: 16px 28px;
+    padding-bottom: 40px;
+  }
+  .notre-clinique__chiffres span {
+    max-width: 140px;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .carte-contact {
+    padding: 28px 18px;
+  }
+  .carte-contact dl {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+  }
+  .carte-contact dl dd {
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+  .carte-contact dl.carte-contact__heures {
+    grid-template-columns: max-content 1fr;
+    column-gap: 14px;
+    row-gap: 6px;
+  }
+  .carte-contact dl.carte-contact__heures dd {
+    margin-bottom: 0;
+    font-size: inherit;
+  }
 }
 /*# sourceMappingURL=../css/style.css.map */

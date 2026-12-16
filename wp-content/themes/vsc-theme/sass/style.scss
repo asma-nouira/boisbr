@@ -831,6 +831,8 @@ padding-bottom: widthCalc(100)!important;
     h2 { margin-bottom: 16px; }
     .texte { margin-bottom: 28px; }
   }
+  // Tablette : texte et photo côte à côte, le texte ne colle pas à la photo
+  @media (min-width: 768px) and (max-width: $table-width) { padding-right: 28px !important; }
 }
 
 // ==========================================================================
@@ -1158,7 +1160,7 @@ padding-bottom: widthCalc(100)!important;
     gap: widthCalc(72);
     @media (max-width: $table-width) { flex-direction: column; flex-wrap: wrap !important; gap: 32px; }
   }
-  &--centre > .vce-row-content { align-items: center; }
+  &--centre > .vce-row-content { align-items: center; @media (max-width: $table-width) { align-items: flex-start; } } // tablette : photo à gauche comme le texte
 
   .bloc-image-texte__image {
     flex: 0 0 widthCalc(635) !important;
@@ -2407,5 +2409,19 @@ padding-bottom: widthCalc(100)!important;
     font-family: 'Nunito Bold', sans-serif; font-size: 15px; color: $ardoise; text-decoration: none;
     &.current, &:is(a):hover, &:is(a):focus-visible { background: $ardoise; color: #fff; }
     &.dots { background: none; padding: 0; }
+  }
+}
+
+/* ===== Tablette à l'horizontale et petits ordinateurs (dès 1024) ===== */
+// Accueil, « 2 minutes / 3 langues / 2 stationnements » : le bas du texte était coupé par le bloc
+@media (min-width: $table-width + 1) and (max-width: 1599px) {
+  .notre-clinique__chiffres { flex-wrap: wrap; gap: 16px 28px; padding-bottom: 40px; span { max-width: 140px; } }
+}
+// Nous joindre, cartes adresse / coordonnées / heures : les libellés étaient coupés (« Télépho-ne »)
+@media (min-width: $table-width + 1) and (max-width: 1279px) {
+  .carte-contact {
+    padding: 28px 18px;
+    dl { grid-template-columns: 1fr; row-gap: 0; dd { margin-bottom: 8px; font-size: 14px; } } // 14 px : le courriel tient sur une ligne ; libellé au-dessus de la valeur
+    dl.carte-contact__heures { grid-template-columns: max-content 1fr; column-gap: 14px; row-gap: 6px; dd { margin-bottom: 0; font-size: inherit; } }
   }
 }

@@ -1440,8 +1440,8 @@ body {
 .services-carrousel > .vce-row-content {
   flex-wrap: nowrap !important;
   gap: calc(54vw / 19.2);
-  margin: 0 calc(213vw / 19.2);
-  padding: 8px 0;
+  margin: 0 0 0 calc(213vw / 19.2);
+  padding: 8px calc(198vw / 19.2) 8px 0;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
@@ -1458,6 +1458,16 @@ body {
     scroll-padding: 0 24px;
   }
 }
+.services-carrousel.a-une-suite > .vce-row-content {
+  --fondu: calc(200vw / 19.2);
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--fondu)), rgba(0, 0, 0, 0.15));
+  mask-image: linear-gradient(to right, #000 calc(100% - var(--fondu)), rgba(0, 0, 0, 0.15));
+}
+@media (max-width: 1023px) {
+  .services-carrousel.a-une-suite > .vce-row-content {
+    --fondu: 88px;
+  }
+}
 .services-carrousel .carte-soin {
   flex: 0 0 calc((100% - calc(108vw / 19.2)) / 3) !important;
   max-width: none !important;
@@ -1471,7 +1481,7 @@ body {
 }
 @media (min-width: 600px) and (max-width: 1023px) {
   .services-carrousel .carte-soin {
-    flex-basis: calc((100% - 16px) / 2) !important;
+    flex-basis: calc((100% - 8px) / 2.33) !important;
   }
 }
 .services-carrousel .carte-soin__image {
@@ -1581,6 +1591,7 @@ body {
 @media (max-width: 1023px) {
   .cta-arc {
     padding: 64px 24px 56px;
+    overflow-x: clip;
   }
 }
 .cta-arc h2 {
@@ -1619,8 +1630,10 @@ body {
 }
 @media (max-width: 1023px) {
   .cta-arc__svg {
-    width: min(100%, 360px);
-    margin-top: 24px;
+    width: min(100vw, 390px);
+    max-width: none;
+    margin: 24px 0 0 max(50% - 50vw, 50% - 195px);
+    transform: rotate(-6deg);
   }
 }
 .cta-arc__arc {
@@ -3605,7 +3618,7 @@ body {
 }
 @media (max-width: 1023px) {
   .cta-arc--seul .cta-arc__svg {
-    width: min(100%, 360px);
+    width: min(100vw, 390px);
   }
 }
 
@@ -4861,5 +4874,74 @@ body {
 
 .bloc-formulaire.est-envoye .formulaire-rdv--joindre {
   display: none;
+}
+
+/* ===== Page « Politique de confidentialité » (texte simple, sans Visual Composer) ===== */
+.page-legale {
+  padding: calc(120vw / 19.2) calc(360vw / 19.2) calc(140vw / 19.2);
+}
+@media (max-width: 1023px) {
+  .page-legale {
+    padding: 48px 24px 64px;
+  }
+}
+.page-legale h1 {
+  margin-bottom: calc(24vw / 19.2);
+}
+@media (max-width: 1023px) {
+  .page-legale h1 {
+    font-size: 36px;
+    line-height: 42px;
+    margin-bottom: 16px;
+  }
+}
+.page-legale h2 {
+  font-size: max(26px, calc(36vw / 19.2));
+  line-height: 1.2222;
+  margin: calc(56vw / 19.2) 0 calc(20vw / 19.2);
+}
+@media (max-width: 1023px) {
+  .page-legale h2 {
+    font-size: 26px;
+    line-height: 32px;
+    margin: 36px 0 12px;
+  }
+}
+.page-legale .texte p, .page-legale .texte ul {
+  margin: 0 0 calc(20vw / 19.2);
+}
+@media (max-width: 1023px) {
+  .page-legale .texte p, .page-legale .texte ul {
+    margin-bottom: 14px;
+  }
+}
+.page-legale .texte ul {
+  padding-left: calc(28vw / 19.2);
+  list-style: disc;
+}
+@media (max-width: 1023px) {
+  .page-legale .texte ul {
+    padding-left: 20px;
+  }
+}
+.page-legale .texte li {
+  margin-bottom: calc(10vw / 19.2);
+}
+@media (max-width: 1023px) {
+  .page-legale .texte li {
+    margin-bottom: 8px;
+  }
+}
+.page-legale .texte a {
+  color: #37515C;
+  text-decoration: underline;
+}
+.page-legale .texte strong {
+  font-family: "Nunito Bold", sans-serif;
+  font-weight: 700;
+}
+.page-legale mark {
+  background: #FFE58A;
+  color: #000;
 }
 /*# sourceMappingURL=../css/style.css.map */

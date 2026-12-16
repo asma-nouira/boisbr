@@ -421,6 +421,8 @@
 		function maj() {
 			prec.disabled = piste.scrollLeft <= 2;
 			suiv.disabled = piste.scrollLeft + piste.clientWidth >= piste.scrollWidth - 2;
+			// Dégradé à droite (CSS) : seulement quand il reste des services à voir
+			rangee.classList.toggle( 'a-une-suite', ! suiv.disabled );
 		}
 		var attente;
 		piste.addEventListener( 'scroll', function () {

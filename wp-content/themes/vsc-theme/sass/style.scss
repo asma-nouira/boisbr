@@ -953,7 +953,7 @@ padding-bottom: widthCalc(100)!important;
 
 // --- Carrousel des 6 familles de soins (fond beige) ---
 // Rangée VC : classe « services-carrousel » ; chaque colonne : « carte-soin » (même carte que l'accueil).
-// 3 cartes visibles en desktop, flèches ← → sous les cartes (ajoutées par le JS).
+// 3 cartes visibles en desktop + environ un tiers de la suivante sous un dégradé, flèches ← → sous les cartes (ajoutées par le JS).
 .services-carrousel {
   background: $beige;
   padding: calc(#{widthCalc(147)} - 8px) 0 widthCalc(102); // - 8px : marge interne de la piste
@@ -962,9 +962,11 @@ padding-bottom: widthCalc(100)!important;
   > .vce-row-content {
     flex-wrap: nowrap !important;
     gap: widthCalc(54);
-    // Desktop : la fenêtre du carrousel s'arrête aux marges (3 cartes visibles, rien qui dépasse)
-    margin: 0 widthCalc(213);
-    padding: 8px 0; // place pour le contour au focus clavier
+    // Desktop : la fenêtre du carrousel va jusqu'au bord droit de l'écran, donc la 4e carte dépasse
+    // d'environ un tiers (144 sur 467). 198 à droite = largeur des cartes inchangée (467) et
+    // dernier cran de défilement aligné sur les 3 dernières cartes.
+    margin: 0 0 0 widthCalc(213);
+    padding: 8px widthCalc(198) 8px 0; // 8px : place pour le contour au focus clavier
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
@@ -978,6 +980,13 @@ padding-bottom: widthCalc(100)!important;
       scroll-padding: 0 24px;
     }
   }
+  // Dégradé à droite tant qu'il reste des services à voir (classe posée par le JS, retirée à la fin)
+  &.a-une-suite > .vce-row-content {
+    --fondu: #{widthCalc(200)};
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--fondu)), rgba(0, 0, 0, .15));
+    mask-image: linear-gradient(to right, #000 calc(100% - var(--fondu)), rgba(0, 0, 0, .15));
+    @media (max-width: $table-width) { --fondu: 88px; }
+  }
 
   .carte-soin {
     flex: 0 0 calc((100% - #{widthCalc(108)}) / 3) !important;
@@ -985,7 +994,7 @@ padding-bottom: widthCalc(100)!important;
     margin: 0 !important;
     scroll-snap-align: start;
     @media (max-width: $table-width) { flex: 0 0 min(78%, 340px) !important; }
-    @media (min-width: 600px) and (max-width: $table-width) { flex-basis: calc((100% - 16px) / 2) !important; }
+    @media (min-width: 600px) and (max-width: $table-width) { flex-basis: calc((100% - 8px) / 2.33) !important; } // 2 cartes + un tiers
   }
   .carte-soin__image {
     margin-bottom: widthCalc(54);
@@ -1044,7 +1053,7 @@ padding-bottom: widthCalc(100)!important;
 .cta-arc {
   text-align: center;
   padding: widthCalc(150) 0 widthCalc(130);
-  @media (max-width: $table-width) { padding: 64px 24px 56px; }
+  @media (max-width: $table-width) { padding: 64px 24px 56px; overflow-x: clip; }
 
   h2 {
     color: $bleu;
@@ -1066,7 +1075,14 @@ padding-bottom: widthCalc(100)!important;
     height: auto;
     margin: widthCalc(20) auto 0;
     overflow: visible;
-    @media (max-width: $table-width) { width: min(100%, 360px); margin-top: 24px; }
+    // Maquette mobile 390 : arc + texte presque pleine largeur (de 35 à 383) et légèrement inclinés.
+    // Le SVG prend toute la largeur de l'écran (390 max, centré au-delà) ; la rangée coupe le débordement.
+    @media (max-width: $table-width) {
+      width: min(100vw, 390px);
+      max-width: none;
+      margin: 24px 0 0 max(calc(50% - 50vw), calc(50% - 195px));
+      transform: rotate(-6deg);
+    }
   }
   &__arc {
     fill: none;
@@ -1790,7 +1806,7 @@ padding-bottom: widthCalc(100)!important;
 .cta-arc--seul {
   padding: widthCalc(60) 0 widthCalc(130);
   @media (max-width: $table-width) { padding: 32px 24px 56px; }
-  .cta-arc__svg { margin-top: 0; width: widthCalc(640); @media (max-width: $table-width) { width: min(100%, 360px); } }
+  .cta-arc__svg { margin-top: 0; width: widthCalc(640); @media (max-width: $table-width) { width: min(100vw, 390px); } }
 }
 
 // --- Maquette « Coin des enfants - 1920 » ---
@@ -2175,3 +2191,21 @@ padding-bottom: widthCalc(100)!important;
 .page-id-20 .cta-arc--seul { @media (min-width: $table-width + 1) { padding-top: widthCalc(56); padding-bottom: widthCalc(66); } }
 // Après l'envoi (js/header.js ajoute .est-envoye à la rangée) : la carte « Merci! » remplace le formulaire
 .bloc-formulaire.est-envoye .formulaire-rdv--joindre { display: none; }
+
+/* ===== Page « Politique de confidentialité » (texte simple, sans Visual Composer) ===== */
+.page-legale {
+  padding: widthCalc(120) widthCalc(360) widthCalc(140);
+  @media (max-width: $table-width) { padding: 48px 24px 64px; }
+
+  h1 { margin-bottom: widthCalc(24); @media (max-width: $table-width) { font-size: 36px; line-height: 42px; margin-bottom: 16px; } }
+  h2 { font-size: fontCalc(36, 26); line-height: 1.2222; margin: widthCalc(56) 0 widthCalc(20);
+    @media (max-width: $table-width) { font-size: 26px; line-height: 32px; margin: 36px 0 12px; } }
+  .texte {
+    p, ul { margin: 0 0 widthCalc(20); @media (max-width: $table-width) { margin-bottom: 14px; } }
+    ul { padding-left: widthCalc(28); list-style: disc; @media (max-width: $table-width) { padding-left: 20px; } }
+    li { margin-bottom: widthCalc(10); @media (max-width: $table-width) { margin-bottom: 8px; } }
+    a { color: $ardoise; text-decoration: underline; }
+    strong { font-family: 'Nunito Bold', sans-serif; font-weight: 700; }
+  }
+  mark { background: #FFE58A; color: #000; } // passages à confirmer (à retirer avant la publication)
+}

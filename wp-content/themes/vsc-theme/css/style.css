@@ -1735,7 +1735,7 @@ body {
   .bloc-image-texte .bloc-image-texte__image {
     flex-basis: auto !important;
     max-width: 560px !important;
-    width: 100%;
+    width: 100% !important;
   }
 }
 .bloc-image-texte .bloc-image-texte__texte {

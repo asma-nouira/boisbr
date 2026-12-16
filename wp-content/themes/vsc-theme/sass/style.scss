@@ -1163,7 +1163,7 @@ padding-bottom: widthCalc(100)!important;
   .bloc-image-texte__image {
     flex: 0 0 widthCalc(635) !important;
     max-width: widthCalc(635) !important;
-    @media (max-width: $table-width) { flex-basis: auto !important; max-width: 560px !important; width: 100%; }
+    @media (max-width: $table-width) { flex-basis: auto !important; max-width: 560px !important; width: 100% !important; } // !important : une colonne « auto » dans VC réduisait la photo à 15 px en tablette
   }
   .bloc-image-texte__texte {
     flex: 1 1 0 !important;

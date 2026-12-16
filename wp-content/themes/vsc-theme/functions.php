@@ -194,6 +194,9 @@ add_action('wp_footer',function(){
 
 // remove wp version param from any enqueued scripts
 function vc_remove_wp_ver_css_js( $src ) {
+    // Fichiers du thème : on garde la version (date du fichier), sinon le navigateur garde le vieux CSS/JS en cache.
+    if ( strpos( $src, get_template_directory_uri() ) === 0 )
+        return $src;
     if ( strpos( $src, 'ver=' ) )
         $src = remove_query_arg( 'ver', $src );
     return $src;

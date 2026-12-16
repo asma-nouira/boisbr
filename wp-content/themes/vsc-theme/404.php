@@ -1,11 +1,14 @@
 <?php
 /**
- * The template for displaying 404 pages (not found)
- *
- * @link https://codex.wordpress.org/Creating_an_Error_404_Page
+ * Page 404 (adresse introuvable).
  *
  * @package vsc-theme
  */
+
+// Titre de l'onglet en français (Yoast affiche « Page not found » par défaut).
+add_filter( 'wpseo_title', function () {
+	return 'Page introuvable - ' . get_bloginfo( 'name' );
+} );
 
 get_header();
 ?>
@@ -13,16 +16,23 @@ get_header();
 	<div id="primary" class="content-area">
 		<main id="main" class="site-main">
 
-			<section class="error-404 not-found">
-				<header class="page-header">
-					<h1 class="page-title"> Oups! La page que vous recherchez est introuvable.</h1>
-				</header><!-- .page-header -->
+			<section class="page-404">
+				<div class="page-404__chiffre" aria-hidden="true">
+					<span>404</span>
+					<svg viewBox="0 0 400 135"><path pathLength="100" d="M20 12 A200 200 0 0 0 380 12"/></svg>
+				</div>
 
-				<div class="page-content">
-					<p class="404">Il n'y a pas de contenu à cet emplacement. Visitez notre <a href="/">page d'accueil!</a></p>
+				<h1 class="h2">Oups, cette page est introuvable</h1>
+				<p class="texte">La page a peut-être été déplacée, ou l’adresse contient une erreur. Cherchez ce qu’il vous faut ci-dessous, ou revenez à l’accueil.</p>
 
-				</div><!-- .page-content -->
-			</section><!-- .error-404 -->
+				<?php get_search_form(); ?>
+
+				<div class="btn-group">
+					<a class="btn btn--lg btn--primary" href="<?php echo esc_url( home_url( '/' ) ); ?>">Retour à l’accueil</a>
+				</div>
+
+				<?php get_template_part( 'template-parts/liens', 'utiles' ); ?>
+			</section>
 
 		</main><!-- #main -->
 	</div><!-- #primary -->

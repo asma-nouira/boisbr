@@ -2209,3 +2209,203 @@ padding-bottom: widthCalc(100)!important;
   }
   mark { background: #FFE58A; color: #000; } // passages à confirmer (à retirer avant la publication)
 }
+
+/* ===== Page 404 et page de recherche (404.php, search.php, searchform.php) =====
+   Pas de maquette : mêmes couleurs, titres et boutons que le reste du site. */
+
+// Champ de recherche (même champ que les formulaires) + bouton
+.recherche-form {
+  display: flex;
+  gap: widthCalc(12);
+  width: widthCalc(700);
+  margin: widthCalc(40) auto 0;
+  @media (max-width: $table-width) { width: auto; gap: 12px; margin-top: 28px; }
+  @media (max-width: 599px) { flex-direction: column; }
+
+  input[type=search] {
+    flex: 1 1 auto;
+    min-width: 0;
+    box-sizing: border-box;
+    height: max(48px, #{widthCalc(59)});
+    padding: 0 widthCalc(30);
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: #DADFD9;
+    font-family: 'Nunito Regular', sans-serif;
+    font-size: fontCalc(16, 15);
+    color: #000;
+    appearance: none;
+    -webkit-appearance: none;
+    @media (max-width: $table-width) { flex: 1 0 auto; height: 54px; padding: 0 20px; font-size: 16px; } // 16 px : pas de zoom auto sur iPhone
+    &::placeholder { color: #595959; opacity: 1; }
+    &:focus { outline: 2px solid $ardoise; outline-offset: 2px; background: #fff; }
+  }
+  .btn {
+    flex: none;
+    height: max(48px, #{widthCalc(59)});
+    cursor: pointer;
+    @media (max-width: $table-width) { height: 54px; }
+    &:focus-visible { outline: 2px solid $ardoise; outline-offset: 2px; }
+  }
+}
+
+// Liens « Pages utiles »
+.liens-utiles {
+  margin-top: widthCalc(70);
+  text-align: center;
+  @media (max-width: $table-width) { margin-top: 44px; }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: widthCalc(14);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    @media (max-width: $table-width) { gap: 10px; }
+  }
+  a {
+    display: flex;
+    align-items: center;
+    height: max(44px, #{widthCalc(48)});
+    padding: 0 widthCalc(26);
+    border: 1.5px solid $bleu;
+    border-radius: 999px;
+    font-family: 'Nunito SemiBold', 'Nunito Bold', sans-serif;
+    font-size: fontCalc(16, 15);
+    color: $ardoise;
+    text-decoration: none;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+    @media (max-width: $table-width) { padding: 0 18px; }
+    &:hover, &:focus-visible { background: $ardoise; border-color: $ardoise; color: #fff; }
+    &:focus-visible { outline: 2px solid $ardoise; outline-offset: 2px; }
+  }
+}
+
+// --- Page 404 : « 404 » souligné par le sourire du logo ---
+.page-404 {
+  padding: widthCalc(90) widthCalc(360) widthCalc(140);
+  text-align: center;
+  @media (max-width: $table-width) { padding: 40px 24px 64px; }
+
+  &__chiffre {
+    margin-bottom: widthCalc(50);
+    @media (max-width: $table-width) { margin-bottom: 32px; }
+    span {
+      display: block;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: widthCalc(260);
+      line-height: .9;
+      letter-spacing: -.02em;
+      color: $ardoise;
+      @media (max-width: $table-width) { font-size: 132px; }
+    }
+    svg {
+      display: block;
+      width: widthCalc(400);
+      margin: widthCalc(10) auto 0;
+      @media (max-width: $table-width) { width: 210px; margin-top: 6px; }
+    }
+    path {
+      fill: none;
+      stroke: $bleu;
+      stroke-width: 10;
+      stroke-dasharray: 100;
+      animation: sourire-404 1s cubic-bezier(.6, 0, .2, 1) .2s backwards;
+      @media (prefers-reduced-motion: reduce) { animation: none; }
+    }
+  }
+  > .texte { margin: widthCalc(24) 0 0; padding: 0 widthCalc(240); @media (max-width: $table-width) { margin-top: 16px; padding: 0; } }
+  .btn-group { margin-top: widthCalc(24); @media (max-width: $table-width) { margin-top: 12px; } }
+}
+@keyframes sourire-404 {
+  from { stroke-dashoffset: 100; }
+  to   { stroke-dashoffset: 0; }
+}
+
+// --- Page de recherche ---
+.page-recherche {
+  &__entete {
+    padding: widthCalc(90) widthCalc(360) widthCalc(90);
+    text-align: center;
+    @media (max-width: $table-width) { padding: 40px 24px 48px; }
+    h1 { overflow-wrap: anywhere; }
+  }
+  &__resultats {
+    padding: widthCalc(90) widthCalc(213) widthCalc(120);
+    background: #DADFD9;
+    @media (max-width: $table-width) { padding: 40px 24px 56px; }
+  }
+  &__vide {
+    padding: 0 widthCalc(360) widthCalc(140);
+    text-align: center;
+    @media (max-width: $table-width) { padding: 0 24px 64px; }
+    .texte { margin: 0; a { color: $ardoise; text-decoration: underline; } }
+    > .liens-utiles:first-child { margin-top: 0; }
+  }
+}
+.resultats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: widthCalc(30);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  @media (max-width: $table-width) { grid-template-columns: 1fr; gap: 16px; }
+}
+.resultat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: widthCalc(40);
+  border-radius: widthCalc(24);
+  background: #fff;
+  transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s ease;
+  @media (max-width: $table-width) { padding: 24px; border-radius: 16px; }
+
+  .surtitre { margin: 0 0 widthCalc(12); @media (max-width: $table-width) { margin-bottom: 10px; } }
+  &__titre {
+    font-size: fontCalc(30, 22);
+    line-height: 1.27;
+    margin: 0 0 widthCalc(14);
+    @media (max-width: $table-width) { font-size: 24px; line-height: 30px; margin-bottom: 10px; }
+    a { color: inherit; text-decoration: none; transition: color .3s ease; &:focus-visible { outline: none; } }
+    a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; } // toute la carte est cliquable
+  }
+  .texte { margin: 0; }
+  &__lien {
+    display: inline-flex;
+    align-items: center;
+    gap: widthCalc(10);
+    margin-top: auto;
+    padding-top: widthCalc(24);
+    font-family: 'Nunito Bold', sans-serif;
+    font-size: fontCalc(16, 15);
+    color: $ardoise;
+    @media (max-width: $table-width) { gap: 8px; padding-top: 16px; }
+    svg { width: max(13px, #{widthCalc(14)}); transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+  }
+  &:hover, &:focus-within {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px -12px rgba($ardoise, .35);
+    .resultat__titre { color: $ardoise; }
+    .resultat__lien svg { transform: translateX(5px); }
+  }
+  &:focus-within { outline: 2px solid $ardoise; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { transition: none; &:hover, &:focus-within { transform: none; } }
+}
+.page-recherche .pagination {
+  margin-top: widthCalc(50);
+  @media (max-width: $table-width) { margin-top: 32px; }
+  .screen-reader-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .nav-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .page-numbers {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 44px; height: 44px; padding: 0 16px; box-sizing: border-box;
+    border-radius: 999px; background: #fff;
+    font-family: 'Nunito Bold', sans-serif; font-size: 15px; color: $ardoise; text-decoration: none;
+    &.current, &:is(a):hover, &:is(a):focus-visible { background: $ardoise; color: #fff; }
+    &.dots { background: none; padding: 0; }
+  }
+}

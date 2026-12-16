@@ -1746,7 +1746,7 @@ body {
 @media (max-width: 1023px) {
   .bloc-image-texte .bloc-image-texte__texte {
     flex-basis: auto !important;
-    width: 100%;
+    width: 100% !important;
   }
 }
 @media (max-width: 1023px) {
@@ -2646,7 +2646,7 @@ body {
   .bloc-rcsd .bloc-rcsd__texte, .bloc-rcsd .bloc-rcsd__aside {
     flex-basis: auto !important;
     max-width: none !important;
-    width: 100%;
+    width: 100% !important;
   }
 }
 .bloc-rcsd h2 {
@@ -2904,7 +2904,7 @@ body {
   .bloc-postes .bloc-postes__texte, .bloc-postes .bloc-postes__liste {
     flex-basis: auto !important;
     max-width: none !important;
-    width: 100%;
+    width: 100% !important;
   }
 }
 .bloc-postes h2 {
@@ -3394,7 +3394,7 @@ body {
   .bloc-formulaire .bloc-formulaire__texte {
     flex-basis: auto !important;
     max-width: none !important;
-    width: 100%;
+    width: 100% !important;
   }
 }
 .bloc-formulaire .bloc-formulaire__texte h2 {
@@ -3447,7 +3447,7 @@ body {
 @media (max-width: 1023px) {
   .bloc-formulaire .bloc-formulaire__form {
     flex-basis: auto !important;
-    width: 100%;
+    width: 100% !important;
   }
 }
 
@@ -3836,7 +3836,7 @@ body {
   .bloc-carie .bloc-carie__texte, .bloc-carie .bloc-carie__carte {
     flex-basis: auto !important;
     max-width: none !important;
-    width: 100%;
+    width: 100% !important;
   }
 }
 .bloc-carie .intertitre {
@@ -3953,7 +3953,7 @@ body {
   .bloc-obturation .bloc-obturation__texte, .bloc-obturation .bloc-obturation__dessin {
     flex-basis: auto !important;
     max-width: none !important;
-    width: 100%;
+    width: 100% !important;
   }
 }
 .bloc-obturation h2 {
@@ -4198,7 +4198,7 @@ body {
   .bloc-membre .bloc-membre__image {
     flex-basis: auto !important;
     max-width: 420px !important;
-    width: 100%;
+    width: 100% !important;
     order: -1;
   }
 }
@@ -4210,7 +4210,7 @@ body {
 @media (max-width: 1023px) {
   .bloc-membre .bloc-membre__texte {
     flex-basis: auto !important;
-    width: 100%;
+    width: 100% !important;
   }
 }
 .bloc-membre .bloc-membre__photo {
@@ -4357,7 +4357,7 @@ body {
 @media (max-width: 1023px) {
   .bloc-contact > .vce-row-content > .vce-col {
     flex-basis: auto !important;
-    width: 100%;
+    width: 100% !important;
   }
 }
 .bloc-contact .vce-col-inner, .bloc-contact .vce-col-content, .bloc-contact .vce-text-block, .bloc-contact .vce-text-block-wrapper {

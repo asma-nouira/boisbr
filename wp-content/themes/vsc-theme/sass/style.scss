@@ -1163,13 +1163,13 @@ padding-bottom: widthCalc(100)!important;
   .bloc-image-texte__image {
     flex: 0 0 widthCalc(635) !important;
     max-width: widthCalc(635) !important;
-    @media (max-width: $table-width) { flex-basis: auto !important; max-width: 560px !important; width: 100% !important; } // !important : une colonne « auto » dans VC réduisait la photo à 15 px en tablette
+    @media (max-width: $table-width) { flex-basis: auto !important; max-width: 560px !important; width: 100% !important; } // !important (ici et dans les autres blocs) : sinon une colonne « auto » dans VC réduit la photo à 15 px en tablette
   }
   .bloc-image-texte__texte {
     flex: 1 1 0 !important;
     max-width: none !important;
     min-width: 0;
-    @media (max-width: $table-width) { flex-basis: auto !important; width: 100%; }
+    @media (max-width: $table-width) { flex-basis: auto !important; width: 100% !important; }
   }
   // Mobile : la photo passe toujours au-dessus du texte
   @media (max-width: $table-width) {
@@ -1496,7 +1496,7 @@ padding-bottom: widthCalc(100)!important;
   }
   .bloc-rcsd__texte { flex: 0 0 widthCalc(652) !important; max-width: widthCalc(652) !important; }
   .bloc-rcsd__aside { flex: 1 1 0 !important; max-width: none !important; min-width: 0; @media (min-width: $table-width + 1) { padding-top: widthCalc(9); } }
-  .bloc-rcsd__texte, .bloc-rcsd__aside { @media (max-width: $table-width) { flex-basis: auto !important; max-width: none !important; width: 100%; } }
+  .bloc-rcsd__texte, .bloc-rcsd__aside { @media (max-width: $table-width) { flex-basis: auto !important; max-width: none !important; width: 100% !important; } }
   h2 { font-size: fontCalc(48, 34); line-height: 1.15; margin-bottom: widthCalc(30);
     @media (max-width: $table-width) { font-size: 32px; line-height: 37px; margin-bottom: 16px; } }
   .texte p { margin: 0 0 widthCalc(24); @media (max-width: $table-width) { margin-bottom: 14px; } &:last-child { margin-bottom: 0; } }
@@ -1566,7 +1566,7 @@ padding-bottom: widthCalc(100)!important;
     @media (min-width: $table-width + 1) { padding-top: widthCalc(53); }
   }
   .bloc-postes__liste { flex: 1 1 0 !important; max-width: none !important; min-width: 0; }
-  .bloc-postes__texte, .bloc-postes__liste { @media (max-width: $table-width) { flex-basis: auto !important; max-width: none !important; width: 100%; } }
+  .bloc-postes__texte, .bloc-postes__liste { @media (max-width: $table-width) { flex-basis: auto !important; max-width: none !important; width: 100% !important; } }
   h2 { font-size: fontCalc(48, 34); line-height: 1.15; margin-bottom: widthCalc(23);
     @media (max-width: $table-width) { font-size: 32px; line-height: 37px; margin-bottom: 16px; } }
   .texte p { margin: 0; }
@@ -1704,7 +1704,7 @@ padding-bottom: widthCalc(100)!important;
   .bloc-formulaire__texte {
     flex: 0 0 widthCalc(571) !important;
     max-width: widthCalc(571) !important;
-    @media (max-width: $table-width) { flex-basis: auto !important; max-width: none !important; width: 100%; }
+    @media (max-width: $table-width) { flex-basis: auto !important; max-width: none !important; width: 100% !important; }
     h2 { max-width: widthCalc(400); margin-bottom: widthCalc(20); @media (max-width: $table-width) { max-width: none; margin-bottom: 16px; } }
     .texte p { margin: 0; }
     strong { font-family: 'Nunito Bold', sans-serif; font-weight: 700; }
@@ -1718,7 +1718,7 @@ padding-bottom: widthCalc(100)!important;
     flex: 1 1 0 !important;
     max-width: none !important;
     min-width: 0;
-    @media (max-width: $table-width) { flex-basis: auto !important; width: 100%; }
+    @media (max-width: $table-width) { flex-basis: auto !important; width: 100% !important; }
   }
 }
 
@@ -1880,7 +1880,7 @@ padding-bottom: widthCalc(100)!important;
   }
   .bloc-carie__texte { flex: 0 0 widthCalc(640) !important; max-width: widthCalc(640) !important; }
   .bloc-carie__carte { flex: 1 1 0 !important; max-width: none !important; min-width: 0; @media (min-width: $table-width + 1) { padding-top: widthCalc(68); } }
-  .bloc-carie__texte, .bloc-carie__carte { @media (max-width: $table-width) { flex-basis: auto !important; max-width: none !important; width: 100%; } }
+  .bloc-carie__texte, .bloc-carie__carte { @media (max-width: $table-width) { flex-basis: auto !important; max-width: none !important; width: 100% !important; } }
   .intertitre { max-width: widthCalc(620); margin: 0 0 widthCalc(24); @media (max-width: $table-width) { max-width: none; margin-bottom: 16px; } }
   .intertitre.intertitre--liste { margin-bottom: widthCalc(12); @media (max-width: $table-width) { margin-bottom: 8px; } }
   .texte { @include liste-info(20); }
@@ -1908,7 +1908,7 @@ padding-bottom: widthCalc(100)!important;
   }
   .bloc-obturation__texte { flex: 0 0 widthCalc(640) !important; max-width: widthCalc(640) !important; @media (min-width: $table-width + 1) { padding-top: widthCalc(3); } }
   .bloc-obturation__dessin { flex: 1 1 0 !important; max-width: none !important; min-width: 0; }
-  .bloc-obturation__texte, .bloc-obturation__dessin { @media (max-width: $table-width) { flex-basis: auto !important; max-width: none !important; width: 100%; } }
+  .bloc-obturation__texte, .bloc-obturation__dessin { @media (max-width: $table-width) { flex-basis: auto !important; max-width: none !important; width: 100% !important; } }
   h2 { max-width: widthCalc(547); margin-bottom: widthCalc(16); @media (max-width: $table-width) { max-width: none; margin-bottom: 16px; } }
   .intertitre { margin: 0 0 widthCalc(20); @media (max-width: $table-width) { margin-bottom: 14px; } }
   .texte p { margin-bottom: widthCalc(24); @media (max-width: $table-width) { margin-bottom: 14px; } &:last-child { margin-bottom: 0; } }
@@ -2002,11 +2002,11 @@ padding-bottom: widthCalc(100)!important;
 
   .bloc-membre__image {
     flex: 0 0 widthCalc(520) !important; max-width: widthCalc(520) !important;
-    @media (max-width: $table-width) { flex-basis: auto !important; max-width: 420px !important; width: 100%; order: -1; }
+    @media (max-width: $table-width) { flex-basis: auto !important; max-width: 420px !important; width: 100% !important; order: -1; }
   }
   .bloc-membre__texte {
     flex: 1 1 0 !important; max-width: none !important; min-width: 0;
-    @media (max-width: $table-width) { flex-basis: auto !important; width: 100%; }
+    @media (max-width: $table-width) { flex-basis: auto !important; width: 100% !important; }
   }
   .bloc-membre__photo {
     margin: 0 !important;
@@ -2063,7 +2063,7 @@ padding-bottom: widthCalc(100)!important;
     flex-wrap: nowrap !important; gap: widthCalc(40); align-items: stretch;
     @media (max-width: $table-width) { flex-direction: column; flex-wrap: wrap !important; gap: 16px; }
   }
-  > .vce-row-content > .vce-col { flex: 1 1 0 !important; max-width: none !important; min-width: 0; @media (max-width: $table-width) { flex-basis: auto !important; width: 100%; } }
+  > .vce-row-content > .vce-col { flex: 1 1 0 !important; max-width: none !important; min-width: 0; @media (max-width: $table-width) { flex-basis: auto !important; width: 100% !important; } }
   .vce-col-inner, .vce-col-content, .vce-text-block, .vce-text-block-wrapper { height: 100%; }
 }
 .carte-contact {

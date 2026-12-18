@@ -185,6 +185,28 @@ function vsc_page_url( $id_fr, $chemin_secours, $ancre = '' ) {
 }
 
 /**
+ * Sur une page traduite, ajoute au <body> les classes de la page française d'origine
+ * (page-id-24, parent-pageid-16…) : le CSS du thème cible les ID des pages FR,
+ * ce qui donne le même design aux pages EN sans dupliquer les règles.
+ */
+function vsc_classes_page_fr( $classes ) {
+	if ( ! is_page() || ! vsc_est_anglais() ) {
+		return $classes;
+	}
+	$id    = get_queried_object_id();
+	$id_fr = (int) apply_filters( 'wpml_object_id', $id, 'page', false, 'fr' );
+	if ( $id_fr && $id_fr !== $id ) {
+		$classes[] = 'page-id-' . $id_fr;
+		$parent_fr = (int) wp_get_post_parent_id( $id_fr );
+		if ( $parent_fr ) {
+			$classes[] = 'parent-pageid-' . $parent_fr;
+		}
+	}
+	return $classes;
+}
+add_filter( 'body_class', 'vsc_classes_page_fr' );
+
+/**
  * Chaînes du thème (header, footer) en anglais.
  * Le texte source reste en français dans les gabarits ; on le remplace ici quand la page est en anglais.
  */

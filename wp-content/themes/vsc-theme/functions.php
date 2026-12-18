@@ -194,7 +194,9 @@ function vsc_classes_page_fr( $classes ) {
 		return $classes;
 	}
 	$id    = get_queried_object_id();
-	$id_fr = (int) apply_filters( 'wpml_object_id', $id, 'page', false, 'fr' );
+	// Langue par défaut de WPML (code « fr-ca » sur ce site, pas « fr »).
+	$langue_fr = apply_filters( 'wpml_default_language', null );
+	$id_fr     = (int) apply_filters( 'wpml_object_id', $id, 'page', false, $langue_fr );
 	if ( $id_fr && $id_fr !== $id ) {
 		$classes[] = 'page-id-' . $id_fr;
 		$parent_fr = (int) wp_get_post_parent_id( $id_fr );
@@ -232,13 +234,22 @@ function vsc_chaines_anglais( $traduction, $texte ) {
 }
 add_filter( 'gettext_vsc-theme', 'vsc_chaines_anglais', 10, 2 );
 
-/** Fil d'Ariane Yoast : « Accueil » devient « Home » en anglais. */
+/**
+ * Fil d'Ariane Yoast : « Accueil » devient « Home » en anglais.
+ * Priorité 99 : passe après WPML SEO, qui remet le titre de la page d'accueil.
+ * Le 2e filtre corrige le lien déjà construit, au cas où le texte arriverait autrement.
+ */
 add_filter( 'wpseo_breadcrumb_links', function ( $liens ) {
-	if ( vsc_est_anglais() && isset( $liens[0]['text'] ) && 'Accueil' === $liens[0]['text'] ) {
+	// Premier lien = page d'accueil (/en/) : on change seulement son texte.
+	if ( vsc_est_anglais() && isset( $liens[0]['text'], $liens[0]['url'] )
+		&& untrailingslashit( $liens[0]['url'] ) === untrailingslashit( home_url( '/' ) ) ) {
 		$liens[0]['text'] = 'Home';
 	}
 	return $liens;
-} );
+}, 99 );
+add_filter( 'wpseo_breadcrumb_single_link', function ( $lien ) {
+	return vsc_est_anglais() ? str_replace( '>Accueil<', '>Home<', $lien ) : $lien;
+}, 99 );
 
 /**
  * Sélecteur de langue du header : liens vers les autres langues de la page affichée.

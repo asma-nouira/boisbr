@@ -474,6 +474,9 @@ body.admin-bar .site-header {
   .main-menu > li > .submenu-toggle {
     color: #37515C;
   }
+  .mobile-menu-extra .mobile-menu-extra__langue {
+    color: #7897AB;
+  }
   .main-menu > li.is-open > a,
   .main-menu > li.is-open > .submenu-toggle {
     color: #C2A878;
@@ -579,6 +582,32 @@ body.admin-bar .site-header {
 }
 .header-actions .btn--primary {
   margin-right: calc(10vw / 19.2);
+}
+
+/* ---------- Sélecteur de langue (desktop) ----------
+   Pastille ronde au bout des réseaux sociaux : même cercle 38 px, même bleu et même trait 1,6 px que les icônes. */
+.header-langue {
+  display: flex;
+  margin-left: calc(6vw / 19.2);
+}
+.header-langue__lien {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(38vw / 19.2);
+  height: calc(38vw / 19.2);
+  border: calc(1.6vw / 19.2) solid #7897AB;
+  border-radius: 50%;
+  font-family: "Nunito Bold", "Nunito", Arial, sans-serif;
+  font-weight: 700;
+  font-size: max(11px, calc(13vw / 19.2));
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: #7897AB;
+  transition: opacity 0.2s ease;
+}
+.header-langue__lien:hover, .header-langue__lien:focus-visible {
+  opacity: 0.7;
 }
 
 /* ---------- Boutons ronds (mobile) ---------- */

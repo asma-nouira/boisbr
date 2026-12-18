@@ -59,6 +59,8 @@
 				<?php // Contenu affiché seulement dans le menu mobile. ?>
 				<div class="mobile-menu-extra">
 					<a class="mobile-menu-extra__link" href="<?php echo esc_url( $vsc_contact_url ); ?>"><?php esc_html_e( 'Nous joindre', 'vsc-theme' ); ?></a>
+					<?php // Sélecteur de langue (WPML) : « English » / « Français ». ?>
+					<?php vsc_selecteur_langue( 'mobile-menu-extra__link mobile-menu-extra__langue', 'nom' ); ?>
 					<div class="mobile-menu-extra__buttons">
 						<a class="btn btn--primary btn--rdv-mobile" href="<?php echo esc_url( $vsc_rdv_url ); ?>"><?php esc_html_e( 'Prendre rendez-vous', 'vsc-theme' ); ?></a>
 						<a class="btn btn--appel" href="<?php echo esc_attr( $vsc_tel_href ); ?>"><?php echo esc_html( sprintf( __( 'Appeler le %s', 'vsc-theme' ), $vsc_tel_label ) ); ?></a>
@@ -95,6 +97,10 @@
 					<?php endforeach; ?>
 				</div>
 				<?php endif; ?>
+				<?php // Sélecteur de langue (WPML) : « EN » sur le site français, « FR » sur le site anglais. ?>
+				<nav class="header-langue" aria-label="<?php esc_attr_e( 'Choisir la langue', 'vsc-theme' ); ?>">
+					<?php vsc_selecteur_langue( 'header-langue__lien' ); ?>
+				</nav>
 			</div><!-- .header-actions -->
 
 			<div class="header-mobile-buttons">

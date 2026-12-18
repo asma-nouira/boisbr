@@ -17,7 +17,7 @@
 	// Coordonnées : à modifier dans vsc_coordonnees() (functions.php).
 	$vsc_infos     = vsc_coordonnees();
 	$vsc_theme_uri = get_template_directory_uri();
-	$vsc_privacy   = get_privacy_policy_url() ? get_privacy_policy_url() : home_url( '/politique-de-confidentialite/' );
+	$vsc_privacy   = $vsc_infos['confidentialite_url']; // Page de la langue affichée (WPML).
 	?>
 	<footer id="colophon" class="site-footer">
 		<div class="site-footer__inner">

@@ -135,19 +135,26 @@ function vsc_version( $fichier ) {
  * À modifier ici seulement.
  */
 function vsc_coordonnees() {
+	$en = vsc_est_anglais();
 	return array(
 		'nom'           => 'Clinique Dentaire Boisbriand',
-		'tel_label'     => '450 437-6446',
+		'tel_label'     => $en ? '450-437-6446' : '450 437-6446',
 		'tel_href'      => 'tel:+14504376446',
 		'courriel'      => 'info@dentisteboisbriand.com',
-		'adresse'       => '116, chemin de la Grande-Côte, Boisbriand',
-		'adresse_rue'   => '116, chemin de la Grande-Côte',
-		'adresse_ville' => 'Boisbriand (Québec) J7G 1C2',
-		'rdv_url'       => home_url( '/nous-joindre/#contact' ), // Formulaire de Nous joindre ; à remplacer par le lien de réservation en ligne s'il y en a un.
-		'contact_url'   => home_url( '/nous-joindre/' ),
-		'equipe_url'    => home_url( '/notre-equipe/' ),
+		'adresse'       => $en ? '116 chemin de la Grande-Côte, Boisbriand' : '116, chemin de la Grande-Côte, Boisbriand',
+		'adresse_rue'   => $en ? '116 chemin de la Grande-Côte' : '116, chemin de la Grande-Côte',
+		'adresse_ville' => $en ? 'Boisbriand, Quebec J7G 1C2' : 'Boisbriand (Québec) J7G 1C2',
+		// Pages françaises (ID) : WPML donne la traduction de la langue affichée.
+		'rdv_url'       => vsc_page_url( 20, '/nous-joindre/', '#contact' ), // Formulaire de Nous joindre ; à remplacer par le lien de réservation en ligne s'il y en a un.
+		'contact_url'   => vsc_page_url( 20, '/nous-joindre/' ),
+		'equipe_url'    => vsc_page_url( 14, '/notre-equipe/' ),
+		'confidentialite_url' => vsc_page_url( 3, '/politique-de-confidentialite/' ),
 		// Heures : valeurs de la maquette Figma (footer).
-		'heures'        => array(
+		'heures'        => $en ? array(
+			'Monday – Wednesday'  => '8:30 a.m. to 8 p.m.',
+			'Thursday – Friday'   => '8:30 a.m. to 4 p.m.',
+			'Saturday and Sunday' => 'Closed',
+		) : array(
 			'Lundi - mercredi'   => '8 h 30 à 20 h',
 			'Jeudi - vendredi'   => '8 h 30 à 16 h 00',
 			'Samedi et dimanche' => 'Fermé',
@@ -155,6 +162,86 @@ function vsc_coordonnees() {
 		// Liens gérés dans Apparence → Personnaliser → Réseaux sociaux (inc/customizer.php).
 		'reseaux'       => vsc_reseaux_sociaux(),
 	);
+}
+
+/* =========================================================
+   VERSION ANGLAISE (WPML)
+   ========================================================= */
+
+/** Vrai quand la page affichée est en anglais. */
+function vsc_est_anglais() {
+	$langue = apply_filters( 'wpml_current_language', null );
+	return is_string( $langue ) && 0 === strpos( $langue, 'en' );
+}
+
+/**
+ * Lien d'une page dans la langue affichée.
+ * $id_fr = ID de la page française ; WPML renvoie sa traduction (ou la page FR s'il n'y en a pas).
+ */
+function vsc_page_url( $id_fr, $chemin_secours, $ancre = '' ) {
+	$id  = apply_filters( 'wpml_object_id', $id_fr, 'page', true );
+	$url = $id ? get_permalink( $id ) : false;
+	return ( $url ? $url : home_url( $chemin_secours ) ) . $ancre;
+}
+
+/**
+ * Chaînes du thème (header, footer) en anglais.
+ * Le texte source reste en français dans les gabarits ; on le remplace ici quand la page est en anglais.
+ */
+function vsc_chaines_anglais( $traduction, $texte ) {
+	if ( ! vsc_est_anglais() ) {
+		return $traduction;
+	}
+	$en = array(
+		'Menu principal'              => 'Main menu',
+		'Nous joindre'                => 'Contact us',
+		'Prendre rendez-vous'         => 'Book an appointment',
+		'Appeler le %s'               => 'Call %s',
+		'Appeler la clinique au %s'   => 'Call the clinic at %s',
+		'Ouvrir le menu'              => 'Open menu',
+		'Accueil'                     => 'Home',
+		'Menu du pied de page'        => 'Footer menu',
+		'Heures d’ouverture'          => 'Opening hours',
+		'Contact'                     => 'Contact',
+		'Politique de confidentialité' => 'Privacy Policy',
+		'Choisir la langue'           => 'Choose language',
+	);
+	return isset( $en[ $texte ] ) ? $en[ $texte ] : $traduction;
+}
+add_filter( 'gettext_vsc-theme', 'vsc_chaines_anglais', 10, 2 );
+
+/** Fil d'Ariane Yoast : « Accueil » devient « Home » en anglais. */
+add_filter( 'wpseo_breadcrumb_links', function ( $liens ) {
+	if ( vsc_est_anglais() && isset( $liens[0]['text'] ) && 'Accueil' === $liens[0]['text'] ) {
+		$liens[0]['text'] = 'Home';
+	}
+	return $liens;
+} );
+
+/**
+ * Sélecteur de langue du header : liens vers les autres langues de la page affichée.
+ * $classe = classe CSS du lien (desktop ou menu mobile) ; $libelle = 'code' (EN) ou 'nom' (English).
+ */
+function vsc_selecteur_langue( $classe, $libelle = 'code' ) {
+	$langues = apply_filters( 'wpml_active_languages', null, array( 'skip_missing' => 0 ) );
+	if ( empty( $langues ) || ! is_array( $langues ) ) {
+		return;
+	}
+	foreach ( $langues as $langue ) {
+		if ( ! empty( $langue['active'] ) ) {
+			continue;
+		}
+		$code  = substr( $langue['language_code'], 0, 2 );
+		$texte = 'nom' === $libelle ? $langue['native_name'] : strtoupper( $code );
+		printf(
+			'<a class="%1$s" href="%2$s" hreflang="%3$s" lang="%3$s"%4$s>%5$s</a>',
+			esc_attr( $classe ),
+			esc_url( $langue['url'] ),
+			esc_attr( $code ),
+			'code' === $libelle ? ' aria-label="' . esc_attr( $langue['native_name'] ) . '"' : '',
+			esc_html( $texte )
+		);
+	}
 }
 
 function vsc_theme_scripts() {

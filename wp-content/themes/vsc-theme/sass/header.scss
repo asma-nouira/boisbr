@@ -409,6 +409,8 @@ body.admin-bar .site-header {
     color: $ardoise;
   }
   .main-menu > li > .submenu-toggle { color: $ardoise; }
+  // Lien de langue (« English » / « Français ») : même ligne que « Nous joindre », en bleu
+  .mobile-menu-extra .mobile-menu-extra__langue { color: $bleu; }
   // Rubrique ouverte : titre et flèche en beige
   .main-menu > li.is-open > a,
   .main-menu > li.is-open > .submenu-toggle { color: $beige; }
@@ -504,6 +506,31 @@ body.admin-bar .site-header {
     font-size: fontCalc(15, 14);
   }
   .btn--primary { margin-right: widthCalc(10); }
+}
+
+/* ---------- Sélecteur de langue (desktop) ----------
+   Pastille ronde au bout des réseaux sociaux : même cercle 38 px, même bleu et même trait 1,6 px que les icônes. */
+.header-langue {
+  display: flex;
+  margin-left: widthCalc(6);
+
+  &__lien {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: widthCalc(38);
+    height: widthCalc(38);
+    border: widthCalc(1.6) solid $bleu;
+    border-radius: 50%;
+    font-family: $nunito-bold;
+    font-weight: 700;
+    font-size: fontCalc(13, 11);
+    line-height: 1;
+    letter-spacing: .04em;
+    color: $bleu;
+    transition: opacity .2s ease;
+    &:hover, &:focus-visible { opacity: .7; }
+  }
 }
 
 /* ---------- Boutons ronds (mobile) ---------- */

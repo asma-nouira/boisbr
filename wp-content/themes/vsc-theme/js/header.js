@@ -11,6 +11,11 @@
 
 	var desktop = window.matchMedia( '(min-width: 1280px)' );
 
+	// Version anglaise (WPML met lang="en-US" sur <html>) : libellés d'accessibilité en anglais.
+	var TXT = /^en/i.test( document.documentElement.lang ) ?
+		{ ouvrir: 'Open menu', fermer: 'Close menu', sousMenu: 'Show submenu ' } :
+		{ ouvrir: 'Ouvrir le menu', fermer: 'Fermer le menu', sousMenu: 'Afficher le sous-menu ' };
+
 	/* ---------- Sticky : état « défilé » (header compact + ombre) ---------- */
 	var ticking = false;
 	// Desktop : le header ne se compacte qu'une fois les 52 px qu'il perd (sur 1920) passés sous lui,
@@ -34,7 +39,7 @@
 		document.body.classList.toggle( 'menu-mobile-ouvert', open );
 		if ( toggle ) {
 			toggle.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
-			toggle.setAttribute( 'aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu' );
+			toggle.setAttribute( 'aria-label', open ? TXT.fermer : TXT.ouvrir );
 		}
 	}
 
@@ -86,7 +91,7 @@
 		btn.className = 'submenu-toggle';
 		btn.setAttribute( 'aria-expanded', 'false' );
 		btn.setAttribute( 'aria-controls', sub.id );
-		btn.setAttribute( 'aria-label', 'Afficher le sous-menu ' + link.textContent.trim() );
+		btn.setAttribute( 'aria-label', TXT.sousMenu + link.textContent.trim() );
 		btn.innerHTML = '<svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 		link.insertAdjacentElement( 'afterend', btn );
 
@@ -348,7 +353,7 @@
 		var points = document.createElement( 'div' );
 		points.className = 'carrousel-points';
 		points.setAttribute( 'role', 'group' );
-		points.setAttribute( 'aria-label', 'Choisir un service' );
+		points.setAttribute( 'aria-label', /^en/i.test( document.documentElement.lang ) ? 'Choose a service' : 'Choisir un service' );
 		var boutons = cartes.map( function ( carte, i ) {
 			var titre = carte.querySelector( 'h2, h3, h4' );
 			var bouton = document.createElement( 'button' );

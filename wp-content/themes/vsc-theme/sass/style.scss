@@ -2036,6 +2036,37 @@ padding-bottom: widthCalc(100)!important;
   .texte p { margin: 0 0 widthCalc(24); @media (max-width: $table-width) { margin-bottom: 14px; } &:last-child { margin-bottom: 0; } }
 }
 
+// « Nos hygiénistes dentaires » (Notre équipe) : même modèle que « L'équipe » de l'accueil,
+// diaporama des photos à gauche, texte à droite, sur fond beige pâle (ou bleu pâle avec --bleu).
+// Rangée VC : « bloc-hygienistes » ; colonnes « bloc-hygienistes__photos » (Raw HTML .diaporama)
+// et « bloc-hygienistes__texte ». Alignée sur les fiches (291 de chaque côté, 100 d'écart).
+.bloc-hygienistes {
+  background: #E0DECF;
+  padding: widthCalc(120) widthCalc(291);
+  @media (max-width: $table-width) { padding: 48px 24px; }
+  &--bleu { background: #E3E8EB; }
+
+  > .vce-row-content {
+    flex-wrap: nowrap !important; align-items: center; gap: widthCalc(100);
+    @media (max-width: $table-width) { flex-direction: column; flex-wrap: wrap !important; align-items: stretch; gap: 0; }
+  }
+  .bloc-hygienistes__photos {
+    flex: 0 0 widthCalc(650) !important; max-width: widthCalc(650) !important;
+    @media (max-width: $table-width) { flex-basis: auto !important; max-width: none !important; width: 100% !important; }
+  }
+  .bloc-hygienistes__texte {
+    flex: 1 1 0 !important; max-width: none !important; min-width: 0;
+    @media (max-width: $table-width) { flex-basis: auto !important; width: 100% !important; }
+  }
+  // Portraits : visage dans le haut du cadre
+  .diaporama > img { object-position: center 25%; }
+
+  .surtitre { text-align: left; margin: 0 0 widthCalc(12); @media (max-width: $table-width) { margin-bottom: 10px; } }
+  h2 { font-size: fontCalc(48, 34); line-height: 1.15; margin: 0 0 widthCalc(28);
+    @media (max-width: $table-width) { font-size: 32px; line-height: 37px; margin-bottom: 16px; } }
+  .texte { margin: 0; }
+}
+
 // « Au plaisir de vous voir à la clinique. » : 140 sous le fond olive
 .page-id-14 .cta-arc:not(.cta-arc--seul) {
   @media (min-width: $table-width + 1) { padding-top: widthCalc(140); }

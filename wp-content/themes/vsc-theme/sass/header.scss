@@ -522,14 +522,15 @@ body.admin-bar .site-header {
     height: widthCalc(38);
     border: widthCalc(1.6) solid $bleu;
     border-radius: 50%;
+    background-color: $bleu;
     font-family: $nunito-bold;
-    font-weight: 700;
+    font-weight: 800;
     font-size: fontCalc(13, 11);
     line-height: 1;
     letter-spacing: .04em;
-    color: $bleu;
-    transition: opacity .2s ease;
-    &:hover, &:focus-visible { opacity: .7; }
+    color: #fff;
+    transition: background-color .2s ease, color .2s ease;
+    &:hover, &:focus-visible { background-color: #fff; color: $bleu; }
   }
 }
 
